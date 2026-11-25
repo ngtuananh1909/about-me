@@ -1,0 +1,92 @@
+// Walks dist/**/*.html and verifies that every internal href/src resolves to a built file.
+// Usage: node scripts/check-links.mjs [distDir]
+import { readdir, readFile, stat } from 'node:fs/promises';
+import path from 'node:path';
+import { JSDOM } from 'jsdom';
+
+const distDir = path.resolve(process.argv[2] ?? 'dist');
+const ORIGIN = 'https://ngtuananh.vercel.app';
+
+async function listHtmlFiles(dir) {
+  const entries = await readdir(dir, { withFileTypes: true });
+  const files = await Promise.all(
+    entries.map(async (entry) => {
+      const full = path.join(dir, entry.name);
+      if (entry.isDirectory()) return listHtmlFiles(full);
+      return entry.name.endsWith('.html') ? [full] : [];
+    }),
+  );
+  return files.flat();
+}
+
+async function exists(file) {
+  try {
+    await stat(file);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+/** Map a site-relative pathname to the file Astro would emit for it. */
+async function resolvesToFile(pathname) {
+  const clean = decodeURIComponent(pathname);
+  const target = path.join(distDir, clean);
+  if (clean.endsWith('/')) return exists(path.join(target, 'index.html'));
+  if (await exists(target))
+    return (await stat(target)).isFile() || exists(path.join(target, 'index.html'));
+  return exists(`${target}.html`);
+}
+
+function isInternal(value) {
+  if (!value || value.startsWith('#')) return false;
+  if (/^(mailto:|tel:|data:|javascript:)/i.test(value)) return false;
+  if (/^https?:\/\//i.test(value)) return value.startsWith(ORIGIN);
+  return !value.startsWith('//');
+}
+
+const htmlFiles = await listHtmlFiles(distDir);
+const problems = [];
+let checked = 0;
+
+for (const file of htmlFiles) {
+  const pagePath = `/${path
+    .relative(distDir, file)
+    .replace(/index\.html$/, '')
+    .replaceAll(path.sep, '/')}`;
+  const dom = new JSDOM(await readFile(file, 'utf8'), { url: `${ORIGIN}${pagePath}` });
+  const { document } = dom.window;
+
+  for (const element of document.querySelectorAll('[href], [src]')) {
+    if (
+      element.tagName === 'LINK' &&
+      ['preconnect', 'dns-prefetch'].includes(element.getAttribute('rel') ?? '')
+    )
+      continue;
+    const raw = element.getAttribute('href') ?? element.getAttribute('src') ?? '';
+    if (!isInternal(raw)) continue;
+    const url = new URL(raw, `${ORIGIN}${pagePath}`);
+    checked += 1;
+    if (!(await resolvesToFile(url.pathname))) {
+      problems.push(`${pagePath} -> ${raw}`);
+      continue;
+    }
+    // Validate in-page anchors on internal pages that exist in the build.
+    if (url.hash && url.hash.length > 1 && url.pathname.endsWith('/')) {
+      const targetFile = path.join(distDir, decodeURIComponent(url.pathname), 'index.html');
+      const targetDom = new JSDOM(await readFile(targetFile, 'utf8'));
+      const id = decodeURIComponent(url.hash.slice(1));
+      if (!targetDom.window.document.getElementById(id))
+        problems.push(`${pagePath} -> ${raw} (missing #${id})`);
+    }
+  }
+}
+
+if (problems.length > 0) {
+  console.error(`Broken internal links (${problems.length}):`);
+  for (const problem of [...new Set(problems)]) console.error(`  ${problem}`);
+  process.exit(1);
+}
+console.log(
+  `Checked ${checked} internal references across ${htmlFiles.length} pages: no broken links.`,
+);
