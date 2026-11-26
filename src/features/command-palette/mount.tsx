@@ -71,6 +71,9 @@ const env: ActionEnv = {
 
 export function openPalette(opener: HTMLElement | null): void {
   if (session) return;
+  // A modal <dialog> (the image viewer) sits in the top layer: a palette drawn beneath it could
+  // not take focus and the page would look frozen. The palette waits until the dialog closes.
+  if (document.querySelector('dialog[open]')) return;
   const data = readData();
   if (!data) return;
 

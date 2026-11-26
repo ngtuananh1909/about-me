@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { cleanup, render, screen, within } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { CommandPalette } from '../../../src/features/command-palette/CommandPalette';
@@ -53,7 +53,7 @@ function setup(options: { locale?: 'en' | 'vi'; commands?: PaletteCommand[] } = 
       onClose={onClose}
     />,
   );
-  return { user, onRun, onClose, input: screen.getByRole('combobox') };
+  return { user, onRun, onClose, input: screen.getByRole<HTMLInputElement>('combobox') };
 }
 
 const options = () => screen.getAllByRole('option');
@@ -86,9 +86,6 @@ describe('structure and ARIA', () => {
   it('shows the groups in order with labelled headings', () => {
     setup();
     const groups = screen.getAllByRole('group');
-    expect(groups.map((group) => group.getAttribute('aria-label') ?? group.textContent)).toEqual(
-      expect.arrayContaining([]),
-    );
     const names = groups.map((group) => group.getAttribute('aria-labelledby'));
     for (const id of names) expect(document.getElementById(id!)).not.toBeNull();
     const headings = groups.map(
@@ -147,10 +144,19 @@ describe('keyboard', () => {
     expect(activeOption()).toBe(all[0]);
   });
 
-  it('keeps the text cursor behaviour of Home and End out of the way', async () => {
+  it('Home and End move between results and leave the text caret where it was', async () => {
     const { user, input } = setup();
-    await user.type(input, 'abc');
-    expect(input).toHaveValue('abc');
+    await user.type(input, 'pro');
+    expect(options().length).toBeGreaterThan(1);
+    const all = options();
+    expect(input.selectionStart).toBe(3);
+    await user.keyboard('{End}');
+    expect(activeOption()).toBe(all[all.length - 1]);
+    await user.keyboard('{Home}');
+    expect(activeOption()).toBe(all[0]);
+    // Without preventDefault, Home would move the caret to the start of the text.
+    expect(input.selectionStart).toBe(3);
+    expect(input).toHaveValue('pro');
   });
 
   it('runs the active command on Enter', async () => {
@@ -214,6 +220,27 @@ describe('filtering', () => {
     await user.keyboard('{ArrowDown}{ArrowDown}');
     await user.type(input, 'o');
     expect(activeOption()).toBe(options()[0]);
+  });
+
+  // Review 1, M-2. A Telex or VNI syllable that is still being composed is committed with Enter or
+  // cancelled with Escape. Those keys belong to the input method, not to the palette.
+  it('leaves Enter, Escape and the arrows to the input method while composing', () => {
+    const { input, onRun, onClose } = setup();
+    for (const key of ['Enter', 'Escape', 'ArrowDown', 'ArrowUp']) {
+      fireEvent.keyDown(input, { key, isComposing: true });
+    }
+    fireEvent.keyDown(input, { key: 'Enter', keyCode: 229 });
+    expect(onRun).not.toHaveBeenCalled();
+    expect(onClose).not.toHaveBeenCalled();
+    expect(activeOption()).toBe(options()[0]);
+  });
+
+  it('handles Enter and Escape normally once composition has ended', () => {
+    const { input, onRun, onClose } = setup();
+    fireEvent.keyDown(input, { key: 'Enter', isComposing: false });
+    expect(onRun).toHaveBeenCalledTimes(1);
+    fireEvent.keyDown(input, { key: 'Escape', isComposing: false });
+    expect(onClose).toHaveBeenCalledTimes(1);
   });
 
   it('shows an empty state and does nothing on Enter when nothing matches', async () => {
@@ -302,7 +329,7 @@ describe('filtering', () => {
     expect(onRun.mock.calls[0][0].id).toBe('link:github');
   });
 
-  it('does not match inside words ("ly" must not find Billy or Scrum)', async () => {
+  it('does not match inside words ("um" must not find Scrum)', async () => {
     const { user, input } = setup();
     await user.type(input, 'um');
     expect(screen.queryAllByRole('option')).toHaveLength(0);

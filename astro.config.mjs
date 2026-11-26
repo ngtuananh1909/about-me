@@ -3,6 +3,7 @@ import { defineConfig, envField, fontProviders } from 'astro/config';
 import react from '@astrojs/react';
 import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
+import { sitemapFilter } from './src/lib/seo/sitemap-filter.ts';
 
 const googleFont = fontProviders.google();
 
@@ -20,7 +21,8 @@ export default defineConfig({
   integrations: [
     react(),
     sitemap({
-      filter: (page) => !page.includes('/404'),
+      // Leaves out the 404 page and the noindex sample case studies.
+      filter: sitemapFilter,
       i18n: {
         defaultLocale: 'en',
         locales: { en: 'en-US', vi: 'vi-VN' },

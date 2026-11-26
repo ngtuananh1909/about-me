@@ -230,6 +230,39 @@ describe('hobbies', () => {
   });
 });
 
+// Review 1, I-4. The Billy Portfolio case study describes this site. It must not describe a
+// feature before the route that delivers it exists, or a merge made too early would publish a
+// claim that is false. `scripts/pending-routes.json` lists the routes that are still to come.
+describe('claims about features that are not built yet', () => {
+  const pending = JSON.parse(readFileSync('scripts/pending-routes.json', 'utf8')) as string[];
+  const portfolioText = collectStrings(bySlug.get('billy-portfolio')!.data).join('\n');
+
+  const claims = [
+    {
+      route: '/desktop/',
+      feature: 'the Developer Mode desktop, terminal and window manager',
+      pattern:
+        /developer mode|desktop|terminal|window manager|hyprland|trình quản lý cửa sổ|hệ thống tệp ảo|chế độ developer/i,
+    },
+    {
+      route: '/tools/qr/',
+      feature: 'the QR tool',
+      pattern: /\bQR\b/,
+    },
+  ];
+
+  it.each(claims)('does not describe $feature while $route is still pending', (claim) => {
+    // Guard: if the route is no longer pending the feature exists and the text may mention it.
+    if (!pending.includes(claim.route)) return;
+    expect(portfolioText).not.toMatch(claim.pattern);
+  });
+
+  it('still describes the parts that exist', () => {
+    expect(portfolioText).toMatch(/command palette/i);
+    expect(portfolioText).toMatch(/typed content layer/i);
+  });
+});
+
 describe('cross-file rules', () => {
   const allProjects = projects.map((project) => project.data);
   const allStrings = collectStrings([

@@ -4,11 +4,8 @@
  * without JavaScript. The matching rule is the same module the unit tests cover.
  */
 import { formatMessage, selectPlural } from '../i18n/format';
-import { matchesKind } from '../lib/projects/filter';
+import { QUERY_PARAM, TYPE_PARAM, buildFilterUrl, matchesKind } from '../lib/projects/filter';
 import { matchesWords, parseQueryWords } from '../lib/search/match';
-
-const QUERY_PARAM = 'q';
-const TYPE_PARAM = 'type';
 
 function setup(): void {
   const root = document.querySelector<HTMLElement>('[data-project-filters]');
@@ -46,12 +43,12 @@ function setup(): void {
 
   // Keep the address in sync so a filtered view can be shared. replaceState adds no history entries.
   const writeUrl = () => {
-    const params = new URLSearchParams();
-    const text = search.value.trim();
-    if (text) params.set(QUERY_PARAM, text);
-    if (kind !== 'all') params.set(TYPE_PARAM, kind);
-    const query = params.toString();
-    history.replaceState(null, '', `${location.pathname}${query ? `?${query}` : ''}`);
+    try {
+      history.replaceState(null, '', buildFilterUrl(location, search.value, kind));
+    } catch {
+      // Safari throws a SecurityError after about 100 replaceState calls in 30 seconds, which fast
+      // typing can reach. The address is a convenience: filtering must carry on without it.
+    }
   };
 
   const readUrl = () => {

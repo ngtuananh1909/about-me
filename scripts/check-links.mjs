@@ -1,5 +1,7 @@
 // Walks dist/**/*.html and verifies that every internal href/src resolves to a built file.
-// Usage: node scripts/check-links.mjs [distDir]
+// It also checks the addresses of the command palette, which are embedded as JSON (#palette-data)
+// rather than written as href attributes.
+// Usage: node scripts/check-links.mjs [distDir] [pendingRoutesFile]
 import { readdir, readFile, stat } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import path from 'node:path';
@@ -48,7 +50,8 @@ function isInternal(value) {
 
 // Routes and anchors that a later task will create. Each task removes its own entries; an entry that
 // already exists in the build is reported as stale so the list cannot rot. Task 24 requires it empty.
-const pendingFile = path.resolve('scripts/pending-routes.json');
+// The optional second argument names another list (the tests use it).
+const pendingFile = path.resolve(process.argv[3] ?? 'scripts/pending-routes.json');
 const pending = new Set(
   existsSync(pendingFile) ? JSON.parse(await readFile(pendingFile, 'utf8')) : [],
 );
@@ -66,23 +69,18 @@ for (const file of htmlFiles) {
   const dom = new JSDOM(await readFile(file, 'utf8'), { url: `${ORIGIN}${pagePath}` });
   const { document } = dom.window;
 
-  for (const element of document.querySelectorAll('[href], [src]')) {
-    if (
-      element.tagName === 'LINK' &&
-      ['preconnect', 'dns-prefetch'].includes(element.getAttribute('rel') ?? '')
-    )
-      continue;
-    const raw = element.getAttribute('href') ?? element.getAttribute('src') ?? '';
-    if (!isInternal(raw)) continue;
+  /** Verify one internal reference. `source` says where it was found, for the error message. */
+  async function verify(raw, source) {
+    if (!isInternal(raw)) return;
     const url = new URL(raw, `${ORIGIN}${pagePath}`);
     if (pending.has(url.pathname) || pending.has(`${url.pathname}${url.hash}`)) {
       skipped += 1;
-      continue;
+      return;
     }
     checked += 1;
     if (!(await resolvesToFile(url.pathname))) {
-      problems.push(`${pagePath} -> ${raw}`);
-      continue;
+      problems.push(`${pagePath} -> ${raw}${source}`);
+      return;
     }
     // Validate in-page anchors on internal pages that exist in the build.
     if (url.hash && url.hash.length > 1 && url.pathname.endsWith('/')) {
@@ -90,7 +88,36 @@ for (const file of htmlFiles) {
       const targetDom = new JSDOM(await readFile(targetFile, 'utf8'));
       const id = decodeURIComponent(url.hash.slice(1));
       if (!targetDom.window.document.getElementById(id))
-        problems.push(`${pagePath} -> ${raw} (missing #${id})`);
+        problems.push(`${pagePath} -> ${raw} (missing #${id})${source}`);
+    }
+  }
+
+  for (const element of document.querySelectorAll('[href], [src]')) {
+    if (
+      element.tagName === 'LINK' &&
+      ['preconnect', 'dns-prefetch'].includes(element.getAttribute('rel') ?? '')
+    )
+      continue;
+    await verify(element.getAttribute('href') ?? element.getAttribute('src') ?? '', '');
+  }
+
+  // The command palette keeps its destinations in embedded JSON, so a typo there would not be
+  // caught by the loop above.
+  const paletteData = document.getElementById('palette-data');
+  if (paletteData) {
+    let commands;
+    try {
+      commands = JSON.parse(paletteData.textContent ?? '').commands;
+      if (!Array.isArray(commands)) throw new Error('"commands" is not a list');
+    } catch (error) {
+      problems.push(`${pagePath} -> #palette-data is not valid palette JSON (${error.message})`);
+      commands = [];
+    }
+    for (const command of commands) {
+      const action = command?.action ?? {};
+      if (action.type === 'navigate') await verify(action.href ?? '', ` (palette: ${command.id})`);
+      if (action.type === 'open-app')
+        await verify(action.fallbackHref ?? '', ` (palette: ${command.id})`);
     }
   }
 }

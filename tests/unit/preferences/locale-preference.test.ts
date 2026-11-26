@@ -2,12 +2,43 @@ import { describe, expect, it } from 'vitest';
 import {
   LOCALE_STORAGE_KEY,
   readLocalePreference,
+  redirectTarget,
   saveLocalePreference,
   shouldRedirectToPreferred,
 } from '../../../src/lib/preferences/locale-preference';
 import { createSafeStorage } from '../../../src/lib/preferences/storage';
 
 const ORIGIN = 'https://ngtuananh.vercel.app';
+
+// Review 1, M-5. The redirect runs first in the shell script, so it must never throw: an odd
+// address (a link mangled into "https://host//projects/") must not stop the menus from loading.
+describe('redirectTarget', () => {
+  const base = {
+    stored: 'vi',
+    current: 'en',
+    referrer: '',
+    origin: ORIGIN,
+    path: '/projects/?q=hypr#top',
+  } as const;
+
+  it('gives the same page in the saved language, keeping query and hash', () => {
+    expect(redirectTarget(base)).toBe('/vi/projects/?q=hypr#top');
+  });
+
+  it('gives nothing when no redirect is due', () => {
+    expect(redirectTarget({ ...base, current: 'vi' })).toBeNull();
+    expect(redirectTarget({ ...base, referrer: `${ORIGIN}/vi/` })).toBeNull();
+    expect(redirectTarget({ ...base, stored: null })).toBeNull();
+  });
+
+  it.each(['//projects/', '//evil.example/x', 'projects/', ''])(
+    'never throws and never redirects for the odd path %j',
+    (path) => {
+      expect(() => redirectTarget({ ...base, path })).not.toThrow();
+      expect(redirectTarget({ ...base, path })).toBeNull();
+    },
+  );
+});
 
 describe('shouldRedirectToPreferred', () => {
   const base = { stored: 'vi', current: 'en', referrer: '', origin: ORIGIN } as const;

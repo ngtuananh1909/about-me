@@ -214,11 +214,12 @@ describe('buildPaletteCommands', () => {
     }
   });
 
-  it('gives every command a group, a label and an icon', () => {
+  // The icon name is a typed union and CommandPalette maps every member to a component, so the
+  // compiler already guarantees it; only the group and label need a runtime check.
+  it('gives every command a known group and a label', () => {
     for (const command of buildPaletteCommands(input())) {
       expect(GROUP_ORDER).toContain(command.group);
       expect(command.label.trim()).not.toBe('');
-      expect(command.icon).toBeTruthy();
     }
   });
 });

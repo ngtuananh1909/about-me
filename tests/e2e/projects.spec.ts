@@ -17,7 +17,8 @@ const search = (page: Page) => page.getByRole('searchbox');
 const status = (page: Page) => page.locator('[data-results-status]');
 
 async function visibleTitles(page: Page) {
-  const titles = await visibleCards(page).getByRole('heading', { level: 3 }).allTextContents();
+  // Cards sit directly under the page's h1, so their titles are h2 (no skipped heading level).
+  const titles = await visibleCards(page).getByRole('heading', { level: 2 }).allTextContents();
   return titles.map((title) => title.trim());
 }
 
@@ -189,6 +190,36 @@ test.describe('search', () => {
     await expect(status(page)).toHaveText('1 project found');
     await search(page).fill('supabase');
     await expect(status(page)).toHaveText('3 projects found');
+  });
+});
+
+test.describe('address updates', () => {
+  // Review 1, M-7. Safari throws a SecurityError from history.replaceState after about 100 calls
+  // in 30 seconds. Filtering, and Reset returning focus to the search box, must not depend on it.
+  test('filtering and Reset still work when the browser refuses to update the address', async ({
+    page,
+  }) => {
+    await page.addInitScript(() => {
+      history.replaceState = () => {
+        throw new DOMException('Too many calls', 'SecurityError');
+      };
+    });
+    const errors: string[] = [];
+    page.on('pageerror', (error) => errors.push(error.message));
+
+    await page.goto('/projects/');
+    await search(page).fill('zzz');
+    await expect(visibleCards(page)).toHaveCount(0);
+    await page.getByRole('button', { name: 'Reset filters' }).click();
+    await expect(visibleCards(page)).toHaveCount(8);
+    await expect(search(page)).toBeFocused();
+    expect(errors).toEqual([]);
+  });
+
+  test('keeps the #fragment while updating the query', async ({ page }) => {
+    await page.goto('/projects/#results');
+    await search(page).fill('python');
+    await expect(page).toHaveURL(/\/projects\/\?q=python#results$/);
   });
 });
 

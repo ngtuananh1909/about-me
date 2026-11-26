@@ -3,17 +3,16 @@
  * redirect to the saved language. Plain DOM code, no framework, so every page stays light.
  */
 import { isLocale, type Locale } from '../i18n/locales';
-import { localizePath } from '../i18n/paths';
 import { setupPalette } from '../features/command-palette/loader';
 import { setupImageViewer } from '../lib/image-viewer';
 import {
   LOCALE_STORAGE_KEY,
+  redirectTarget,
   saveLocalePreference,
-  shouldRedirectToPreferred,
 } from '../lib/preferences/locale-preference';
 import { browserStorage } from '../lib/preferences/storage';
 import {
-  readThemePreference,
+  currentThemePreference,
   setThemePreference,
   watchSystemTheme,
   type ThemePreference,
@@ -26,17 +25,14 @@ function currentLocale(): Locale {
 
 /** Visitors from another site land on their saved language; internal links never bounce. */
 function redirectToSavedLanguage(): void {
-  const stored = browserStorage.get(LOCALE_STORAGE_KEY);
-  const redirect = shouldRedirectToPreferred({
-    stored,
+  const target = redirectTarget({
+    stored: browserStorage.get(LOCALE_STORAGE_KEY),
     current: currentLocale(),
     referrer: document.referrer,
     origin: location.origin,
+    path: `${location.pathname}${location.search}${location.hash}`,
   });
-  if (redirect && isLocale(stored)) {
-    const here = `${location.pathname}${location.search}${location.hash}`;
-    location.replace(localizePath(here, stored));
-  }
+  if (target) location.replace(target);
 }
 
 function setupLanguageLinks(): void {
@@ -57,7 +53,7 @@ function setupThemeMenu(): void {
   if (!toggle || !menu || items.length === 0) return;
 
   const syncChecked = () => {
-    const active = readThemePreference();
+    const active = currentThemePreference();
     for (const item of items) {
       item.setAttribute('aria-checked', String(item.dataset.themeValue === active));
     }

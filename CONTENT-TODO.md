@@ -74,9 +74,15 @@ Items are grouped by what you need to provide. Tick a box once the real content 
 - [ ] **Game screenshots show account details.** `genshin-impact.jpg` shows a player UID and name; `lien-quan-mobile.jpg` shows a player name and an account ID. They were already public on the old site. Crop or replace them if you would rather not publish these.
 - [ ] **Certificates show personal data.** The Tin Học Trẻ result shows a candidate ID and school; the Olympic poster shows your class. Crop them if you prefer.
 
+- [ ] **Footer links and name spelling.** The footer links to Discord, Facebook, Gravatar and Ko-fi because the old site did (the addresses are copied from it, not new). Remove any you no longer want public in `src/content/profile.yaml`. The name is written "Nguyen Tuan Anh" in headings and "Nguyễn Tuấn Anh" in the alternative text of certificates, which reproduces the certificate text; tell me if you want one spelling everywhere.
+
 ## Language
 
-- [ ] **Vietnamese review.** All Vietnamese text was written by me. Please read every `vi:` value, especially project summaries, skill descriptions and the interface dictionary (`src/i18n/vi.ts`, added in the next step).
+- [ ] **Vietnamese review.** All Vietnamese text was written by me. Please read every `vi:` value, especially project summaries, skill descriptions and the interface dictionary (`src/i18n/vi.ts`).
+
+- [ ] **Vietnamese wording to decide** (from the first review, which could only check consistency). The interface uses two names for the same thing: "Chế độ Dev" in the header and "Chế độ Developer" elsewhere (`src/i18n/vi.ts`), and "Mã nguồn" next to "Repository" for the code link. Tell me which of each you prefer and I will make them match.
+- [ ] **Smart5 details.** The mock case study says the project is "in development" and a "research" project. Neither comes from a source (the repository is private). If either is wrong, change `kind` or `status` in `src/content/projects/smart5.yaml`; the "Sample content" label stays while `sample: true`.
+- [ ] **Billy Portfolio case study.** It describes only what exists today (static output, React on demand for the command palette, shared bilingual content, accent-insensitive search). The Developer Mode desktop, terminal, window manager and QR tool are added to its text as each one is built; the unit tests refuse the text while those pages are still missing.
 
 ## Deployment
 

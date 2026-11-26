@@ -16,7 +16,12 @@ const label = `${palette.open} ${palette.shortcutHint}`;
 const labelMac = `${palette.open} ${palette.shortcutHintMac}`;
 ---
 
-<!-- Opened by src/features/command-palette/loader.ts. Without JavaScript this button does nothing, so it stays hidden until that script runs. -->
+<!--
+  Opened by src/features/command-palette/loader.ts. Without JavaScript this button does nothing
+  and is not hidden. The palette is an enhancement: from lg up the header links still reach every
+  page. Below lg the navigation lives in the mobile menu, which also needs JavaScript (a known
+  gap, logged as a deferred minor in docs/task-log.md).
+-->
 <button
   type="button"
   data-palette-trigger

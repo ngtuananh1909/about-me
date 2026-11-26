@@ -13,9 +13,12 @@ interface Props {
   variant?: 'bento' | 'list';
   /** Add the data attributes the listing's search and filters read. */
   filterable?: boolean;
+  /** The title's heading level. Cards sit under an h2 section on the homepage and under the h1 on the listing. */
+  headingLevel?: 2 | 3;
 }
 
-const { project, locale, variant = 'bento', filterable = false } = Astro.props;
+const { project, locale, variant = 'bento', filterable = false, headingLevel = 3 } = Astro.props;
+const Heading = `h${headingLevel}` as const;
 const dict = getDictionary(locale);
 const size = project.featured?.size ?? 'compact';
 
@@ -86,7 +89,7 @@ const linkClass =
         </Tag>
       )}
     </div>
-    <h3 class:list={['font-display text-on-surface', layout.title]}>{project.title}</h3>
+    <Heading class:list={['font-display text-on-surface', layout.title]}>{project.title}</Heading>
     <p class="text-body-md text-on-surface-variant">{project.summary}</p>
     {stack.length > 0 && (
       <ul class="flex flex-wrap gap-gutter-xs" aria-label={dict.projects.stackLabel}>

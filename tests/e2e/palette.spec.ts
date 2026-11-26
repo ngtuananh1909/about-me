@@ -88,6 +88,44 @@ test.describe('opening and closing', () => {
     await expect(page.locator('#palette-root')).toHaveCount(0);
     expect(await page.evaluate(() => document.documentElement.style.overflow)).toBe('');
   });
+
+  // Review 1, I-1. The image viewer is a native modal dialog in the top layer. A palette drawn
+  // under it could not take focus and the page would look frozen, so the shortcut waits.
+  test('does nothing while the image viewer is open and works again after it closes', async ({
+    page,
+  }) => {
+    await page.goto('/');
+    // Load the palette chunk first, so that a palette mounted wrongly would appear at once.
+    await openButton(page).focus();
+    await page.waitForFunction(() =>
+      performance.getEntriesByType('resource').some((entry) => /mount/.test(entry.name)),
+    );
+
+    const viewer = page.locator('#image-viewer');
+    const trigger = page.locator('#achievements [data-viewer-open]').first();
+    await trigger.click();
+    await expect(viewer).toBeVisible();
+
+    await page.keyboard.press('Control+k');
+    // Absence cannot be awaited, so give a wrongly mounted palette a moment to appear.
+    await page.evaluate(() => new Promise((resolve) => setTimeout(resolve, 250)));
+    await expect(page.locator('#palette-root')).toHaveCount(0);
+    await expect(viewer).toBeVisible();
+    expect(
+      await page.evaluate(() => document.getElementById('image-viewer')!.hasAttribute('inert')),
+    ).toBe(false);
+
+    await page.keyboard.press('Escape');
+    await expect(viewer).toBeHidden();
+    await expect(trigger).toBeFocused();
+    expect(await page.evaluate(() => document.documentElement.style.overflow)).toBe('');
+
+    await openWithShortcut(page);
+    await expect(input(page)).toBeFocused();
+    await page.keyboard.press('Escape');
+    await expect(dialog(page)).toBeHidden();
+    expect(await page.evaluate(() => document.documentElement.style.overflow)).toBe('');
+  });
 });
 
 test.describe('loading', () => {
@@ -192,7 +230,26 @@ test.describe('searching and running commands', () => {
     expect(await page.evaluate(() => localStorage.getItem('billy:locale'))).toBe('vi');
   });
 
-  test('enters Developer Mode and opens the QR tool', async ({ page }) => {
+  // The desktop and the QR tool are built in Tasks 12 and 13. Until then the target pages are
+  // stubbed on the network, so these tests still prove that Enter really navigates.
+  for (const [query, label, target] of [
+    ['developer mode', 'Enter Developer Mode', '/desktop/'],
+    ['qr', 'QR Generator', '/tools/qr/'],
+  ] as const) {
+    test(`pressing Enter on "${label}" navigates to ${target}`, async ({ page }) => {
+      await page.route(`**${target}`, (route) =>
+        route.fulfill({ status: 200, contentType: 'text/html', body: '<title>stub</title>' }),
+      );
+      await page.goto('/');
+      await openWithShortcut(page);
+      await input(page).fill(query);
+      await expect(dialog(page).getByRole('option').first()).toContainText(label);
+      await page.keyboard.press('Enter');
+      await expect(page).toHaveURL(new RegExp(`${target}$`));
+    });
+  }
+
+  test('lists the Developer Mode and QR commands with their addresses', async ({ page }) => {
     await page.goto('/');
     await openWithShortcut(page);
     await input(page).fill('developer mode');
@@ -270,6 +327,21 @@ test.describe('Vietnamese (review focus: diacritics)', () => {
     await expect(dialog(page).getByRole('option')).toContainText('FinPilot');
     await page.keyboard.press('Enter');
     await expect(page).toHaveURL(/\/vi\/projects\/finpilot\/$/);
+  });
+
+  // Review focus 4: "ung dung" must find "ứng dụng", and the accented form must find it too.
+  test('"ung dung" finds a description written as "ứng dụng", accented or not', async ({
+    page,
+  }) => {
+    await page.goto('/vi/');
+    await page.keyboard.press('Control+k');
+    const deadlineSlayer = dialog(page).getByRole('option', { name: /Deadline Slayer/ });
+    for (const query of ['ung dung', 'ứng dụng', 'ứng dung', 'UNG DUNG']) {
+      await input(page).fill(query);
+      await expect(deadlineSlayer, query).toBeVisible();
+    }
+    await input(page).fill('ung dungg');
+    await expect(deadlineSlayer).toBeHidden();
   });
 
   test('does not confuse short syllables with the middle of English words', async ({ page }) => {

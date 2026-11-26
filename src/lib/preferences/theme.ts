@@ -44,6 +44,16 @@ export function readThemePreference(env: ThemeEnv = defaultThemeEnv()): ThemePre
   return isThemePreference(stored) ? stored : 'system';
 }
 
+/**
+ * The preference in effect on this page. The page is the source of truth: the init script and
+ * applyTheme record it in `data-theme`, while storage may be blocked and then always says
+ * "system". Storage is only the fallback for a page that has not been themed yet.
+ */
+export function currentThemePreference(env: ThemeEnv = defaultThemeEnv()): ThemePreference {
+  const shown = env.root.dataset.theme;
+  return isThemePreference(shown) ? shown : readThemePreference(env);
+}
+
 export function applyTheme(preference: ThemePreference, env: ThemeEnv = defaultThemeEnv()): void {
   const resolved = resolveTheme(preference, env.prefersDark());
   env.root.classList.toggle('dark', resolved === 'dark');
@@ -68,7 +78,7 @@ export function setThemePreference(
 export function watchSystemTheme(env: ThemeEnv = defaultThemeEnv()): () => void {
   const query = window.matchMedia('(prefers-color-scheme: dark)');
   const onChange = () => {
-    if (readThemePreference(env) === 'system') applyTheme('system', env);
+    if (currentThemePreference(env) === 'system') applyTheme('system', env);
   };
   query.addEventListener('change', onChange);
   return () => query.removeEventListener('change', onChange);

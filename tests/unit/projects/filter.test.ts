@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { filterProjects, type Searchable } from '../../../src/lib/projects/filter';
+import { buildFilterUrl, filterProjects, type Searchable } from '../../../src/lib/projects/filter';
 
 const items: Array<Searchable & { slug: string }> = [
   {
@@ -164,5 +164,35 @@ describe('filterProjects', () => {
     const copy = [...items];
     filterProjects(items, { text: 'supabase', kind: 'all' });
     expect(items).toEqual(copy);
+  });
+});
+
+// Review 1, M-7. The shareable address of a filtered view.
+describe('buildFilterUrl', () => {
+  const here = { pathname: '/projects/', hash: '' };
+
+  it('is the plain path when nothing is filtered', () => {
+    expect(buildFilterUrl(here, '', 'all')).toBe('/projects/');
+    expect(buildFilterUrl(here, '   ', 'all')).toBe('/projects/');
+  });
+
+  it('carries the trimmed search text and the type', () => {
+    expect(buildFilterUrl(here, '  python ', 'automation')).toBe(
+      '/projects/?q=python&type=automation',
+    );
+    expect(buildFilterUrl(here, '', 'linux')).toBe('/projects/?type=linux');
+  });
+
+  it('encodes characters that would break the address, including Vietnamese', () => {
+    expect(buildFilterUrl(here, 'a&b=c', 'all')).toBe('/projects/?q=a%26b%3Dc');
+    expect(buildFilterUrl(here, 'ứng dụng', 'all')).toBe(
+      `/projects/?q=${encodeURIComponent('ứng dụng').replace(/%20/g, '+')}`,
+    );
+  });
+
+  it('keeps the #fragment the visitor arrived with', () => {
+    expect(buildFilterUrl({ pathname: '/vi/projects/', hash: '#results' }, 'x', 'all')).toBe(
+      '/vi/projects/?q=x#results',
+    );
   });
 });

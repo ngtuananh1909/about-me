@@ -8,7 +8,8 @@ export interface ShortcutEvent {
 
 /** Ctrl+K or Cmd+K, with no other modifier. Works on every platform. */
 export function isPaletteShortcut(event: ShortcutEvent): boolean {
-  if (event.key.toLowerCase() !== 'k') return false;
+  // Autofill and some assistive tools dispatch keydown events without a key.
+  if (typeof event.key !== 'string' || event.key.toLowerCase() !== 'k') return false;
   if (event.altKey || event.shiftKey) return false;
   return event.ctrlKey !== event.metaKey; // exactly one of the two
 }

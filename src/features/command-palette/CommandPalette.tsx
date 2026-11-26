@@ -17,6 +17,7 @@ import {
 import { useEffect, useId, useMemo, useRef, useState, type ComponentType } from 'react';
 import { GithubIcon } from '../../components/ui/brand-icons';
 import { formatMessage, selectPlural } from '../../i18n/format';
+import { lockScroll } from '../../lib/scroll-lock';
 import { rankItems } from '../../lib/search/rank';
 import {
   groupCommands,
@@ -50,6 +51,17 @@ export interface CommandPaletteProps {
   onClose: () => void;
 }
 
+/**
+ * True while an input method is composing text (Vietnamese Telex or VNI, for example). Enter then
+ * commits the syllable and Escape cancels it, so neither belongs to the palette. Safari reports the
+ * Enter that ends a composition with `isComposing` already false, but with the legacy keyCode 229,
+ * which is why that deprecated field is still read here.
+ */
+function isComposing(event: React.KeyboardEvent): boolean {
+  const legacy = event.nativeEvent as { keyCode?: number };
+  return event.nativeEvent.isComposing || legacy.keyCode === 229;
+}
+
 export function CommandPalette({ commands, strings, onRun, onClose }: CommandPaletteProps) {
   const baseId = useId();
   const listId = `${baseId}-list`;
@@ -76,11 +88,7 @@ export function CommandPalette({ commands, strings, onRun, onClose }: CommandPal
   useEffect(() => {
     inputRef.current?.focus();
     // Stop the page behind from scrolling while the palette is open.
-    const previous = document.documentElement.style.overflow;
-    document.documentElement.style.overflow = 'hidden';
-    return () => {
-      document.documentElement.style.overflow = previous;
-    };
+    return lockScroll();
   }, []);
 
   useEffect(() => {
@@ -94,6 +102,7 @@ export function CommandPalette({ commands, strings, onRun, onClose }: CommandPal
   };
 
   const onKeyDown = (event: React.KeyboardEvent<HTMLInputElement>) => {
+    if (isComposing(event)) return;
     switch (event.key) {
       case 'ArrowDown':
         event.preventDefault();

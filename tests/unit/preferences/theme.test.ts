@@ -6,6 +6,7 @@ import {
   THEME_INIT_SCRIPT,
   THEME_STORAGE_KEY,
   applyTheme,
+  currentThemePreference,
   isThemePreference,
   readThemePreference,
   resolveTheme,
@@ -37,6 +38,37 @@ function makeEnv(options: { stored?: string; prefersDark?: boolean; broken?: boo
   };
   return { env, root, target, data };
 }
+
+describe('currentThemePreference', () => {
+  // Review 1, M-1: the page is the source of truth, because storage may be blocked.
+  it('returns the choice the page is showing even when storage cannot remember it', () => {
+    const { env } = makeEnv({ broken: true });
+    setThemePreference('dark', env);
+    expect(readThemePreference(env)).toBe('system');
+    expect(currentThemePreference(env)).toBe('dark');
+  });
+
+  it('follows a later choice on the same page', () => {
+    const { env } = makeEnv({ broken: true });
+    setThemePreference('dark', env);
+    setThemePreference('light', env);
+    expect(currentThemePreference(env)).toBe('light');
+  });
+
+  it('falls back to storage when the page has not been themed yet', () => {
+    expect(currentThemePreference(makeEnv({ stored: 'dark' }).env)).toBe('dark');
+  });
+
+  it('ignores a value on the page that is not a known preference', () => {
+    const { env, root } = makeEnv({ stored: 'light' });
+    root.dataset.theme = 'purple';
+    expect(currentThemePreference(env)).toBe('light');
+  });
+
+  it('is system when there is neither a themed page nor a stored value', () => {
+    expect(currentThemePreference(makeEnv().env)).toBe('system');
+  });
+});
 
 describe('resolveTheme', () => {
   it.each([

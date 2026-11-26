@@ -40,7 +40,7 @@ const kinds = PROJECT_KINDS.filter((kind) => present.has(kind));
       class="grid grid-cols-1 items-stretch gap-gutter-md md:grid-cols-2 lg:grid-cols-3"
     >
       {projects.map((project) => (
-        <ProjectCard project={project} locale={locale} variant="list" filterable />
+        <ProjectCard project={project} locale={locale} variant="list" filterable headingLevel={2} />
       ))}
     </div>
 

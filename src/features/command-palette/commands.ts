@@ -1,4 +1,6 @@
-import { getAlternatePath, localizePath, type Dictionary, type Locale } from '../../i18n';
+import type { Dictionary } from '../../i18n';
+import type { Locale } from '../../i18n/locales';
+import { getAlternatePath, localizePath } from '../../i18n/paths';
 import type { ThemePreference } from '../../lib/preferences/theme';
 
 export type PaletteGroup = 'navigation' | 'projects' | 'profiles' | 'preferences';

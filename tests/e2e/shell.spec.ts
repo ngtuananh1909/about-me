@@ -93,6 +93,40 @@ test.describe('theme', () => {
     expect(await isDark(page)).toBe(true);
     expect(errors).toEqual([]);
   });
+
+  // Review 1, M-1. With storage blocked nothing can be remembered, so the menu and the system
+  // theme watcher must read the choice from the page, not from storage (which says "system").
+  test('with localStorage blocked the menu still shows the chosen theme and the choice sticks', async ({
+    page,
+  }) => {
+    await page.addInitScript(() => {
+      Object.defineProperty(window, 'localStorage', {
+        get() {
+          throw new DOMException('blocked', 'SecurityError');
+        },
+      });
+    });
+    await page.emulateMedia({ colorScheme: 'light' });
+    await page.goto('/');
+    await chooseTheme(page, 'Dark');
+
+    await page.getByRole('button', { name: 'Change theme' }).click();
+    await expect(page.getByRole('menuitemradio', { name: 'Dark' })).toHaveAttribute(
+      'aria-checked',
+      'true',
+    );
+    await expect(page.getByRole('menuitemradio', { name: 'System' })).toHaveAttribute(
+      'aria-checked',
+      'false',
+    );
+    await page.keyboard.press('Escape');
+
+    // The operating system changing theme must not undo an explicit choice.
+    await page.emulateMedia({ colorScheme: 'dark' });
+    await page.emulateMedia({ colorScheme: 'light' });
+    await page.evaluate(() => new Promise((resolve) => setTimeout(resolve, 150)));
+    expect(await isDark(page)).toBe(true);
+  });
 });
 
 test.describe('language', () => {
@@ -110,6 +144,22 @@ test.describe('language', () => {
     await toEn.click();
     await expect(page).toHaveURL(/localhost:\d+\/$/);
     await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+  });
+
+  // Review 1, I-2. The link's name is written in the page's own language ("Chuyển sang tiếng
+  // Anh" on /vi/), so a `lang` naming the other language made screen readers use the wrong voice.
+  test('the language link is named in the page language and does not claim the other one', async ({
+    page,
+  }) => {
+    await page.goto('/');
+    const toVi = page.getByRole('link', { name: 'Switch to Vietnamese' });
+    await expect(toVi).toHaveAttribute('hreflang', 'vi');
+    await expect(toVi).not.toHaveAttribute('lang', /.*/);
+
+    await page.goto('/vi/');
+    const toEn = page.getByRole('link', { name: 'Chuyển sang tiếng Anh' });
+    await expect(toEn).toHaveAttribute('hreflang', 'en');
+    await expect(toEn).not.toHaveAttribute('lang', /.*/);
   });
 
   test('the chosen language is remembered', async ({ page }) => {

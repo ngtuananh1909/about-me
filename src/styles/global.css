@@ -212,6 +212,9 @@
     background-color: var(--surface);
     color: var(--on-surface);
     scroll-behavior: smooth;
+    /* Keep the scrollbar's width reserved, so locking page scroll (palette, image viewer) does not
+       shift the page sideways by the width of the scrollbar. */
+    scrollbar-gutter: stable;
     scroll-padding-top: 6rem;
     -webkit-text-size-adjust: 100%;
   }

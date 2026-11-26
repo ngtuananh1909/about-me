@@ -255,6 +255,18 @@ test.describe('achievements', () => {
     await expect(viewer(page)).toContainText('Video Generation Track');
   });
 
+  // Review 1, M-8. Playwright's Chromium draws no scrollbar, so the sideways shift itself cannot
+  // be measured here; this pins the style that prevents it on browsers that do draw one.
+  test('reserves the scrollbar gutter so locking scroll does not shift the page', async ({
+    page,
+  }) => {
+    await page.goto('/');
+    const gutter = await page.evaluate(
+      () => getComputedStyle(document.documentElement).scrollbarGutter,
+    );
+    expect(gutter).toBe('stable');
+  });
+
   test('locks page scrolling while the viewer is open', async ({ page }) => {
     await page.goto('/');
     await triggers(page).first().click();

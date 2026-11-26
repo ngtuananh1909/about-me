@@ -36,9 +36,22 @@ export function setupPalette(): void {
     return pending;
   };
 
+  let palette: PaletteModule | null = null;
+  let loading = false;
+
   const toggle = async (opener: HTMLElement | null) => {
     try {
-      const palette = await load();
+      if (!palette) {
+        // Presses made while the first load is still running repeat the same request. Counting
+        // them would open the palette and then close it again before the visitor sees it.
+        if (loading) return;
+        loading = true;
+        try {
+          palette = await load();
+        } finally {
+          loading = false;
+        }
+      }
       if (palette.isPaletteOpen()) palette.closePalette();
       else palette.openPalette(opener);
     } catch {
@@ -63,6 +76,8 @@ export function setupPalette(): void {
     if (!isPaletteShortcut(event)) return;
     // Stop the browser's own Ctrl+K (address-bar search) before it acts.
     event.preventDefault();
+    // A held key repeats keydown; toggling on every repeat would make the palette flicker.
+    if (event.repeat) return;
     void toggle(document.activeElement instanceof HTMLElement ? document.activeElement : null);
   });
 }

@@ -22,6 +22,23 @@ export function searchableText(item: Searchable): string {
   return normalizeForSearch([item.title, item.summary, ...item.stack].join(' '));
 }
 
+export const QUERY_PARAM = 'q';
+export const TYPE_PARAM = 'type';
+
+/** The shareable address of a filtered view. Keeps the #fragment the visitor arrived with. */
+export function buildFilterUrl(
+  place: { pathname: string; hash: string },
+  text: string,
+  kind: string,
+): string {
+  const params = new URLSearchParams();
+  const trimmed = text.trim();
+  if (trimmed) params.set(QUERY_PARAM, trimmed);
+  if (kind !== 'all') params.set(TYPE_PARAM, kind);
+  const query = params.toString();
+  return `${place.pathname}${query ? `?${query}` : ''}${place.hash}`;
+}
+
 export function matchesKind(itemKind: string, kind: string): boolean {
   return kind === 'all' || itemKind === kind;
 }

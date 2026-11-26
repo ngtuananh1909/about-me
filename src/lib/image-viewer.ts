@@ -4,6 +4,7 @@
  * trap, Escape handling and inert background; this module adds focus restoration, backdrop
  * clicks and page-scroll locking.
  */
+import { lockScroll } from './scroll-lock';
 
 export interface ViewerContent {
   src: string;
@@ -21,6 +22,8 @@ function getViewer(): HTMLDialogElement | null {
 
 /** Remembers the element to refocus; kept per dialog so repeated opens never leak listeners. */
 const openers = new WeakMap<HTMLDialogElement, HTMLElement | null>();
+/** The scroll lock this dialog holds while open. At most one, however often it is reopened. */
+const scrollLocks = new WeakMap<HTMLDialogElement, () => void>();
 
 function setText(dialog: HTMLDialogElement, selector: string, value: string | undefined): void {
   const element = dialog.querySelector<HTMLElement>(selector);
@@ -41,12 +44,13 @@ export function openImageViewer(content: ViewerContent, opener?: HTMLElement | n
   setText(dialog, '[data-viewer-caption]', content.caption);
 
   openers.set(dialog, opener ?? (document.activeElement as HTMLElement | null));
-  document.documentElement.style.overflow = 'hidden';
+  if (!scrollLocks.has(dialog)) scrollLocks.set(dialog, lockScroll());
   if (!dialog.open) dialog.showModal();
 }
 
 function handleClose(dialog: HTMLDialogElement): void {
-  document.documentElement.style.overflow = '';
+  scrollLocks.get(dialog)?.();
+  scrollLocks.delete(dialog);
   const image = dialog.querySelector<HTMLImageElement>('[data-viewer-image]');
   // Drop the image so a slow connection never shows the previous picture on the next open.
   if (image) image.removeAttribute('src');

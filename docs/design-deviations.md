@@ -25,7 +25,7 @@ Stitch (`stitch_billy_portfolio_v2/`) is the visual reference. Each entry below 
 | Disabled "Resume (Soon)" button | No Resume button until a PDF exists | Brief: hide optional features that have no content. |
 | Cards print "Role: Content to be added later" and "Provisional" | Nothing is printed when a field is missing | Brief: no empty decorative text. Missing items are tracked in `CONTENT-TODO.md`. |
 | Compact cards have no cover | Same | Matches Stitch. Only the feature and medium cards show a labelled cover placeholder. |
-| Header: Billy, NTA, five links, Ctrl+K, EN, theme icon | Same, plus a theme menu (light, dark, system), a two-language link, a mobile menu and a skip link; the Ctrl+K button arrives with the palette (Task 11) | Brief: theme selection, language selection, mobile navigation, keyboard access. |
+| Header: Billy, NTA, five links, Ctrl+K, EN, theme icon | Same, plus a theme menu (light, dark, system), a two-language link, a mobile menu and a skip link; the Ctrl+K palette button sits in the control group (Task 11) | Brief: theme selection, language selection, mobile navigation, keyboard access. |
 
 ## Projects listing
 
@@ -52,7 +52,7 @@ Stitch (`stitch_billy_portfolio_v2/`) is the visual reference. Each entry below 
 | Stitch | Build | Reason |
 | --- | --- | --- |
 | A static mock over a skeleton page, with no keyboard behaviour | A real combobox: arrow keys, Home/End, Enter and Escape, with the active option announced through `aria-activedescendant` | The palette has to work for keyboard and screen-reader users. |
-| Flat list of results | Results grouped (Navigation, Projects, Profiles, Preferences, Tools), ordered by best match while searching and by a fixed order when the field is empty | Matches the mock's grouping and keeps the best match first once the visitor types. |
+| Flat list of results | Results grouped (Navigation & Mode, Projects, Profiles, Preferences), ordered by best match while searching and by a fixed order when the field is empty | Matches the mock's grouping and keeps the best match first once the visitor types. |
 | No count or empty state | A polite live region announces the number of results, and an empty query result shows a message (no empty listbox, which is invalid ARIA) | Screen-reader users hear the effect of typing. |
 | The page behind stays interactive | The page behind is `inert` and does not scroll while the palette is open; focus returns to whatever opened it | Standard modal behaviour. |
 | "Ctrl K" hint only | The header button shows the real shortcut for the platform (⌘ K on Apple devices) and works on touch through the same button | Phones have no keyboard shortcut. |

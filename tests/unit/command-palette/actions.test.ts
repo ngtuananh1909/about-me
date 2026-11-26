@@ -119,6 +119,16 @@ describe('isPaletteShortcut', () => {
     expect(isPaletteShortcut(key({ key: 'Control', ctrlKey: true }))).toBe(false);
   });
 
+  // Review 1, M-3. Browser autofill can dispatch keydown events that have no `key`. A document
+  // listener that throws on them would be an uncaught error on every autofill.
+  it('does not throw on a keydown event that has no key', () => {
+    const odd = { ctrlKey: true, metaKey: false, altKey: false, shiftKey: false } as Parameters<
+      typeof isPaletteShortcut
+    >[0];
+    expect(() => isPaletteShortcut(odd)).not.toThrow();
+    expect(isPaletteShortcut(odd)).toBe(false);
+  });
+
   it('ignores combinations that use extra modifiers', () => {
     expect(isPaletteShortcut(key({ ctrlKey: true, shiftKey: true }))).toBe(false);
     expect(isPaletteShortcut(key({ ctrlKey: true, altKey: true }))).toBe(false);
