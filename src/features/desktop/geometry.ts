@@ -21,6 +21,13 @@ export interface Size {
 
 /** How much of a titlebar must stay visible horizontally, in pixels. */
 export const TITLEBAR_VISIBLE_WIDTH = 96;
+/**
+ * The width of the window buttons at the right end of a titlebar, with their gaps and padding.
+ * Buttons do not start a drag, so when a window hangs off the LEFT edge, this much of the visible
+ * titlebar is not grabbable. The visible part must reach TITLEBAR_VISIBLE_WIDTH beyond it. The
+ * e2e suite measures the real buttons against this number.
+ */
+export const TITLEBAR_CONTROLS_WIDTH = 112;
 /** Height of a window titlebar. At least this much of the window stays above the workspace edge. */
 export const TITLEBAR_HEIGHT = 36;
 export const MIN_WINDOW_SIZE: Size = { width: 320, height: 200 };
@@ -63,12 +70,16 @@ export function clampRect(rect: Rect, workspace: Rect): Rect {
     between(finite(rect.height, MIN_WINDOW_SIZE.height), minHeight, workspace.height),
   );
 
-  const visible = Math.min(TITLEBAR_VISIBLE_WIDTH, width);
+  // Hanging off the right edge leaves the icon and the title visible: 96px of those is enough.
+  const visibleRight = Math.min(TITLEBAR_VISIBLE_WIDTH, width);
+  // Hanging off the left edge leaves the buttons visible, which cannot be dragged by. Another 96px
+  // beyond them must show, or the mouse could never take hold of the window again.
+  const visibleLeft = Math.min(TITLEBAR_VISIBLE_WIDTH + TITLEBAR_CONTROLS_WIDTH, width);
   const x = Math.round(
     between(
       finite(rect.x, workspace.x),
-      workspace.x + visible - width,
-      workspace.x + workspace.width - visible,
+      workspace.x + visibleLeft - width,
+      workspace.x + workspace.width - visibleRight,
     ),
   );
   const y = Math.round(
@@ -79,6 +90,40 @@ export function clampRect(rect: Rect, workspace: Rect): Rect {
     ),
   );
   return { x, y, width, height };
+}
+
+/** The edges a window can be dragged by: east, south, or the south-east corner. */
+export type ResizeHandle = 'e' | 's' | 'se';
+
+/**
+ * The window's new rectangle while one of its handles is dragged by (dx, dy) from the start of the
+ * drag. The top-left corner never moves. The size stays between the minimum and the room left to
+ * the workspace edge; a window that already hangs over the edge is never forced smaller, it just
+ * cannot grow further.
+ */
+export function resizeRect(
+  start: Rect,
+  handle: ResizeHandle,
+  dx: number,
+  dy: number,
+  workspace: Rect,
+): Rect {
+  const minWidth = Math.min(MIN_WINDOW_SIZE.width, workspace.width);
+  const minHeight = Math.min(MIN_WINDOW_SIZE.height, workspace.height);
+  const roomWidth = Math.max(start.width, workspace.x + workspace.width - start.x);
+  const roomHeight = Math.max(start.height, workspace.y + workspace.height - start.y);
+
+  const width =
+    handle === 'e' || handle === 'se'
+      ? Math.round(between(start.width + finite(dx, 0), minWidth, Math.max(minWidth, roomWidth)))
+      : start.width;
+  const height =
+    handle === 's' || handle === 'se'
+      ? Math.round(
+          between(start.height + finite(dy, 0), minHeight, Math.max(minHeight, roomHeight)),
+        )
+      : start.height;
+  return { x: start.x, y: start.y, width, height };
 }
 
 /** True when the whole rectangle lies inside the workspace (touching an edge counts as inside). */

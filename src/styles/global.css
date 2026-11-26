@@ -264,6 +264,12 @@
   }
 }
 
+/* The desktop is one fixed screen that never scrolls, so it has no scrollbar to make room for.
+   Reserving the gutter there only left an empty strip beside the wallpaper. */
+html[data-variant='desktop'] {
+  scrollbar-gutter: auto;
+}
+
 /* The Developer Mode background: an abstract wallpaper of my own design (public/wallpapers). */
 .desktop-wallpaper {
   background-color: var(--surface);

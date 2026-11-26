@@ -1,71 +1,20 @@
 // @vitest-environment jsdom
-import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react';
-import userEvent from '@testing-library/user-event';
+import { act, cleanup, fireEvent, screen, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { openAppInPlace } from '../../../src/features/command-palette/app-opener';
 import { APP_IDS } from '../../../src/features/desktop/app-meta';
-import { Desktop, type DesktopProps } from '../../../src/features/desktop/Desktop';
 import { en } from '../../../src/i18n/en';
 import { vi as viDict } from '../../../src/i18n/vi';
+import { installBrowserStubs, resizeWorkspace, setupDesktop } from './utils';
 
-// jsdom has no layout, so the workspace size comes from a stand-in ResizeObserver the test drives.
-const observers: Array<{ callback: ResizeObserverCallback; target?: Element }> = [];
-class FakeResizeObserver {
-  entry: { callback: ResizeObserverCallback; target?: Element };
-  constructor(callback: ResizeObserverCallback) {
-    this.entry = { callback };
-    observers.push(this.entry);
-  }
-  observe(target: Element) {
-    this.entry.target = target;
-  }
-  unobserve() {}
-  disconnect() {}
-}
-
-function resizeWorkspace(width: number, height: number) {
-  act(() => {
-    for (const { callback, target } of observers) {
-      if (target?.getAttribute('data-workspace') === null) continue;
-      callback(
-        [{ contentRect: { width, height }, target } as unknown as ResizeObserverEntry],
-        {} as ResizeObserver,
-      );
-    }
-  });
-}
-
-function setup(overrides: Partial<DesktopProps> = {}) {
-  const user = userEvent.setup();
-  const props: DesktopProps = {
-    locale: 'en',
-    strings: { desktop: en.desktop, qr: en.qr, theme: en.theme, language: en.language },
-    homeHref: '/',
-    languageHref: '/vi/desktop/',
-    ...overrides,
-  };
-  render(<Desktop {...props} />);
-  return { user, props };
-}
+const setup = setupDesktop;
 
 const windowNamed = (title: string) => screen.queryByRole('group', { name: title });
 const dockButton = (name: RegExp | string) =>
   within(screen.getByRole('navigation', { name: 'Applications' })).getByRole('button', { name });
 const zIndexOf = (element: HTMLElement) => Number(element.style.zIndex);
 
-beforeEach(() => {
-  observers.length = 0;
-  vi.stubGlobal('ResizeObserver', FakeResizeObserver);
-  window.matchMedia = ((query: string) => ({
-    matches: false,
-    media: query,
-    addEventListener: () => {},
-    removeEventListener: () => {},
-  })) as unknown as typeof window.matchMedia;
-  localStorage.clear();
-  document.documentElement.className = '';
-  delete document.documentElement.dataset.theme;
-});
+beforeEach(() => installBrowserStubs());
 
 afterEach(() => {
   cleanup();

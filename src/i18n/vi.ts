@@ -279,6 +279,8 @@ export const vi: Dictionary = {
       body: 'Một desktop kiểu Hyprland chạy hoàn toàn trong trình duyệt của bạn. Mở ứng dụng từ dock bên dưới.',
       avatarPlaceholder: 'Ảnh avatar anime (chỗ giữ chỗ)',
       openApp: 'Mở {app}',
+      keyboardHint:
+        'Alt + phím mũi tên di chuyển cửa sổ đang chọn. Alt + Shift + phím mũi tên đổi kích thước cửa sổ.',
     },
   },
   footer: {

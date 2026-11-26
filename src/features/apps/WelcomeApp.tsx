@@ -40,6 +40,7 @@ export function WelcomeApp({ strings, self, openApp, avatar }: WelcomeAppProps) 
         </div>
       </div>
       <p className="text-body-md text-on-surface-variant">{text.body}</p>
+      <p className="text-body-sm text-on-surface-variant">{text.keyboardHint}</p>
       <div className="flex flex-wrap gap-gutter-xs">
         {APP_IDS.filter((id) => id !== self).map((id) => (
           <button

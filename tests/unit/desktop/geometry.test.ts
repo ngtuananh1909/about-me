@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   CASCADE_STEP,
   MIN_WINDOW_SIZE,
+  TITLEBAR_CONTROLS_WIDTH,
   TITLEBAR_HEIGHT,
   TITLEBAR_VISIBLE_WIDTH,
   WORKSPACE_MARGIN,
@@ -10,6 +11,7 @@ import {
   fitRect,
   getWorkspaceRect,
   isInside,
+  resizeRect,
   type Rect,
 } from '../../../src/features/desktop/geometry';
 
@@ -36,10 +38,21 @@ describe('clampRect', () => {
     expect(clampRect(rect, workspace)).toEqual(rect);
   });
 
-  it('keeps at least 96px of the titlebar visible when dragged off the left edge', () => {
+  // Off the left edge, what stays visible is the RIGHT end of the titlebar, which holds the window
+  // buttons. Buttons do not start a drag, so 96px of the titlebar must remain beyond them or the
+  // window could never be grabbed by the mouse again.
+  it('keeps 96px of grabbable titlebar visible beyond the buttons when dragged off the left edge', () => {
     const result = clampRect({ x: -5000, y: 100, width: 500, height: 400 }, workspace);
-    expect(result.x + result.width).toBe(TITLEBAR_VISIBLE_WIDTH);
+    expect(result.x + result.width).toBe(TITLEBAR_VISIBLE_WIDTH + TITLEBAR_CONTROLS_WIDTH);
     expect(TITLEBAR_VISIBLE_WIDTH).toBe(96);
+    expect(TITLEBAR_CONTROLS_WIDTH).toBeGreaterThanOrEqual(104); // three 28px buttons and their gaps
+  });
+
+  it('lets a window that is narrower than the buttons plus 96px still sit fully inside', () => {
+    const narrow: Rect = { x: 0, y: 0, width: 200, height: 300 };
+    const result = clampRect({ x: -5000, y: 0, width: 200, height: 200 }, narrow);
+    expect(result.x).toBeGreaterThanOrEqual(0 - 1);
+    expect(result.x + result.width).toBeLessThanOrEqual(narrow.width + 1);
   });
 
   it('keeps at least 96px of the titlebar visible when dragged off the right edge', () => {
@@ -78,7 +91,7 @@ describe('clampRect', () => {
     const offset: Rect = { x: 50, y: 40, width: 800, height: 600 };
     const result = clampRect({ x: -1000, y: -100, width: 400, height: 300 }, offset);
     expect(result.y).toBe(40);
-    expect(result.x + result.width).toBe(50 + TITLEBAR_VISIBLE_WIDTH);
+    expect(result.x + result.width).toBe(50 + TITLEBAR_VISIBLE_WIDTH + TITLEBAR_CONTROLS_WIDTH);
   });
 
   it('rounds to whole pixels', () => {
@@ -109,6 +122,52 @@ describe('clampRect', () => {
   it('is idempotent: clamping a clamped rectangle changes nothing', () => {
     const once = clampRect({ x: -9000, y: 9000, width: 10, height: 9000 }, workspace);
     expect(clampRect(once, workspace)).toEqual(once);
+  });
+});
+
+describe('resizeRect', () => {
+  const start: Rect = { x: 100, y: 80, width: 500, height: 400 };
+
+  it('the east handle changes only the width', () => {
+    expect(resizeRect(start, 'e', 60, 999, workspace)).toEqual({ ...start, width: 560 });
+  });
+
+  it('the south handle changes only the height', () => {
+    expect(resizeRect(start, 's', 999, -50, workspace)).toEqual({ ...start, height: 350 });
+  });
+
+  it('the south-east corner changes both and never moves the window', () => {
+    const result = resizeRect(start, 'se', 40, 30, workspace);
+    expect(result).toEqual({ x: 100, y: 80, width: 540, height: 430 });
+  });
+
+  it('never goes below the minimum size', () => {
+    const result = resizeRect(start, 'se', -9000, -9000, workspace);
+    expect(result.width).toBe(MIN_WINDOW_SIZE.width);
+    expect(result.height).toBe(MIN_WINDOW_SIZE.height);
+  });
+
+  it('stops at the edge of the workspace instead of growing past it', () => {
+    const result = resizeRect(start, 'se', 9000, 9000, workspace);
+    expect(result.x + result.width).toBe(workspace.width);
+    expect(result.y + result.height).toBe(workspace.height);
+  });
+
+  it('keeps a window that already hangs over an edge at least at the minimum size', () => {
+    const hanging: Rect = { x: 1104, y: 80, width: 500, height: 400 };
+    const result = resizeRect(hanging, 'e', 50, 0, workspace);
+    expect(result.width).toBeGreaterThanOrEqual(MIN_WINDOW_SIZE.width);
+  });
+
+  it('rounds to whole pixels and ignores NaN', () => {
+    const result = resizeRect(start, 'se', 10.6, Number.NaN, workspace);
+    expect(Number.isInteger(result.width)).toBe(true);
+    expect(result.height).toBe(start.height);
+  });
+
+  it('does not change its input', () => {
+    const frozen = Object.freeze({ ...start });
+    expect(() => resizeRect(frozen, 'se', 10, 10, workspace)).not.toThrow();
   });
 });
 

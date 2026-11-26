@@ -11,6 +11,7 @@ import {
 } from '../../../src/features/desktop/window-manager';
 import {
   TITLEBAR_HEIGHT,
+  TITLEBAR_CONTROLS_WIDTH,
   TITLEBAR_VISIBLE_WIDTH,
   clampRect,
   getWorkspaceRect,
@@ -241,7 +242,9 @@ describe('move', () => {
   it('keeps the titlebar reachable however far the window is dragged', () => {
     const state = run(empty(), open('qr'), { type: 'move', appId: 'qr', x: -99999, y: 99999 });
     const rect = rectOf(state, 'qr');
-    expect(rect.x + rect.width).toBeGreaterThanOrEqual(TITLEBAR_VISIBLE_WIDTH);
+    expect(rect.x + rect.width).toBeGreaterThanOrEqual(
+      TITLEBAR_VISIBLE_WIDTH + TITLEBAR_CONTROLS_WIDTH,
+    );
     expect(rect.y).toBeLessThanOrEqual(workspace.height - TITLEBAR_HEIGHT);
   });
 
@@ -307,7 +310,9 @@ describe('viewport', () => {
     const area = getWorkspaceRect({ width: 800, height: 500 });
     for (const window of state.windows) {
       expect(window.rect.x, window.appId).toBeLessThanOrEqual(area.width - TITLEBAR_VISIBLE_WIDTH);
-      expect(window.rect.x + window.rect.width).toBeGreaterThanOrEqual(TITLEBAR_VISIBLE_WIDTH);
+      expect(window.rect.x + window.rect.width).toBeGreaterThanOrEqual(
+        Math.min(TITLEBAR_VISIBLE_WIDTH + TITLEBAR_CONTROLS_WIDTH, window.rect.width),
+      );
       expect(window.rect.y).toBeLessThanOrEqual(area.height - TITLEBAR_HEIGHT);
       expect(window.rect.y).toBeGreaterThanOrEqual(0);
       expect(window.rect.width).toBeLessThanOrEqual(area.width);

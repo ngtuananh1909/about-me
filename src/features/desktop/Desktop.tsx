@@ -127,6 +127,8 @@ export function Desktop({
       onMinimize={minimizeApp}
       onToggleMaximize={(appId) => dispatch({ type: 'toggleMaximize', appId })}
       onClose={closeApp}
+      onMove={(appId, x, y) => dispatch({ type: 'move', appId, x, y })}
+      onResize={(appId, rect) => dispatch({ type: 'resize', appId, rect })}
     />
   );
 }

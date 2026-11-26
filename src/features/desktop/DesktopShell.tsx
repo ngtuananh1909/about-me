@@ -3,6 +3,7 @@ import type { Locale } from '../../i18n/locales';
 import { APP_ICONS, renderApp } from './app-registry';
 import { APP_IDS, type AppId } from './app-meta';
 import { Dock } from './Dock';
+import type { Rect } from './geometry';
 import type { AnimeAvatar, DesktopStrings } from './types';
 import { Waybar } from './Waybar';
 import { Window } from './Window';
@@ -22,6 +23,8 @@ export interface DesktopShellProps {
   onMinimize: (appId: AppId) => void;
   onToggleMaximize: (appId: AppId) => void;
   onClose: (appId: AppId) => void;
+  onMove: (appId: AppId, x: number, y: number) => void;
+  onResize: (appId: AppId, rect: Rect) => void;
 }
 
 /** The layout of the desktop: status bar on top, the window area, and the dock below. */
@@ -39,12 +42,14 @@ export function DesktopShell({
   onMinimize,
   onToggleMaximize,
   onClose,
+  onMove,
+  onResize,
 }: DesktopShellProps) {
   const text = strings.desktop;
   const focusedTitle = focusedAppId ? text.apps[focusedAppId].title : text.noWindow;
 
   return (
-    <div className="desktop-wallpaper relative flex h-dvh flex-col overflow-hidden text-on-surface">
+    <div className="desktop-wallpaper relative flex h-dvh flex-col overflow-clip text-on-surface">
       <h1 className="sr-only">{text.title}</h1>
       <Waybar
         locale={locale}
@@ -61,12 +66,15 @@ export function DesktopShell({
         tabIndex={-1}
         data-workspace
         aria-label={text.workspaceLabel}
-        className="relative isolate min-h-0 flex-1 outline-none"
+        // `overflow-clip`, not `hidden`: a window that sticks out is cut off at the edge, and the
+        // browser cannot scroll this area to reveal it when the window gets focus (hidden can).
+        className="relative isolate min-h-0 flex-1 overflow-clip outline-none"
       >
         {state.windows.map((window) => (
           <Window
             key={window.appId}
             state={window}
+            workspace={state.workspace}
             title={text.apps[window.appId].title}
             appName={text.apps[window.appId].name}
             Icon={APP_ICONS[window.appId]}
@@ -76,6 +84,8 @@ export function DesktopShell({
             onMinimize={() => onMinimize(window.appId)}
             onToggleMaximize={() => onToggleMaximize(window.appId)}
             onClose={() => onClose(window.appId)}
+            onMove={(x, y) => onMove(window.appId, x, y)}
+            onResize={(rect) => onResize(window.appId, rect)}
           >
             {renderApp(window.appId, { strings, openApp: onOpen, animeAvatar })}
           </Window>

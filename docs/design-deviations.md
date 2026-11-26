@@ -86,3 +86,14 @@ Stitch (`stitch_billy_portfolio_v2/`) is the visual reference. Each entry below 
 | Welcome shows a photo | A labelled "Anime avatar placeholder" until `animeAvatar` is set in `profile.yaml` | No image was provided and none was invented. |
 | Tailwind CDN classes `light-*` and `dark-*` | The semantic theme tokens used by the rest of the site | One theme system, and the choice persists across both modes. |
 | Phone layout is the same desktop | Below 768px it is still the desktop for now; Task 21 replaces it with a launcher and full-screen apps | Windows scroll inside themselves at 390px, which is usable but cramped. |
+
+## Window input
+
+| Stitch | Build | Reason |
+| --- | --- | --- |
+| Windows are fixed in a grid; the buttons are drawn but do nothing | Windows drag by their titlebar, resize by the east edge, the south edge and the south-east corner, and move or resize from the keyboard (Alt and the arrows, Alt+Shift and the arrows) | Floating windows are the point of a Hyprland-style desktop, and the keyboard must reach everything the mouse does. |
+| No rule for how far a window may go | At least 96px of titlebar always stays on screen. Off the left edge, where the buttons stay visible, 96px of plain titlebar must show beyond them | Buttons do not start a drag, so otherwise a window pushed off the left edge could never be taken hold of again. |
+| Windows may extend past the desktop | The window area clips at its edge, and the browser cannot scroll it to reveal a window | Focusing a window that stuck out scrolled the desktop and pushed the status bar off screen, and the window drew over the dock. |
+| No resize handles | Handles are invisible, hidden from assistive technology and not tab stops; the cursor changes over them | The keyboard shortcuts are the accessible way to resize. |
+| No hint of the shortcuts | The Welcome window says how to move and resize with the keyboard, in both languages | They cannot be discovered otherwise. |
+| The page shows no scrollbar room | The desktop reserves no scrollbar gutter, unlike the rest of the site | It is one fixed screen. The gutter, kept on ordinary pages so that locking scroll does not shift them, left an empty strip beside the wallpaper. |

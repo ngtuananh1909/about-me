@@ -279,6 +279,7 @@ export const en = {
       body: 'A Hyprland-style desktop that runs entirely in your browser. Open apps from the dock below.',
       avatarPlaceholder: 'Anime avatar placeholder',
       openApp: 'Open {app}',
+      keyboardHint: 'Alt + arrow keys move the focused window. Alt + Shift + arrow keys resize it.',
     },
   },
   footer: {

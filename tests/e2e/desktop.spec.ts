@@ -549,3 +549,34 @@ test.describe('accessibility', () => {
     expect(joined).toContain('QR Tool');
   });
 });
+
+// Found in a screenshot: the site-wide `scrollbar-gutter: stable` (Review 1, M-8) left an empty
+// strip down the right edge of the desktop, which never scrolls and so never needs the gutter.
+test.describe('the desktop fills the browser window', () => {
+  for (const path of ['/desktop/', '/vi/desktop/']) {
+    test(`${path}: nothing is reserved beside it`, async ({ page }) => {
+      await page.setViewportSize({ width: 1100, height: 640 });
+      await open(page, path);
+      const sizes = await page.evaluate(() => {
+        const root = document.querySelector('main[data-workspace]')!.parentElement!;
+        return {
+          root: Math.round(root.getBoundingClientRect().width),
+          inner: window.innerWidth,
+          gutter: getComputedStyle(document.documentElement).scrollbarGutter,
+        };
+      });
+      expect(sizes.root).toBe(sizes.inner);
+      expect(sizes.gutter).toBe('auto');
+    });
+  }
+
+  test('ordinary pages still reserve the gutter, so locking scroll does not shift them', async ({
+    page,
+  }) => {
+    await page.goto('/');
+    const gutter = await page.evaluate(
+      () => getComputedStyle(document.documentElement).scrollbarGutter,
+    );
+    expect(gutter).toBe('stable');
+  });
+});
