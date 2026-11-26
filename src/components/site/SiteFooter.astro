@@ -1,0 +1,55 @@
+---
+import { getDictionary, localizePath, type Locale } from '../../i18n';
+import { getProfile } from '../../lib/content/queries';
+import ExternalLink from '../ui/ExternalLink.astro';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const dict = getDictionary(locale).footer;
+const profile = await getProfile(locale);
+const { links } = profile;
+
+// Only links the owner has provided are shown, so a missing LinkedIn or resume leaves no gap.
+const contacts = [
+  { label: dict.email, href: links.email },
+  { label: dict.github, href: links.github },
+  links.leetcode && { label: dict.leetcode, href: links.leetcode },
+  links.linkedin && { label: dict.linkedin, href: links.linkedin },
+  links.discord && { label: dict.discord, href: links.discord },
+  links.facebook && { label: dict.facebook, href: links.facebook },
+  links.gravatar && { label: dict.gravatar, href: links.gravatar },
+  links.kofi && { label: dict.kofi, href: links.kofi },
+].filter((item): item is { label: string; href: string } => Boolean(item));
+
+const linkClass =
+  'min-h-11 items-center px-gutter-xs text-label-md text-on-surface-variant hover:text-primary lg:min-h-0';
+---
+
+<footer
+  id="contact"
+  class="mx-auto flex w-full max-w-6xl flex-col gap-gutter-lg border-t border-outline-variant px-gutter-md pb-gutter-xl pt-gutter-lg md:px-page-margin lg:flex-row lg:items-start lg:justify-between"
+>
+  <div class="flex max-w-md flex-col gap-gutter-xs">
+    <span class="font-display text-title-md text-on-surface">
+      {profile.name} ({profile.nickname})
+    </span>
+    <span class="text-body-sm text-on-surface-variant">{dict.builtWith}</span>
+  </div>
+  <nav aria-label={dict.contact}>
+    <ul class="flex flex-wrap items-center gap-x-gutter-md gap-y-gutter-xs">
+      {contacts.map((contact) => (
+        <li>
+          <ExternalLink href={contact.href} label={contact.label} icon={false} class={linkClass} />
+        </li>
+      ))}
+      <li>
+        <a href={localizePath('/tools/qr/', locale)} class:list={['inline-flex', linkClass]}>
+          {dict.qrTool}
+        </a>
+      </li>
+    </ul>
+  </nav>
+</footer>

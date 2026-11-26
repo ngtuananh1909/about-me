@@ -1,0 +1,28 @@
+---
+import { getAlternatePath, getDictionary, getLocaleFromPath, type Locale } from '../../i18n';
+
+const path = Astro.url.pathname;
+const current: Locale = getLocaleFromPath(path);
+const other: Locale = current === 'en' ? 'vi' : 'en';
+const dict = getDictionary(current);
+---
+
+<!-- A real link, so it works without JavaScript. shell.ts also saves the choice on click. -->
+<a
+  href={getAlternatePath(path)}
+  hreflang={other}
+  lang={other}
+  aria-label={dict.language.switchTo}
+  data-locale-link={other}
+  class="inline-flex min-h-11 min-w-11 items-center justify-center gap-gutter-xs rounded-control border border-outline-variant bg-surface-container px-gutter-sm font-mono text-mono-sm transition-state hover:border-primary lg:min-h-9"
+>
+  <span aria-hidden="true" class="font-semibold text-primary">
+    {dict.language.current}
+  </span>
+  <span aria-hidden="true" class="text-outline-variant">
+    /
+  </span>
+  <span aria-hidden="true" class="text-on-surface-variant">
+    {dict.language.other}
+  </span>
+</a>

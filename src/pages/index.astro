@@ -16,48 +16,45 @@ const [profile, featured] = await Promise.all([getProfile('en'), getFeaturedProj
 <BaseLayout
   title="Nguyen Tuan Anh (Billy): Software Engineer"
   description="Portfolio of Nguyen Tuan Anh (Billy): projects, technical stack and engineering experience."
-  locale="en"
 >
   <!-- Temporary primitives showcase; replaced by the real homepage in Task 7. -->
-  <main class="bg-grid mx-auto flex max-w-6xl flex-col gap-section px-page-margin py-gutter-xl">
-    <SectionHeader level={1} title="Nguyen Tuan Anh" description="Design primitives preview." />
-    <Card id="projects" class="flex flex-col gap-gutter-md p-gutter-lg" data-testid="primitives">
-      <div class="flex items-center gap-gutter-sm">
-        <Image
-          src={profile.portrait}
-          alt={profile.portraitAlt}
-          width={80}
-          height={80}
-          class="size-20 rounded-lg object-cover"
-        />
-        <Monogram />
-        <Tag tone="primary" shape="pill">
-          @{profile.nickname}
-        </Tag>
-        <Tag tone="success" shape="pill">
-          Live
-        </Tag>
-      </div>
-      <div class="flex flex-wrap gap-gutter-sm">
-        <Button variant="primary" href="#projects">
-          Explore Projects
-        </Button>
-        <Button variant="secondary">Secondary</Button>
-        <Button variant="ghost" disabled>
-          Disabled
-        </Button>
-        <ExternalLink href={profile.links.github} label="GitHub" />
-      </div>
-      <Placeholder label="Project screenshot coming soon" class="h-32" />
-      <!-- Temporary content-layer checks (see tests/e2e/content.spec.ts). -->
-      <ol data-testid="featured-check" class="list-decimal pl-gutter-lg text-body-md">
-        {featured.map((project) => (
-          <li>{project.title}</li>
-        ))}
-      </ol>
-      <p data-testid="profile-check" class="font-mono text-mono-sm">
-        {profile.links.email}
-      </p>
-    </Card>
-  </main>
+  <SectionHeader level={1} title="Nguyen Tuan Anh" description="Design primitives preview." />
+  <Card id="projects" class="flex flex-col gap-gutter-md p-gutter-lg" data-testid="primitives">
+    <div class="flex items-center gap-gutter-sm">
+      <Image
+        src={profile.portrait}
+        alt={profile.portraitAlt}
+        width={80}
+        height={80}
+        class="size-20 rounded-lg object-cover"
+      />
+      <Monogram />
+      <Tag tone="primary" shape="pill">
+        @{profile.nickname}
+      </Tag>
+      <Tag tone="success" shape="pill">
+        Live
+      </Tag>
+    </div>
+    <div class="flex flex-wrap gap-gutter-sm">
+      <Button variant="primary" href="#projects">
+        Explore Projects
+      </Button>
+      <Button variant="secondary">Secondary</Button>
+      <Button variant="ghost" disabled>
+        Disabled
+      </Button>
+      <ExternalLink href={profile.links.github} label="GitHub" />
+    </div>
+    <Placeholder label="Project screenshot coming soon" class="h-32" />
+    <!-- Temporary content-layer checks (see tests/e2e/content.spec.ts). -->
+    <ol data-testid="featured-check" class="list-decimal pl-gutter-lg text-body-md">
+      {featured.map((project) => (
+        <li>{project.title}</li>
+      ))}
+    </ol>
+    <p data-testid="profile-check" class="font-mono text-mono-sm">
+      {profile.links.email}
+    </p>
+  </Card>
 </BaseLayout>

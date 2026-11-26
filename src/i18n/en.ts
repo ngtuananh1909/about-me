@@ -17,6 +17,7 @@ export const en = {
   },
   nav: {
     primaryLabel: 'Primary',
+    menuLabel: 'Menu',
     home: 'Home',
     projects: 'Projects',
     techStack: 'Tech Stack',

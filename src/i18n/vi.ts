@@ -15,6 +15,7 @@ export const vi: Dictionary = {
   },
   nav: {
     primaryLabel: 'Điều hướng chính',
+    menuLabel: 'Menu',
     home: 'Trang chủ',
     projects: 'Dự án',
     techStack: 'Công nghệ',

@@ -1,0 +1,50 @@
+---
+import { getDictionary, getLocaleFromPath } from '../../i18n';
+import Icon from '../ui/Icon.astro';
+import type { IconName } from '../ui/icons';
+
+const dict = getDictionary(getLocaleFromPath(Astro.url.pathname));
+const options: Array<{ value: 'light' | 'dark' | 'system'; label: string; icon: IconName }> = [
+  { value: 'light', label: dict.theme.light, icon: 'sun' },
+  { value: 'dark', label: dict.theme.dark, icon: 'moon' },
+  { value: 'system', label: dict.theme.system, icon: 'monitor' },
+];
+---
+
+<!-- Behaviour (open, arrow keys, Escape, persistence) lives in src/scripts/shell.ts. -->
+<div class="relative" data-theme-menu>
+  <button
+    type="button"
+    aria-haspopup="menu"
+    aria-expanded="false"
+    aria-controls="theme-menu-list"
+    aria-label={dict.theme.switch}
+    data-theme-toggle
+    class="inline-flex size-11 items-center justify-center rounded-control border border-outline-variant bg-surface-container text-on-surface-variant transition-state hover:border-primary hover:text-on-surface lg:size-9"
+  >
+    <Icon name="sun" size={18} class="hidden dark:block" />
+    <Icon name="moon" size={18} class="dark:hidden" />
+  </button>
+  <div
+    id="theme-menu-list"
+    role="menu"
+    aria-label={dict.theme.label}
+    hidden
+    class="absolute right-0 top-full z-40 mt-gutter-xs w-44 rounded-md border border-outline-variant bg-surface-container-lowest p-gutter-xs shadow-lg dark:bg-surface-container-high"
+  >
+    {options.map((option) => (
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-theme-value={option.value}
+        class="group flex min-h-11 w-full items-center gap-gutter-sm rounded-control px-gutter-sm text-left text-label-lg text-on-surface transition-state hover:bg-surface-container aria-checked:font-semibold aria-checked:text-primary"
+      >
+        <Icon name={option.icon} size={16} />
+        <span>{option.label}</span>
+        <Icon name="check" size={16} class="ml-auto opacity-0 group-aria-checked:opacity-100" />
+      </button>
+    ))}
+  </div>
+</div>

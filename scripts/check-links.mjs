@@ -1,6 +1,7 @@
 // Walks dist/**/*.html and verifies that every internal href/src resolves to a built file.
 // Usage: node scripts/check-links.mjs [distDir]
 import { readdir, readFile, stat } from 'node:fs/promises';
+import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { JSDOM } from 'jsdom';
 
@@ -45,6 +46,14 @@ function isInternal(value) {
   return !value.startsWith('//');
 }
 
+// Routes and anchors that a later task will create. Each task removes its own entries; an entry that
+// already exists in the build is reported as stale so the list cannot rot. Task 24 requires it empty.
+const pendingFile = path.resolve('scripts/pending-routes.json');
+const pending = new Set(
+  existsSync(pendingFile) ? JSON.parse(await readFile(pendingFile, 'utf8')) : [],
+);
+let skipped = 0;
+
 const htmlFiles = await listHtmlFiles(distDir);
 const problems = [];
 let checked = 0;
@@ -66,6 +75,10 @@ for (const file of htmlFiles) {
     const raw = element.getAttribute('href') ?? element.getAttribute('src') ?? '';
     if (!isInternal(raw)) continue;
     const url = new URL(raw, `${ORIGIN}${pagePath}`);
+    if (pending.has(url.pathname) || pending.has(`${url.pathname}${url.hash}`)) {
+      skipped += 1;
+      continue;
+    }
     checked += 1;
     if (!(await resolvesToFile(url.pathname))) {
       problems.push(`${pagePath} -> ${raw}`);
@@ -82,11 +95,31 @@ for (const file of htmlFiles) {
   }
 }
 
+for (const entry of pending) {
+  const [entryPath] = entry.split('#');
+  const entryHash = entry.includes('#') ? entry.slice(entry.indexOf('#') + 1) : '';
+  const file = path.join(distDir, decodeURIComponent(entryPath), 'index.html');
+  if (!(await exists(file))) continue;
+  if (!entryHash) {
+    problems.push(
+      `stale pending route ${entry} now exists: remove it from scripts/pending-routes.json`,
+    );
+  } else {
+    const { document } = new JSDOM(await readFile(file, 'utf8')).window;
+    if (document.getElementById(entryHash)) {
+      problems.push(
+        `stale pending anchor ${entry} now exists: remove it from scripts/pending-routes.json`,
+      );
+    }
+  }
+}
+
 if (problems.length > 0) {
   console.error(`Broken internal links (${problems.length}):`);
   for (const problem of [...new Set(problems)]) console.error(`  ${problem}`);
   process.exit(1);
 }
+const note = skipped > 0 ? ` (${skipped} references to pending routes skipped)` : '';
 console.log(
-  `Checked ${checked} internal references across ${htmlFiles.length} pages: no broken links.`,
+  `Checked ${checked} internal references across ${htmlFiles.length} pages: no broken links${note}.`,
 );

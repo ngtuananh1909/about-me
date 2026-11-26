@@ -22,7 +22,7 @@ test.describe('design tokens', () => {
 
   test('external links open safely in a new tab and announce it', async ({ page }) => {
     await page.goto('/');
-    const link = page.getByRole('link', { name: /GitHub/ });
+    const link = page.getByTestId('primitives').getByRole('link', { name: /GitHub/ });
     await expect(link).toHaveAttribute('target', '_blank');
     await expect(link).toHaveAttribute('rel', 'noopener noreferrer');
     await expect(link.locator('.sr-only')).toHaveText('(opens in new tab)');
