@@ -7,7 +7,7 @@ interface Props {
   title: string;
   description: string;
   locale: Locale;
-  /** Social preview image. Rendered as a square JPEG at 600px. */
+  /** Social preview image. Rendered as a square JPEG, at most 600px. */
   ogImage?: ImageMetadata;
   ogImageAlt?: string;
   /** Emit hreflang alternates. Turn off for pages that exist in one language only. */
@@ -31,8 +31,10 @@ const canonical = new URL(path, site).href;
 const enUrl = new URL(localizePath(path, 'en'), site).href;
 const viUrl = new URL(localizePath(path, 'vi'), site).href;
 
+// Never request more pixels than the source has, so the declared size matches the file.
+const ogSize = ogImage ? Math.min(600, ogImage.width, ogImage.height) : 0;
 const image = ogImage
-  ? await getImage({ src: ogImage, width: 600, height: 600, format: 'jpg' })
+  ? await getImage({ src: ogImage, width: ogSize, height: ogSize, format: 'jpg' })
   : undefined;
 const imageUrl = image ? new URL(image.src, site).href : undefined;
 
@@ -61,8 +63,8 @@ const ogLocaleAlternate = locale === 'vi' ? 'en_US' : 'vi_VN';
 {imageUrl && (
   <>
     <meta property="og:image" content={imageUrl} />
-    <meta property="og:image:width" content="600" />
-    <meta property="og:image:height" content="600" />
+    <meta property="og:image:width" content={String(ogSize)} />
+    <meta property="og:image:height" content={String(ogSize)} />
     {ogImageAlt && <meta property="og:image:alt" content={ogImageAlt} />}
   </>
 )}

@@ -19,7 +19,7 @@ main:
   education:
     en: Software engineering student at Ton Duc Thang University
     vi: Sinh viên kỹ thuật phần mềm tại Đại học Tôn Đức Thắng
-  portrait: ../assets/profile/portrait.jpg
+  portrait: ../assets/profile/portrait-headshot.jpg
   portraitAlt:
     en: Portrait of Nguyen Tuan Anh in a white shirt and dark tie
     vi: Ảnh chân dung Nguyen Tuan Anh mặc áo sơ mi trắng, đeo cà vạt tối màu

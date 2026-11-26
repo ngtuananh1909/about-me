@@ -2,6 +2,11 @@ import type { Dictionary } from './types';
 
 /** Vietnamese interface text. Written by the assistant; the owner reviews it (CONTENT-TODO.md). */
 export const vi: Dictionary = {
+  seo: {
+    homeTitle: 'Nguyen Tuan Anh (Billy): Kỹ sư phần mềm',
+    homeDescription:
+      'Portfolio của Nguyen Tuan Anh (Billy), kỹ sư phần mềm và lập trình thi đấu. Dự án, công nghệ và kinh nghiệm kỹ thuật.',
+  },
   common: {
     skipToContent: 'Chuyển đến nội dung',
     opensInNewTab: '(mở trong tab mới)',

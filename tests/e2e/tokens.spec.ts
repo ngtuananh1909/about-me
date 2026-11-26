@@ -22,7 +22,7 @@ test.describe('design tokens', () => {
 
   test('external links open safely in a new tab and announce it', async ({ page }) => {
     await page.goto('/');
-    const link = page.getByTestId('primitives').getByRole('link', { name: /GitHub/ });
+    const link = page.locator('#about').getByRole('link', { name: /GitHub/ });
     await expect(link).toHaveAttribute('target', '_blank');
     await expect(link).toHaveAttribute('rel', 'noopener noreferrer');
     await expect(link.locator('.sr-only')).toHaveText('(opens in new tab)');
@@ -30,7 +30,7 @@ test.describe('design tokens', () => {
 
   test('placeholders are labelled', async ({ page }) => {
     await page.goto('/');
-    await expect(page.locator('[data-placeholder]')).toContainText(
+    await expect(page.locator('[data-placeholder]').first()).toContainText(
       'Project screenshot coming soon',
     );
   });

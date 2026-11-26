@@ -12,7 +12,12 @@ const Heading = level === 1 ? 'h1' : 'h2';
 const hasAction = Astro.slots.has('action');
 ---
 
-<div class:list={['flex items-end justify-between gap-gutter-md', className]}>
+<div
+  class:list={[
+    'flex flex-col items-start gap-gutter-sm sm:flex-row sm:items-end sm:justify-between sm:gap-gutter-md',
+    className,
+  ]}
+>
   <div class="min-w-0">
     <Heading
       id={id}

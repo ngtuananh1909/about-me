@@ -117,13 +117,25 @@ describe('profile', () => {
     expect(links.resume).toBeUndefined();
   });
 
-  it('points the portrait at the avatar4 photo', () => {
+  it('uses a square headshot crop derived from the avatar4 photo', () => {
     const portrait = resolveImage(profileFile, profile.portrait as string);
     expect(existsSync(portrait)).toBe(true);
     const bytes = readFileSync(portrait);
-    expect(bytes.length).toBeGreaterThan(10_000);
-    // The portrait is a JPEG copy of public/assets/avatar4.png.
-    expect(bytes.subarray(0, 3).toString('hex')).toBe('ffd8ff');
+    expect(bytes.subarray(0, 3).toString('hex')).toBe('ffd8ff'); // JPEG
+    // JPEG SOF0/SOF2 marker holds height then width, big-endian.
+    const sof = bytes.findIndex(
+      (byte, i) => byte === 0xff && (bytes[i + 1] === 0xc0 || bytes[i + 1] === 0xc2),
+    );
+    const height = bytes.readUInt16BE(sof + 5);
+    const width = bytes.readUInt16BE(sof + 7);
+    expect(width).toBe(height);
+    expect(width).toBeGreaterThanOrEqual(320);
+  });
+
+  it('keeps the original full-frame photo byte-identical to public/assets/avatar4.png', () => {
+    const original = readFileSync('public/assets/avatar4.png');
+    const copy = readFileSync(path.join(CONTENT_DIR, '../assets/profile/portrait.jpg'));
+    expect(copy.equals(original)).toBe(true);
   });
 
   it('describes the current Arch Linux setup, not the old Ubuntu one', () => {

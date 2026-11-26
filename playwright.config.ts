@@ -1,6 +1,8 @@
 import { defineConfig, devices } from '@playwright/test';
 
-const PORT = 4321;
+// A dedicated port and no server reuse: tests must always run against a fresh production build,
+// never a dev server that happens to be listening on the usual Astro port (4321).
+const PORT = 4331;
 
 export default defineConfig({
   testDir: 'tests/e2e',
@@ -27,7 +29,7 @@ export default defineConfig({
   webServer: {
     command: `STATS_SOURCE=fixture npm run build && npx astro preview --port ${PORT}`,
     url: `http://localhost:${PORT}`,
-    reuseExistingServer: !process.env.CI,
+    reuseExistingServer: false,
     timeout: 240_000,
   },
 });

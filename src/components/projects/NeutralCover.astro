@@ -1,0 +1,28 @@
+---
+import { Image } from 'astro:assets';
+import { getDictionary, type Locale } from '../../i18n';
+import type { ProjectView } from '../../lib/content/types';
+import Placeholder from '../ui/Placeholder.astro';
+
+interface Props {
+  project: ProjectView;
+  locale: Locale;
+  /** Tailwind height class for the cover box. */
+  heightClass?: string;
+}
+
+const { project, locale, heightClass = 'h-52' } = Astro.props;
+const label = getDictionary(locale).projects.coverPlaceholder;
+---
+
+{project.cover ? (
+  <Image
+    src={project.cover}
+    alt={project.coverAlt ?? ''}
+    width={800}
+    class:list={['w-full rounded-md border border-outline-variant object-cover', heightClass]}
+    loading="lazy"
+  />
+) : (
+  <Placeholder label={label} icon="image" class={heightClass} />
+)}

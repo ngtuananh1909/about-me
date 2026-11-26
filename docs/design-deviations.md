@@ -1,0 +1,28 @@
+# Design deviations from the Stitch export
+
+Stitch (`stitch_billy_portfolio_v2/`) is the visual reference. Each entry below is a place where the build differs on purpose, with the reason. Task 23 compares the finished site against Stitch and adds anything found there.
+
+## Tokens and styling
+
+| Stitch | Build | Reason |
+| --- | --- | --- |
+| Separate `light-*` and `dark-*` colour classes (`bg-light-surface dark:bg-dark-surface`) | One semantic variable per role that changes under `.dark` (`bg-surface`) | One class works in both themes and avoids 140 paired `dark:` variants. Every colour value is the Stitch value; the contrast test confirms WCAG AA for the 7 text pairs the UI uses in both themes. |
+| `rounded` = 8px (Tailwind 3 default radius override) | `rounded-control` = 8px; `rounded-sm/md/lg/xl` = 6/12/16/20px | Tailwind 4 has no default-radius override. |
+| Dark theme only on the desktop homepage; every other screen is light-only | Dark theme on every screen, built from the Stitch dark tokens | The brief requires light, dark and system everywhere. |
+| Cards use `dark-surface-container` in dark mode | `Card` uses `dark:bg-surface-container` | The semantic `surface-container-lowest` is darker than the page in dark mode. |
+| Remote Google Fonts, Tailwind CDN and Material Symbols | Self-hosted Space Grotesk, Inter and JetBrains Mono (latin, latin-ext, vietnamese) and Lucide icons | Performance, privacy and Vietnamese coverage. Lucide 1.x has no brand icons, so the GitHub mark is a small custom SVG. |
+| Fantasque Sans Mono named as the Developer Mode font; Stitch substitutes JetBrains Mono | `--font-term` tries Fantasque Sans Mono if installed, then JetBrains Mono | Matches the brief without shipping a font that is not on Google Fonts. |
+
+## Homepage
+
+| Stitch | Build | Reason |
+| --- | --- | --- |
+| Smart5 is the dominant featured card; the grid shows Waybar, Tool-Check-TKB, Vibecode ZooTeam, Scrum, FormFilled | FinPilot dominant, then Tool-Check-TKB, Scrum, Deadline Slayer, FormFilled, My-Hyprland | Owner decision. Smart5 has no public repository. The Waybar and Vibecode ZooTeam repositories no longer exist. |
+| Bento is a 12-column grid from `md` (768px) | One column below `md`, two columns at `md`, twelve columns from `lg` (1024px) | At 768px the four compact cards were about 170px wide. |
+| Compact cards show repository and Case Study links on one row | At `lg` the compact cards stack the Case Study link under the repository links | Four cards share a row at about 240px; three links wrapped unevenly. Titles and footers now align across the row. |
+| Hero actions sit beside the text from `md` | Actions sit beside the text from `lg` | At 768px the name broke across two lines. |
+| Hero shows a dashed "Photo" placeholder | Hero shows a square headshot crop of the supplied photo (`portrait-headshot.jpg`) | A photo exists. The original full-frame file is kept unchanged. The crop is needed because the face was about 25px wide at 80px. |
+| Disabled "Resume (Soon)" button | No Resume button until a PDF exists | Brief: hide optional features that have no content. |
+| Cards print "Role: Content to be added later" and "Provisional" | Nothing is printed when a field is missing | Brief: no empty decorative text. Missing items are tracked in `CONTENT-TODO.md`. |
+| Compact cards have no cover | Same | Matches Stitch. Only the feature and medium cards show a labelled cover placeholder. |
+| Header: Billy, NTA, five links, Ctrl+K, EN, theme icon | Same, plus a theme menu (light, dark, system), a two-language link, a mobile menu and a skip link; the Ctrl+K button arrives with the palette (Task 11) | Brief: theme selection, language selection, mobile navigation, keyboard access. |

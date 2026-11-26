@@ -1,17 +1,5 @@
 ---
-import BaseLayout from '../../layouts/BaseLayout.astro';
-import { getFeaturedProjects } from '../../lib/content/queries';
-
-const [first] = await getFeaturedProjects('vi');
+import HomeView from '../../views/HomeView.astro';
 ---
 
-<BaseLayout
-  title="Nguyen Tuan Anh (Billy): Kỹ sư phần mềm"
-  description="Portfolio của Nguyen Tuan Anh (Billy): dự án, công nghệ và kinh nghiệm kỹ thuật."
->
-  <h1>Nguyen Tuan Anh</h1>
-  <!-- Temporary content-layer check; replaced by the real homepage in Task 7. -->
-  <section id="projects">
-    <p data-testid="summary-check">{first.summary}</p>
-  </section>
-</BaseLayout>
+<HomeView locale="vi" />

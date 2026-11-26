@@ -4,6 +4,11 @@
  * content is not here: it lives in src/content/*.yaml.
  */
 export const en = {
+  seo: {
+    homeTitle: 'Nguyen Tuan Anh (Billy): Software Engineer',
+    homeDescription:
+      'Portfolio of Nguyen Tuan Anh (Billy), a software engineer and competitive programmer. Projects, technical stack and engineering experience.',
+  },
   common: {
     skipToContent: 'Skip to content',
     opensInNewTab: '(opens in new tab)',
