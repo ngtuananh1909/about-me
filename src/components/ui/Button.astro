@@ -1,0 +1,54 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+
+interface Props extends Omit<HTMLAttributes<'a'>, 'class'> {
+  variant?: 'primary' | 'secondary' | 'ghost';
+  href?: string;
+  size?: 'sm' | 'md';
+  type?: 'button' | 'submit' | 'reset';
+  disabled?: boolean;
+  class?: string;
+}
+
+const {
+  variant = 'secondary',
+  href,
+  size = 'md',
+  type = 'button',
+  disabled = false,
+  class: className,
+  ...rest
+} = Astro.props;
+
+const variants = {
+  primary: 'bg-primary text-on-primary hover:opacity-90 border border-transparent',
+  secondary:
+    'bg-surface-container text-on-surface border border-outline-variant hover:border-primary',
+  ghost:
+    'text-on-surface-variant border border-transparent hover:text-primary hover:bg-surface-container',
+} as const;
+
+// 44px minimum touch target below md; the dense size shrinks only on larger screens.
+const sizes = {
+  sm: 'min-h-9 max-md:min-h-11 px-gutter-sm py-gutter-xs text-label-md',
+  md: 'min-h-11 px-gutter-md py-gutter-sm text-label-lg',
+} as const;
+
+const classes = [
+  'inline-flex items-center justify-center gap-gutter-sm rounded-control font-medium transition-state',
+  'disabled:cursor-not-allowed disabled:opacity-50',
+  variants[variant],
+  sizes[size],
+  className,
+];
+---
+
+{href ? (
+  <a href={href} class:list={classes} {...rest}>
+    <slot />
+  </a>
+) : (
+  <button type={type} disabled={disabled} class:list={classes} {...rest}>
+    <slot />
+  </button>
+)}

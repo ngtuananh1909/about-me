@@ -1,5 +1,12 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Button from '../components/ui/Button.astro';
+import Card from '../components/ui/Card.astro';
+import ExternalLink from '../components/ui/ExternalLink.astro';
+import Monogram from '../components/ui/Monogram.astro';
+import Placeholder from '../components/ui/Placeholder.astro';
+import SectionHeader from '../components/ui/SectionHeader.astro';
+import Tag from '../components/ui/Tag.astro';
 ---
 
 <BaseLayout
@@ -7,7 +14,30 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   description="Portfolio of Nguyen Tuan Anh (Billy): projects, technical stack and engineering experience."
   locale="en"
 >
-  <main>
-    <h1>Nguyen Tuan Anh</h1>
+  <!-- Temporary primitives showcase; replaced by the real homepage in Task 7. -->
+  <main class="bg-grid mx-auto flex max-w-6xl flex-col gap-section px-page-margin py-gutter-xl">
+    <SectionHeader level={1} title="Nguyen Tuan Anh" description="Design primitives preview." />
+    <Card id="projects" class="flex flex-col gap-gutter-md p-gutter-lg" data-testid="primitives">
+      <div class="flex items-center gap-gutter-sm">
+        <Monogram />
+        <Tag tone="primary" shape="pill">
+          @Billy
+        </Tag>
+        <Tag tone="success" shape="pill">
+          Live
+        </Tag>
+      </div>
+      <div class="flex flex-wrap gap-gutter-sm">
+        <Button variant="primary" href="#projects">
+          Explore Projects
+        </Button>
+        <Button variant="secondary">Secondary</Button>
+        <Button variant="ghost" disabled>
+          Disabled
+        </Button>
+        <ExternalLink href="https://github.com/ngtuananh1909" label="GitHub" />
+      </div>
+      <Placeholder label="Project screenshot coming soon" class="h-32" />
+    </Card>
   </main>
 </BaseLayout>

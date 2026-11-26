@@ -1,0 +1,38 @@
+---
+import { isSafeExternalUrl } from '../../lib/url';
+import Icon from './Icon.astro';
+
+interface Props {
+  href: string;
+  label: string;
+  /** Screen-reader hint. Pass the localized string; wired to the dictionary in Task 6. */
+  newTabLabel?: string;
+  icon?: boolean;
+  class?: string;
+}
+
+const {
+  href,
+  label,
+  newTabLabel = '(opens in new tab)',
+  icon = true,
+  class: className,
+} = Astro.props;
+
+if (!isSafeExternalUrl(href)) {
+  throw new Error(`ExternalLink received an unsafe URL: ${href}`);
+}
+
+const isMail = href.startsWith('mailto:');
+---
+
+<a
+  href={href}
+  target={isMail ? undefined : '_blank'}
+  rel={isMail ? undefined : 'noopener noreferrer'}
+  class:list={['inline-flex items-center gap-gutter-xs transition-state', className]}
+>
+  <span>{label}</span>
+  {!isMail && <span class="sr-only">{newTabLabel}</span>}
+  {icon && !isMail && <Icon name="arrow-up-right" size={14} />}
+</a>

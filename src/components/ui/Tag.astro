@@ -1,0 +1,32 @@
+---
+interface Props {
+  tone?: 'default' | 'primary' | 'muted' | 'success' | 'warning';
+  shape?: 'sm' | 'pill';
+  class?: string;
+}
+
+const { tone = 'default', shape = 'sm', class: className } = Astro.props;
+
+// Success and warning keep body-colour text for contrast; the hue shows in the border and dot.
+const tones = {
+  default: 'bg-surface-container-low text-on-surface border-outline-variant',
+  primary: 'bg-surface-container text-primary border-outline-variant',
+  muted: 'bg-surface-container text-on-surface-variant border-outline-variant',
+  success: 'bg-surface-container text-on-surface border-success',
+  warning: 'bg-surface-container text-on-surface border-warning',
+} as const;
+const dots = { success: 'bg-success', warning: 'bg-warning' } as const;
+const dot = tone === 'success' || tone === 'warning' ? dots[tone] : undefined;
+---
+
+<span
+  class:list={[
+    'inline-flex items-center gap-gutter-xs border px-gutter-sm py-gutter-xs font-mono text-mono-sm',
+    shape === 'pill' ? 'rounded-full' : 'rounded-sm',
+    tones[tone],
+    className,
+  ]}
+>
+  {dot && <span class:list={['size-2 rounded-full', dot]} aria-hidden="true" />}
+  <slot />
+</span>
