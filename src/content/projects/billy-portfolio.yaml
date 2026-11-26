@@ -10,12 +10,14 @@ links:
 approach:
   en:
     - Static output served from Vercel, with no backend, database or tracking.
-    - React loads only when the command palette is first opened. Every other page ships plain HTML.
+    - React loads only for the command palette (when it is first opened) and the QR tool. Every other page ships plain HTML.
+    - The QR tool encodes in the browser, counts the size in UTF-8 bytes against the largest QR code, and downloads a PNG; nothing is sent to a server.
     - English and Vietnamese share one typed content layer validated at build time.
     - Search on the project list and in the command palette ignores Vietnamese accents and matches the start of words.
   vi:
     - Xuất bản tĩnh trên Vercel, không có backend, cơ sở dữ liệu hay theo dõi người dùng.
-    - React chỉ được tải khi mở command palette lần đầu. Mọi trang còn lại là HTML thuần.
+    - React chỉ được tải cho command palette (khi mở lần đầu) và công cụ QR. Mọi trang còn lại là HTML thuần.
+    - Công cụ QR mã hóa ngay trong trình duyệt, tính kích thước theo byte UTF-8 so với mã QR lớn nhất và tải về ảnh PNG; không có gì được gửi tới máy chủ.
     - Tiếng Anh và tiếng Việt dùng chung một lớp nội dung có kiểu, được kiểm tra khi build.
     - Tìm kiếm ở danh sách dự án và trong command palette bỏ qua dấu tiếng Việt và khớp theo đầu từ.
 updatedAt: '2026-11-25'
@@ -23,5 +25,5 @@ sources:
   - Owner's brief for Billy Portfolio V2 (architecture decisions)
   - GitHub API on 2026-11-25 (repository ngtuananh1909/about-me)
   - The approach claims are verified against the finished build in Task 24 (final audit)
-  # The Developer Mode desktop, terminal, window manager and QR tool are described here only once
-  # their routes exist (tests/unit/content/integrity.test.ts enforces this while they are pending).
+  # The Developer Mode desktop, terminal and window manager are described here only once their
+  # routes exist (tests/unit/content/integrity.test.ts enforces this while they are pending).

@@ -58,3 +58,15 @@ Stitch (`stitch_billy_portfolio_v2/`) is the visual reference. Each entry below 
 | "Ctrl K" hint only | The header button shows the real shortcut for the platform (⌘ K on Apple devices) and works on touch through the same button | Phones have no keyboard shortcut. |
 | Smart5 appears like any other project | Smart5 carries a "Sample content" hint | It is mock content. |
 | A Codeforces command | None while no handle is configured | There is no Codeforces handle to link. |
+
+## QR generator
+
+| Stitch | Build | Reason |
+| --- | --- | --- |
+| The preview is a drawn fake code that does not scan, and Download is always enabled | An empty state ("Your QR code appears here.") until a real code exists; Download stays disabled until the drawing has finished | A decorative code that does not scan would be misleading. |
+| The input starts filled with `https://github.com` | The field starts empty, with `https://example.com` as a placeholder | A pre-filled value would be encoded by a quick Enter without the visitor choosing it. |
+| No error states | Inline errors tied to the field with `aria-invalid` and `aria-describedby`; a live byte counter (`n / 2331 bytes`) | Limits are in UTF-8 bytes, so Vietnamese text reaches them sooner than its length suggests. |
+| A window frame with a fake close button and "Back to Desktop" | A quiet title bar (icon and `qr-gen`) inside the normal site layout, with no dead controls; the desktop window variant arrives in Task 13 | One navigation model; no control that does nothing. |
+| Clear only empties the field | Clear also removes the code and any message, and returns focus to the field | A single, predictable way back to a blank start. |
+| The Stitch preview follows the theme | The preview frame is white in both themes, and the code is black on white | A code on a dark background does not scan on many readers. Text inside the frame uses fixed black, because the theme's text colours turn light in dark mode (an axe `color-contrast` finding). |
+| Single mock text | After the text changes, the old code stays visible with a note to press Generate | Changing the field must not silently leave a code that no longer matches it. |

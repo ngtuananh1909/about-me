@@ -230,22 +230,26 @@ test.describe('searching and running commands', () => {
     expect(await page.evaluate(() => localStorage.getItem('billy:locale'))).toBe('vi');
   });
 
-  // The desktop and the QR tool are built in Tasks 12 and 13. Until then the target pages are
-  // stubbed on the network, so these tests still prove that Enter really navigates.
-  for (const [query, label, target] of [
-    ['developer mode', 'Enter Developer Mode', '/desktop/'],
-    ['qr', 'QR Generator', '/tools/qr/'],
+  // The desktop is built in Task 13. Until then its page is stubbed on the network, so the test
+  // still proves that Enter really navigates. The QR page exists, so that one is the real page.
+  for (const [query, label, target, stubbed] of [
+    ['developer mode', 'Enter Developer Mode', '/desktop/', true],
+    ['qr', 'QR Generator', '/tools/qr/', false],
   ] as const) {
     test(`pressing Enter on "${label}" navigates to ${target}`, async ({ page }) => {
-      await page.route(`**${target}`, (route) =>
-        route.fulfill({ status: 200, contentType: 'text/html', body: '<title>stub</title>' }),
-      );
+      if (stubbed) {
+        await page.route(`**${target}`, (route) =>
+          route.fulfill({ status: 200, contentType: 'text/html', body: '<title>stub</title>' }),
+        );
+      }
       await page.goto('/');
       await openWithShortcut(page);
       await input(page).fill(query);
       await expect(dialog(page).getByRole('option').first()).toContainText(label);
       await page.keyboard.press('Enter');
       await expect(page).toHaveURL(new RegExp(`${target}$`));
+      if (!stubbed)
+        await expect(page.getByRole('heading', { level: 1 })).toHaveText('QR Generator');
     });
   }
 

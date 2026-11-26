@@ -37,7 +37,9 @@ const palette = (commands: unknown[]) =>
   `<script type="application/json" id="palette-data">${JSON.stringify({ commands })}</script>`;
 const navigate = (href: string) => ({ id: href, action: { type: 'navigate', href } });
 
-describe('check-links', () => {
+// Every test starts a real Node process that loads jsdom. Alone that takes about a second; beside
+// the rest of the suite on a busy machine it can pass the default 5 seconds.
+describe('check-links', { timeout: 60_000 }, () => {
   it('passes when every link and every palette command points at a built page', () => {
     const result = check({
       pages: {

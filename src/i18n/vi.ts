@@ -10,6 +10,9 @@ export const vi: Dictionary = {
       'Sản phẩm kỹ thuật, phần mềm làm nhóm, nghiên cứu và công cụ cho lập trình viên của Nguyen Tuan Anh (Billy). Tìm theo tên hoặc công nghệ.',
     homeDescription:
       'Portfolio của Nguyen Tuan Anh (Billy), kỹ sư phần mềm và lập trình thi đấu. Dự án, công nghệ và kinh nghiệm kỹ thuật.',
+    qrTitle: 'Tạo mã QR | Nguyen Tuan Anh (Billy)',
+    qrDescription:
+      'Biến một liên kết hoặc đoạn văn bản bất kỳ thành mã QR và tải về dạng PNG. Mọi thứ chạy ngay trong trình duyệt.',
   },
   common: {
     skipToContent: 'Chuyển đến nội dung',
@@ -212,6 +215,29 @@ export const vi: Dictionary = {
     sourceCache: 'Lưu tạm trong trình duyệt này',
     sourceSnapshot: 'Bản chụp từ lần build gần nhất',
     rateLimited: 'GitHub đã giới hạn số lần truy vấn. Đang hiển thị dữ liệu đã lưu gần nhất.',
+  },
+  qr: {
+    title: 'Tạo mã QR',
+    description: 'Biến một liên kết hoặc đoạn văn bản bất kỳ thành mã QR và tải về dạng PNG.',
+    inputLabel: 'Văn bản hoặc liên kết',
+    placeholder: 'https://example.com',
+    generate: 'Tạo mã',
+    clear: 'Xóa',
+    download: 'Tải PNG',
+    localNote: 'Toàn bộ việc tạo mã QR chạy ngay trong trình duyệt của bạn.',
+    previewEmpty: 'Mã QR của bạn sẽ hiện ở đây.',
+    previewLabel: 'Mã QR cho: {text}',
+    bytes: '{used} / {max} byte',
+    stale: 'Nội dung đã thay đổi. Nhấn "Tạo mã" để cập nhật mã QR.',
+    generated: 'Đã tạo mã QR.',
+    cleared: 'Đã xóa.',
+    errors: {
+      empty: 'Hãy nhập văn bản hoặc liên kết trước.',
+      tooLong: 'Nội dung quá dài cho mã QR: {used} byte, giới hạn là {max}.',
+      renderFailed: 'Không vẽ được mã QR. Hãy thử nội dung ngắn hơn.',
+      downloadFailed: 'Không lưu được ảnh. Hãy thử tạo lại mã.',
+    },
+    noscript: 'Công cụ tạo mã QR cần JavaScript để chạy. Không có gì được gửi tới máy chủ.',
   },
   footer: {
     contact: 'Liên hệ',

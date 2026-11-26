@@ -12,6 +12,9 @@ export const en = {
       'Engineering builds, team software, research and developer tools by Nguyen Tuan Anh (Billy). Search by name or technology.',
     homeDescription:
       'Portfolio of Nguyen Tuan Anh (Billy), a software engineer and competitive programmer. Projects, technical stack and engineering experience.',
+    qrTitle: 'QR Generator | Nguyen Tuan Anh (Billy)',
+    qrDescription:
+      'Turn a link or any text into a QR code and download it as a PNG. Everything runs in your browser.',
   },
   common: {
     skipToContent: 'Skip to content',
@@ -212,6 +215,29 @@ export const en = {
     sourceCache: 'Cached in this browser',
     sourceSnapshot: 'Snapshot from the last build',
     rateLimited: 'GitHub rate limit reached. Showing the last saved data.',
+  },
+  qr: {
+    title: 'QR Generator',
+    description: 'Turn a link or any text into a QR code you can download as a PNG.',
+    inputLabel: 'Text or URL',
+    placeholder: 'https://example.com',
+    generate: 'Generate',
+    clear: 'Clear',
+    download: 'Download PNG',
+    localNote: 'All QR encoding runs locally in your browser.',
+    previewEmpty: 'Your QR code appears here.',
+    previewLabel: 'QR code for: {text}',
+    bytes: '{used} / {max} bytes',
+    stale: 'The text changed. Press Generate to update the code.',
+    generated: 'QR code generated.',
+    cleared: 'Cleared.',
+    errors: {
+      empty: 'Enter some text or a link first.',
+      tooLong: 'This is too long for a QR code: {used} bytes, and the limit is {max}.',
+      renderFailed: 'The QR code could not be drawn. Try shorter text.',
+      downloadFailed: 'The image could not be saved. Try generating the code again.',
+    },
+    noscript: 'The QR generator needs JavaScript to run. Nothing is sent to a server.',
   },
   footer: {
     contact: 'Contact',

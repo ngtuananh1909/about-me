@@ -274,9 +274,10 @@ test.describe('achievements', () => {
       'hidden',
     );
     await page.keyboard.press('Escape');
-    expect(await page.evaluate(() => getComputedStyle(document.documentElement).overflow)).not.toBe(
-      'hidden',
-    );
+    // The dialog's `close` event, which releases the lock, fires after the key press returns.
+    await expect
+      .poll(() => page.evaluate(() => getComputedStyle(document.documentElement).overflow))
+      .not.toBe('hidden');
   });
 
   test('the Vietnamese viewer uses Vietnamese labels and alt text', async ({ page }) => {
