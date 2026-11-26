@@ -1,0 +1,25 @@
+title: Billy Portfolio
+summary:
+  en: This site. A static, bilingual portfolio with a project-first Professional Mode and a browser-based Developer Mode inspired by Arch Linux and Hyprland.
+  vi: Chính trang web này. Portfolio tĩnh song ngữ với Professional Mode tập trung vào dự án và Developer Mode chạy trên trình duyệt lấy cảm hứng từ Arch Linux và Hyprland.
+kind: web-app
+context: personal
+stack: [Astro, React, TypeScript, Tailwind CSS, Vercel]
+links:
+  repo: https://github.com/ngtuananh1909/about-me
+approach:
+  en:
+    - Static output served from Vercel, with no backend, database or tracking.
+    - React loads only for the command palette, the QR tool and the desktop. Every other page ships plain HTML.
+    - English and Vietnamese share one typed content layer validated at build time.
+    - The terminal and window manager run entirely in the browser against a read-only virtual filesystem.
+  vi:
+    - Xuất bản tĩnh trên Vercel, không có backend, cơ sở dữ liệu hay theo dõi người dùng.
+    - React chỉ được tải cho command palette, công cụ QR và desktop. Các trang còn lại là HTML thuần.
+    - Tiếng Anh và tiếng Việt dùng chung một lớp nội dung có kiểu, được kiểm tra khi build.
+    - Terminal và trình quản lý cửa sổ chạy hoàn toàn trong trình duyệt trên hệ thống tệp ảo chỉ đọc.
+updatedAt: '2026-11-25'
+sources:
+  - Owner's brief for Billy Portfolio V2 (architecture decisions)
+  - GitHub API on 2026-11-25 (repository ngtuananh1909/about-me)
+  - The approach claims are verified against the finished build in Task 24 (final audit)

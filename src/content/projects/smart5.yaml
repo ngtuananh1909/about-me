@@ -1,0 +1,31 @@
+# Smart5 lives in a private repository, so this entry is MOCK CONTENT requested by the owner.
+# Every sentence is generic on purpose: it shows how a case study looks without claiming any real
+# technology, contribution or result. The UI shows a "Sample content" badge while `sample: true`.
+# To publish real details: replace the text, delete `sample: true`, and remove the CONTENT-TODO item.
+title: Smart5
+summary:
+  en: Sample content. A placeholder summary for Smart5, a private research project. Real details will replace this text.
+  vi: Nội dung mẫu. Phần tóm tắt tạm thời cho Smart5, một dự án nghiên cứu riêng tư. Thông tin thật sẽ thay thế đoạn này.
+kind: research
+status: in-development
+sample: true
+problem:
+  en: Sample content. This section will describe the research question the project explores and why it matters.
+  vi: Nội dung mẫu. Mục này sẽ mô tả câu hỏi nghiên cứu mà dự án tìm hiểu và lý do nó quan trọng.
+contribution:
+  en: Sample content. This section will describe what I personally designed, built and decided.
+  vi: Nội dung mẫu. Mục này sẽ mô tả những gì mình trực tiếp thiết kế, xây dựng và quyết định.
+approach:
+  en:
+    - Sample content. Outline the method or system design here.
+    - Sample content. List the main components and how they fit together.
+  vi:
+    - Nội dung mẫu. Phác thảo phương pháp hoặc thiết kế hệ thống tại đây.
+    - Nội dung mẫu. Liệt kê các thành phần chính và cách chúng kết nối với nhau.
+decisions:
+  en:
+    - Sample content. Record one important technical decision and the reason behind it.
+  vi:
+    - Nội dung mẫu. Ghi lại một quyết định kỹ thuật quan trọng và lý do đằng sau.
+sources:
+  - Owner instruction on 2026-11-25 - Smart5 is a private repository; write mock data and publish no repository link

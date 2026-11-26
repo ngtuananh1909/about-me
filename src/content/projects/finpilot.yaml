@@ -1,0 +1,29 @@
+title: FinPilot
+summary:
+  en: FinPilot AI is a mobile-first personal-finance decision assistant for students and new workers, built for the MoMo Tech Contest 2026 (AI Assistant category).
+  vi: FinPilot AI là trợ lý ra quyết định tài chính cá nhân ưu tiên di động dành cho sinh viên và người mới đi làm, xây dựng cho cuộc thi MoMo Tech Contest 2026 (hạng mục AI Assistant).
+kind: web-app
+context: competition
+stack: [Next.js, React, TypeScript, Tailwind CSS, Supabase, Zod, Vitest, Playwright]
+links:
+  repo: https://github.com/ngtuananh1909/FinPilot
+featured:
+  order: 1
+  size: feature
+approach:
+  en:
+    - Guest demo with three synthetic personas, so the app can be explored without real financial data.
+    - CSV import and AI receipt scanning for entering transactions.
+    - A deterministic 45-day cash forecast and a buy-now-or-later simulator.
+    - An assistant that answers through tool calling over six read-only finance tools, using an OpenAI-compatible adapter that works with Gemini or OpenRouter.
+    - TypeScript in strict mode, Zod 4 validation, and tests with Vitest, fast-check and Playwright.
+  vi:
+    - Chế độ khách với ba persona giả lập, để dùng thử mà không cần dữ liệu tài chính thật.
+    - Nhập CSV và quét hóa đơn bằng AI để thêm giao dịch.
+    - Dự báo dòng tiền 45 ngày mang tính xác định và công cụ mô phỏng nên mua ngay hay mua sau.
+    - Trợ lý trả lời thông qua tool calling trên sáu công cụ tài chính chỉ đọc, dùng adapter tương thích OpenAI chạy được với Gemini hoặc OpenRouter.
+    - TypeScript chế độ strict, kiểm tra dữ liệu bằng Zod 4 và kiểm thử bằng Vitest, fast-check và Playwright.
+updatedAt: '2026-11-24'
+sources:
+  - GitHub README of ngtuananh1909/FinPilot (title, contest, features, stack)
+  - GitHub API on 2026-11-25 (public repository, languages, 2 contributors)

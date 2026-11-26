@@ -1,0 +1,29 @@
+# The GitHub homepage field lists https://scrum-kappa-eight.vercel.app, but it returned HTTP 404
+# on 2026-11-25, so no demo link is published and no status is claimed. See CONTENT-TODO.md.
+title: Scrum
+summary:
+  en: Say Agile One More Time is a real-time social-deduction game for 5 to 10 players about Scrum teams, with a Vietnamese-first interface.
+  vi: Say Agile One More Time là game suy luận xã hội thời gian thực cho 5 đến 10 người chơi về các nhóm Scrum, giao diện ưu tiên tiếng Việt.
+kind: web-app
+stack: [Next.js, TypeScript, Supabase, Zustand]
+links:
+  repo: https://github.com/ngtuananh1909/scrum
+featured:
+  order: 3
+  size: compact
+approach:
+  en:
+    - Rooms are joined with a six-character code, a link or a QR code.
+    - Supabase provides Postgres, anonymous auth, realtime channels and row-level security.
+    - Role presets (Beginner, Classic, Advanced, Chaos, Custom), four Sprints and a tiebreaker.
+    - In-game chat, reactions, rematch and a post-game recap.
+  vi:
+    - Vào phòng bằng mã sáu ký tự, đường dẫn hoặc mã QR.
+    - Supabase cung cấp Postgres, xác thực ẩn danh, kênh realtime và bảo mật theo hàng.
+    - Các bộ vai trò (Beginner, Classic, Advanced, Chaos, Custom), bốn Sprint và một lượt phân định.
+    - Chat trong game, biểu cảm, chơi lại và tổng kết sau ván.
+updatedAt: '2026-10-01'
+sources:
+  - GitHub README of ngtuananh1909/scrum (title, rules, stack)
+  - GitHub API on 2026-11-25 (TypeScript, PLpgSQL; 2 contributors)
+  - Demo URL checked on 2026-11-25 and returned HTTP 404, so it is omitted

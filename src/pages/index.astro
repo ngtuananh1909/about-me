@@ -1,4 +1,5 @@
 ---
+import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Button from '../components/ui/Button.astro';
 import Card from '../components/ui/Card.astro';
@@ -7,6 +8,9 @@ import Monogram from '../components/ui/Monogram.astro';
 import Placeholder from '../components/ui/Placeholder.astro';
 import SectionHeader from '../components/ui/SectionHeader.astro';
 import Tag from '../components/ui/Tag.astro';
+import { getFeaturedProjects, getProfile } from '../lib/content/queries';
+
+const [profile, featured] = await Promise.all([getProfile('en'), getFeaturedProjects('en')]);
 ---
 
 <BaseLayout
@@ -19,9 +23,16 @@ import Tag from '../components/ui/Tag.astro';
     <SectionHeader level={1} title="Nguyen Tuan Anh" description="Design primitives preview." />
     <Card id="projects" class="flex flex-col gap-gutter-md p-gutter-lg" data-testid="primitives">
       <div class="flex items-center gap-gutter-sm">
+        <Image
+          src={profile.portrait}
+          alt={profile.portraitAlt}
+          width={80}
+          height={80}
+          class="size-20 rounded-lg object-cover"
+        />
         <Monogram />
         <Tag tone="primary" shape="pill">
-          @Billy
+          @{profile.nickname}
         </Tag>
         <Tag tone="success" shape="pill">
           Live
@@ -35,9 +46,18 @@ import Tag from '../components/ui/Tag.astro';
         <Button variant="ghost" disabled>
           Disabled
         </Button>
-        <ExternalLink href="https://github.com/ngtuananh1909" label="GitHub" />
+        <ExternalLink href={profile.links.github} label="GitHub" />
       </div>
       <Placeholder label="Project screenshot coming soon" class="h-32" />
+      <!-- Temporary content-layer checks (see tests/e2e/content.spec.ts). -->
+      <ol data-testid="featured-check" class="list-decimal pl-gutter-lg text-body-md">
+        {featured.map((project) => (
+          <li>{project.title}</li>
+        ))}
+      </ol>
+      <p data-testid="profile-check" class="font-mono text-mono-sm">
+        {profile.links.email}
+      </p>
     </Card>
   </main>
 </BaseLayout>

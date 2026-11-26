@@ -1,0 +1,27 @@
+title: Deadline Slayer
+summary:
+  en: Deadline Slayer (TDTU Vibe Quest) is a gamified learning app that mixes an RPG with an AI study copilot.
+  vi: Deadline Slayer (TDTU Vibe Quest) là ứng dụng học tập game hóa, kết hợp RPG với trợ lý học tập AI.
+kind: web-app
+context: team
+stack: [Next.js, React, TypeScript, Tailwind CSS, Supabase]
+links:
+  repo: https://github.com/ngtuananh1909/Vibe-Quest-Rpg
+  demo: https://deadlineslayer.vercel.app/
+featured:
+  order: 4
+  size: compact
+approach:
+  en:
+    - A RAG-based quiz, boss combat, Study Syndicate bingo rooms and a leaderboard.
+    - AI providers include Groq, Cohere, OpenRouter (Qwen) and the Google Generative AI SDK.
+    - Built with Next.js 15, React 19, Tailwind CSS 4 and Supabase.
+  vi:
+    - Bài quiz dựa trên RAG, chiến đấu với boss, phòng bingo Study Syndicate và bảng xếp hạng.
+    - Các nhà cung cấp AI gồm Groq, Cohere, OpenRouter (Qwen) và Google Generative AI SDK.
+    - Xây dựng bằng Next.js 15, React 19, Tailwind CSS 4 và Supabase.
+updatedAt: '2026-06-14'
+sources:
+  - GitHub README of ngtuananh1909/Vibe-Quest-Rpg (title, features, stack)
+  - GitHub API on 2026-11-25 (2 contributors, homepage field)
+  - Demo URL fetched on 2026-11-25 and responded; its status is not claimed because only a loading screen was returned
