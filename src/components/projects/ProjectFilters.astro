@@ -1,0 +1,63 @@
+---
+import { getDictionary, type Locale } from '../../i18n';
+import type { ProjectKind } from '../../lib/content/types';
+import Icon from '../ui/Icon.astro';
+
+interface Props {
+  /** Only the kinds that have at least one project, in display order. */
+  kinds: ProjectKind[];
+  total: number;
+  locale: Locale;
+}
+
+const { kinds, total, locale } = Astro.props;
+const dict = getDictionary(locale).projects;
+
+const chipClass =
+  'inline-flex min-h-11 items-center rounded-full border border-outline-variant bg-surface-container-lowest px-gutter-md text-label-md text-on-surface-variant transition-state hover:border-primary aria-pressed:border-primary aria-pressed:bg-primary aria-pressed:text-on-primary md:min-h-9 dark:bg-surface-container';
+---
+
+<!--
+  The controls only work with JavaScript, so they stay hidden until src/scripts/project-filters.ts
+  reveals them. Without JavaScript the visitor simply sees every project.
+-->
+<div data-project-filters hidden class="flex flex-col gap-gutter-md">
+  <div class="relative w-full md:max-w-md">
+    <label for="project-search" class="sr-only">
+      {dict.searchLabel}
+    </label>
+    <Icon
+      name="search"
+      size={18}
+      class="pointer-events-none absolute left-gutter-md top-1/2 -translate-y-1/2 text-on-surface-variant"
+    />
+    <input
+      id="project-search"
+      type="search"
+      autocomplete="off"
+      spellcheck="false"
+      placeholder={dict.searchPlaceholder}
+      data-project-search
+      class="min-h-11 w-full rounded-control border border-outline-variant bg-surface-container-lowest pl-11 pr-gutter-md text-body-md text-on-surface placeholder:text-on-surface-variant transition-state focus:border-primary dark:bg-surface-container"
+    />
+  </div>
+  <div role="group" aria-label={dict.filterLabel} class="flex flex-wrap gap-gutter-sm">
+    <button type="button" aria-pressed="true" data-kind-filter="all" class={chipClass}>
+      {dict.filterAll}
+    </button>
+    {kinds.map((kind) => (
+      <button type="button" aria-pressed="false" data-kind-filter={kind} class={chipClass}>
+        {dict.kind[kind]}
+      </button>
+    ))}
+  </div>
+</div>
+<p
+  data-results-status
+  data-total={total}
+  data-one={dict.results.one}
+  data-other={dict.results.other}
+  aria-live="polite"
+  role="status"
+  class="sr-only"
+></p>

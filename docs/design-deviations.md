@@ -26,3 +26,13 @@ Stitch (`stitch_billy_portfolio_v2/`) is the visual reference. Each entry below 
 | Cards print "Role: Content to be added later" and "Provisional" | Nothing is printed when a field is missing | Brief: no empty decorative text. Missing items are tracked in `CONTENT-TODO.md`. |
 | Compact cards have no cover | Same | Matches Stitch. Only the feature and medium cards show a labelled cover placeholder. |
 | Header: Billy, NTA, five links, Ctrl+K, EN, theme icon | Same, plus a theme menu (light, dark, system), a two-language link, a mobile menu and a skip link; the Ctrl+K button arrives with the palette (Task 11) | Brief: theme selection, language selection, mobile navigation, keyboard access. |
+
+## Projects listing
+
+| Stitch | Build | Reason |
+| --- | --- | --- |
+| Seven filter chips (All, Personal, Team, Research, Hackathon, Open Source, Developer Tools) | Chips for the project types that exist: Web apps, Automation, Linux, Research | Stitch's "Hackathon" chip always led to an empty page and "Open Source" matched nothing. Chips are generated from the data so none can be empty. |
+| Search reads the whole card text, so "case" matches every card | Search reads title, summary and technology only, and matches at the start of a word | Link text is not content. Mid-word matching made unaccented Vietnamese hit English words. |
+| Uniform three-column grid | Featured project spans two columns at lg; one column on phones, two at md | Keeps the featured-first order from the homepage. |
+| No state for a shared or reloaded search | `?q=` and `?type=` in the address | A filtered view can be shared; the address is updated without adding history entries. |
+| Filter state is lost on reload; no result count | A polite live region announces the number of results | Screen-reader users hear the effect of a filter. |

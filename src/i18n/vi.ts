@@ -4,6 +4,9 @@ import type { Dictionary } from './types';
 export const vi: Dictionary = {
   seo: {
     homeTitle: 'Nguyen Tuan Anh (Billy): Kỹ sư phần mềm',
+    projectsTitle: 'Dự án | Nguyen Tuan Anh (Billy)',
+    projectsDescription:
+      'Sản phẩm kỹ thuật, phần mềm làm nhóm, nghiên cứu và công cụ cho lập trình viên của Nguyen Tuan Anh (Billy). Tìm theo tên hoặc công nghệ.',
     homeDescription:
       'Portfolio của Nguyen Tuan Anh (Billy), kỹ sư phần mềm và lập trình thi đấu. Dự án, công nghệ và kinh nghiệm kỹ thuật.',
   },

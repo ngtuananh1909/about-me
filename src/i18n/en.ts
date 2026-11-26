@@ -6,6 +6,9 @@
 export const en = {
   seo: {
     homeTitle: 'Nguyen Tuan Anh (Billy): Software Engineer',
+    projectsTitle: 'Projects | Nguyen Tuan Anh (Billy)',
+    projectsDescription:
+      'Engineering builds, team software, research and developer tools by Nguyen Tuan Anh (Billy). Search by name or technology.',
     homeDescription:
       'Portfolio of Nguyen Tuan Anh (Billy), a software engineer and competitive programmer. Projects, technical stack and engineering experience.',
   },

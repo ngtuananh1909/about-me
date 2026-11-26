@@ -1,6 +1,4 @@
 [
-  "/projects/",
-  "/vi/projects/",
   "/desktop/",
   "/vi/desktop/",
   "/tools/qr/",
@@ -18,5 +16,7 @@
   "/projects/my-hyprland/",
   "/vi/projects/my-hyprland/",
   "/projects/billy-portfolio/",
-  "/vi/projects/billy-portfolio/"
+  "/vi/projects/billy-portfolio/",
+  "/projects/smart5/",
+  "/vi/projects/smart5/"
 ]
