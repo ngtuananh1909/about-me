@@ -6,7 +6,9 @@ import SeoHead from '../components/site/SeoHead.astro';
 import SiteFooter from '../components/site/SiteFooter.astro';
 import SiteHeader from '../components/site/SiteHeader.astro';
 import { getDictionary, getLocaleFromPath } from '../i18n';
-import { getProfile } from '../lib/content/queries';
+import { getProfile, getProjects } from '../lib/content/queries';
+import { buildPaletteCommands, paletteStrings } from '../features/command-palette/commands';
+import { toScriptJson } from '../lib/script-json';
 import { THEME_INIT_SCRIPT } from '../lib/preferences/theme';
 import '../styles/global.css';
 
@@ -28,7 +30,31 @@ const locale = getLocaleFromPath(Astro.url.pathname);
 const dict = getDictionary(locale);
 
 // The portrait doubles as the default social preview image.
-const profile = await getProfile(locale);
+const [profile, projects] = await Promise.all([getProfile(locale), getProjects(locale)]);
+
+// The command palette's data is embedded as JSON and read when the palette first opens.
+// No Codeforces link exists yet, so no Codeforces command is built.
+const paletteData = {
+  commands: buildPaletteCommands({
+    locale,
+    dict,
+    projects: projects.map(({ slug, title, summary, stack, sample }) => ({
+      slug,
+      title,
+      summary,
+      stack,
+      sample,
+    })),
+    links: {
+      github: profile.links.github,
+      leetcode: profile.links.leetcode,
+      codeforces: profile.links.codeforces,
+    },
+    apps: [],
+    currentPath: Astro.url.pathname,
+  }),
+  strings: paletteStrings(dict),
+};
 ---
 
 <!doctype html>
@@ -69,6 +95,12 @@ const profile = await getProfile(locale);
     </main>
     <SiteFooter locale={locale} />
     <ImageViewer locale={locale} />
+    <script
+      is:inline
+      type="application/json"
+      id="palette-data"
+      set:html={toScriptJson(paletteData)}
+    />
     <script>
       import '../scripts/shell';
     </script>

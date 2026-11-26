@@ -1,4 +1,6 @@
-// Shared Vitest setup. DOM-only matchers and cleanup are registered by tests that opt into jsdom.
+// Shared Vitest setup. Adds the DOM matchers (toHaveFocus, toHaveAccessibleName, ...) and cleans up
+// rendered components after each test that opts into jsdom.
+import '@testing-library/jest-dom/vitest';
 import { afterEach } from 'vitest';
 
 afterEach(async () => {

@@ -32,3 +32,26 @@ test('the image viewer dialog has no axe violations when open', async ({ page })
   const results = await new AxeBuilder({ page }).withTags(TAGS).analyze();
   expect(results.violations.map((violation) => violation.id)).toEqual([]);
 });
+
+test('the command palette has no axe violations when open, with results and when empty', async ({
+  page,
+}) => {
+  await page.goto('/');
+  await page.keyboard.press('Control+k');
+  await expect(page.getByRole('dialog')).toBeVisible();
+  let results = await new AxeBuilder({ page }).withTags(TAGS).analyze();
+  expect(results.violations.map((violation) => violation.id)).toEqual([]);
+
+  await page.getByRole('combobox').fill('zzzz');
+  results = await new AxeBuilder({ page }).withTags(TAGS).analyze();
+  expect(results.violations.map((violation) => violation.id)).toEqual([]);
+});
+
+test('the command palette has no axe violations in dark Vietnamese', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await page.goto('/vi/');
+  await page.keyboard.press('Control+k');
+  await expect(page.getByRole('dialog')).toBeVisible();
+  const results = await new AxeBuilder({ page }).withTags(TAGS).analyze();
+  expect(results.violations.map((violation) => violation.id)).toEqual([]);
+});

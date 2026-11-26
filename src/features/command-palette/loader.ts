@@ -1,0 +1,68 @@
+/**
+ * Wires the palette's triggers and keyboard shortcut. Only this small file ships with every page;
+ * the palette itself (and React) is fetched the first time a visitor asks for it, or earlier when
+ * the pointer or keyboard focus reaches a trigger.
+ */
+import { isMacPlatform, isPaletteShortcut } from './shortcut';
+
+const importPalette = () => import('./mount');
+type PaletteModule = Awaited<ReturnType<typeof importPalette>>;
+
+function currentPlatform(): string {
+  const withData = navigator as Navigator & { userAgentData?: { platform?: string } };
+  return withData.userAgentData?.platform || navigator.platform || '';
+}
+
+/** Show the Command symbol instead of "Ctrl" on Apple devices, in the label as well as the text. */
+function applyPlatformLabels(triggers: HTMLElement[]): void {
+  if (!isMacPlatform(currentPlatform())) return;
+  for (const trigger of triggers) {
+    const shortcut = trigger.querySelector<HTMLElement>('[data-shortcut]');
+    if (shortcut && trigger.dataset.textMac) shortcut.textContent = trigger.dataset.textMac;
+    if (trigger.dataset.labelMac) trigger.setAttribute('aria-label', trigger.dataset.labelMac);
+  }
+}
+
+export function setupPalette(): void {
+  const triggers = [...document.querySelectorAll<HTMLElement>('[data-palette-trigger]')];
+  applyPlatformLabels(triggers);
+
+  let pending: Promise<PaletteModule> | null = null;
+  const load = (): Promise<PaletteModule> => {
+    pending ??= importPalette().catch((error: unknown) => {
+      pending = null; // allow a retry, for example after a dropped connection
+      throw error;
+    });
+    return pending;
+  };
+
+  const toggle = async (opener: HTMLElement | null) => {
+    try {
+      const palette = await load();
+      if (palette.isPaletteOpen()) palette.closePalette();
+      else palette.openPalette(opener);
+    } catch {
+      // The palette is an enhancement. If it cannot load, the page keeps working without it.
+    }
+  };
+
+  for (const trigger of triggers) {
+    const prefetch = () => void load().catch(() => undefined);
+    trigger.addEventListener('pointerenter', prefetch, { once: true });
+    trigger.addEventListener('focus', prefetch, { once: true });
+    trigger.addEventListener('click', () => {
+      // A trigger inside the mobile menu is hidden once the menu closes, so focus goes back to
+      // the element named in data-palette-return-focus (the menu button) instead.
+      const selector = trigger.dataset.paletteReturnFocus;
+      const returnTo = selector ? document.querySelector<HTMLElement>(selector) : trigger;
+      void toggle(returnTo);
+    });
+  }
+
+  document.addEventListener('keydown', (event) => {
+    if (!isPaletteShortcut(event)) return;
+    // Stop the browser's own Ctrl+K (address-bar search) before it acts.
+    event.preventDefault();
+    void toggle(document.activeElement instanceof HTMLElement ? document.activeElement : null);
+  });
+}

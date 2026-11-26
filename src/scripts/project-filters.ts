@@ -3,8 +3,9 @@
  * searchable text in `data-search`; this script only shows and hides them, so the page is complete
  * without JavaScript. The matching rule is the same module the unit tests cover.
  */
-import { formatMessage, selectPlural } from '../i18n';
-import { matchesKind, matchesWords, parseQueryWords } from '../lib/projects/filter';
+import { formatMessage, selectPlural } from '../i18n/format';
+import { matchesKind } from '../lib/projects/filter';
+import { matchesWords, parseQueryWords } from '../lib/search/match';
 
 const QUERY_PARAM = 'q';
 const TYPE_PARAM = 'type';

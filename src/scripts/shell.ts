@@ -2,7 +2,9 @@
  * Behaviour for the site shell: theme menu, mobile menu, language memory and the one-time
  * redirect to the saved language. Plain DOM code, no framework, so every page stays light.
  */
-import { isLocale, localizePath, type Locale } from '../i18n';
+import { isLocale, type Locale } from '../i18n/locales';
+import { localizePath } from '../i18n/paths';
+import { setupPalette } from '../features/command-palette/loader';
 import { setupImageViewer } from '../lib/image-viewer';
 import {
   LOCALE_STORAGE_KEY,
@@ -145,4 +147,5 @@ setupLanguageLinks();
 setupThemeMenu();
 setupMobileMenu();
 setupImageViewer();
+setupPalette();
 watchSystemTheme();

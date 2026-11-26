@@ -46,3 +46,15 @@ Stitch (`stitch_billy_portfolio_v2/`) is the visual reference. Each entry below 
 | Related Projects cards link to the listing | Related cards link to each project's case study | Stitch's links pointed at the wrong page. |
 | Cover is always a dashed placeholder | A real screenshot when one exists, otherwise a labelled placeholder | Screenshots arrive later through `CONTENT-TODO.md`. |
 | Mock case-study text appears as real content | Smart5 is labelled with a "Sample content" tag and banner and excluded from search engines | Smart5 is a private repository; the owner asked for mock data. |
+
+## Command palette
+
+| Stitch | Build | Reason |
+| --- | --- | --- |
+| A static mock over a skeleton page, with no keyboard behaviour | A real combobox: arrow keys, Home/End, Enter and Escape, with the active option announced through `aria-activedescendant` | The palette has to work for keyboard and screen-reader users. |
+| Flat list of results | Results grouped (Navigation, Projects, Profiles, Preferences, Tools), ordered by best match while searching and by a fixed order when the field is empty | Matches the mock's grouping and keeps the best match first once the visitor types. |
+| No count or empty state | A polite live region announces the number of results, and an empty query result shows a message (no empty listbox, which is invalid ARIA) | Screen-reader users hear the effect of typing. |
+| The page behind stays interactive | The page behind is `inert` and does not scroll while the palette is open; focus returns to whatever opened it | Standard modal behaviour. |
+| "Ctrl K" hint only | The header button shows the real shortcut for the platform (⌘ K on Apple devices) and works on touch through the same button | Phones have no keyboard shortcut. |
+| Smart5 appears like any other project | Smart5 carries a "Sample content" hint | It is mock content. |
+| A Codeforces command | None while no handle is configured | There is no Codeforces handle to link. |

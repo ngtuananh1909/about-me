@@ -3,6 +3,7 @@ import { getDictionary, localizePath, type Locale } from '../../i18n';
 import Icon from '../ui/Icon.astro';
 import Monogram from '../ui/Monogram.astro';
 import LanguageLink from './LanguageLink.astro';
+import PaletteButton from './PaletteButton.astro';
 import ThemeMenu from './ThemeMenu.astro';
 
 interface Props {
@@ -50,7 +51,7 @@ const linkClass = 'text-label-lg text-on-surface-variant transition-state hover:
     </nav>
 
     <div class="flex items-center gap-gutter-sm">
-      <!-- The command palette button joins this group in Task 11. -->
+      <PaletteButton locale={locale} variant="header" />
       <LanguageLink />
       <ThemeMenu />
       <button
@@ -85,6 +86,9 @@ const linkClass = 'text-label-lg text-on-surface-variant transition-state hover:
               </a>
             </li>
           ))}
+          <li class="mt-gutter-xs border-t border-outline-variant pt-gutter-xs">
+            <PaletteButton locale={locale} variant="menu" />
+          </li>
         </ul>
       </nav>
     </div>

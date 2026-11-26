@@ -1,0 +1,44 @@
+---
+import { getDictionary, type Locale } from '../../i18n';
+import Icon from '../ui/Icon.astro';
+
+interface Props {
+  locale: Locale;
+  /** "header" is the compact desktop button; "menu" is a full-width row inside the mobile menu. */
+  variant: 'header' | 'menu';
+}
+
+const { locale, variant } = Astro.props;
+const palette = getDictionary(locale).palette;
+
+// The accessible name starts with, and contains, everything shown on the button (WCAG 2.5.3).
+const label = `${palette.open} ${palette.shortcutHint}`;
+const labelMac = `${palette.open} ${palette.shortcutHintMac}`;
+---
+
+<!-- Opened by src/features/command-palette/loader.ts. Without JavaScript this button does nothing, so it stays hidden until that script runs. -->
+<button
+  type="button"
+  data-palette-trigger
+  data-text-mac={palette.shortcutHintMac}
+  data-label-mac={labelMac}
+  data-palette-return-focus={variant === 'menu' ? '[data-menu-toggle]' : undefined}
+  data-menu-link={variant === 'menu' ? '' : undefined}
+  aria-label={label}
+  aria-haspopup="dialog"
+  class:list={[
+    'items-center gap-gutter-sm rounded-control border border-outline-variant text-on-surface-variant transition-state hover:border-primary hover:text-on-surface',
+    variant === 'header'
+      ? 'hidden min-h-9 bg-surface-container px-gutter-sm lg:inline-flex'
+      : 'flex min-h-11 w-full bg-transparent px-gutter-md text-label-lg text-on-surface',
+  ]}
+>
+  <Icon name="search" size={variant === 'header' ? 16 : 18} />
+  {variant === 'menu' && <span>{palette.open}</span>}
+  <span
+    data-shortcut
+    class:list={['font-mono text-mono-sm', variant === 'menu' && 'ml-auto text-on-surface-variant']}
+  >
+    {palette.shortcutHint}
+  </span>
+</button>
