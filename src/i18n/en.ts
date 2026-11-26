@@ -6,6 +6,7 @@
 export const en = {
   seo: {
     homeTitle: 'Nguyen Tuan Anh (Billy): Software Engineer',
+    projectTitle: '{name} | Nguyen Tuan Anh (Billy)',
     projectsTitle: 'Projects | Nguyen Tuan Anh (Billy)',
     projectsDescription:
       'Engineering builds, team software, research and developer tools by Nguyen Tuan Anh (Billy). Search by name or technology.',
@@ -80,6 +81,8 @@ export const en = {
     emptyTitle: 'No matching projects',
     emptyDescription: 'Try clearing your search or choosing a different type.',
     reset: 'Reset filters',
+    sampleBanner:
+      'Sample content. The repository for this project is private, so this page shows placeholder text. Real details will replace it.',
     coverPlaceholder: 'Project screenshot coming soon',
     stackLabel: 'Technology',
     backToProjects: 'Back to Projects',

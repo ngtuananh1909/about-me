@@ -1,0 +1,199 @@
+---
+import CaseStudySection from '../components/projects/CaseStudySection.astro';
+import NeutralCover from '../components/projects/NeutralCover.astro';
+import ExternalLink from '../components/ui/ExternalLink.astro';
+import Icon from '../components/ui/Icon.astro';
+import Tag from '../components/ui/Tag.astro';
+import { formatMessage, getDictionary, localizePath, type Locale } from '../i18n';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getProjectDetail } from '../lib/content/queries';
+
+interface Props {
+  slug: string;
+  locale: Locale;
+}
+
+const { slug, locale } = Astro.props;
+const dict = getDictionary(locale);
+const project = await getProjectDetail(slug, locale);
+if (!project) throw new Error(`No project with the slug "${slug}"`);
+
+const text = dict.projects;
+const sections = text.section;
+const buttonClass =
+  'min-h-11 justify-center rounded-control border px-gutter-md text-label-lg font-medium md:min-h-10';
+---
+
+<BaseLayout
+  title={formatMessage(dict.seo.projectTitle, { name: project.title })}
+  description={project.summary}
+  noindex={project.sample}
+>
+  <article class="mx-auto flex w-full max-w-4xl flex-col gap-gutter-xl">
+    <a
+      href={localizePath('/projects/', locale)}
+      class="inline-flex min-h-11 w-fit items-center gap-gutter-xs rounded-control text-label-lg text-on-surface-variant transition-state hover:text-primary md:min-h-9"
+    >
+      <Icon name="arrow-left" size={18} />
+      <span>{text.backToProjects}</span>
+    </a>
+
+    <header class="flex flex-col gap-gutter-md">
+      <div class="flex flex-wrap items-center gap-gutter-sm">
+        {project.context && (
+          <Tag tone="primary" shape="pill">
+            {text.context[project.context]}
+          </Tag>
+        )}
+        {project.status && (
+          <Tag tone={project.status === 'live' ? 'success' : 'muted'} shape="pill">
+            {text.status[project.status]}
+          </Tag>
+        )}
+        {project.sample && (
+          <Tag tone="warning" shape="pill">
+            {dict.common.sampleContent}
+          </Tag>
+        )}
+      </div>
+      <h1 class="font-display text-balance text-display-lg-mobile text-on-surface md:text-display-lg">
+        {project.title}
+      </h1>
+      <p class="max-w-prose text-pretty text-body-lg text-on-surface-variant">{project.summary}</p>
+      {project.stack.length > 0 && (
+        <ul class="flex flex-wrap gap-gutter-xs" aria-label={text.stackLabel}>
+          {project.stack.map((item) => (
+            <li>
+              <Tag>{item}</Tag>
+            </li>
+          ))}
+        </ul>
+      )}
+      {(project.links.repo || project.links.demo) && (
+        <div class="flex flex-wrap gap-gutter-sm">
+          {project.links.repo && (
+            <ExternalLink
+              href={project.links.repo}
+              label={text.repository}
+              class:list={[
+                buttonClass,
+                'border-outline-variant bg-surface-container text-on-surface hover:border-primary',
+              ]}
+            />
+          )}
+          {project.links.demo && (
+            <ExternalLink
+              href={project.links.demo}
+              label={text.demo}
+              class:list={[
+                buttonClass,
+                'border-transparent bg-primary text-on-primary hover:opacity-90',
+              ]}
+            />
+          )}
+        </div>
+      )}
+    </header>
+
+    {project.sample && (
+      <p
+        data-testid="sample-banner"
+        role="note"
+        class="rounded-lg border border-warning bg-surface-container px-gutter-md py-gutter-sm text-body-sm text-on-surface"
+      >
+        {text.sampleBanner}
+      </p>
+    )}
+
+    <NeutralCover project={project} locale={locale} heightClass="h-64" />
+
+    {(project.problem || project.contribution) && (
+      <div class="grid grid-cols-1 gap-gutter-md md:grid-cols-2">
+        {project.problem && (
+          <CaseStudySection
+            id="problem"
+            title={sections.problem}
+            class={project.contribution ? '' : 'md:col-span-2'}
+          >
+            <p class="text-body-md text-on-surface-variant">{project.problem}</p>
+          </CaseStudySection>
+        )}
+        {project.contribution && (
+          <CaseStudySection
+            id="contribution"
+            title={sections.contribution}
+            class={project.problem ? '' : 'md:col-span-2'}
+          >
+            <p class="text-body-md text-on-surface-variant">{project.contribution}</p>
+          </CaseStudySection>
+        )}
+      </div>
+    )}
+
+    {project.approach.length > 0 && (
+      <CaseStudySection id="approach" title={sections.approach}>
+        <ul class="flex list-disc flex-col gap-gutter-sm pl-gutter-lg text-body-md text-on-surface-variant marker:text-primary">
+          {project.approach.map((item) => (
+            <li>{item}</li>
+          ))}
+        </ul>
+      </CaseStudySection>
+    )}
+
+    {project.architecture && (
+      <CaseStudySection id="architecture" title={sections.architecture}>
+        <p class="text-body-md text-on-surface-variant">{project.architecture}</p>
+      </CaseStudySection>
+    )}
+
+    {project.decisions.length > 0 && (
+      <CaseStudySection id="decisions" title={sections.decisions}>
+        <ul class="flex list-disc flex-col gap-gutter-sm pl-gutter-lg text-body-md text-on-surface-variant marker:text-primary">
+          {project.decisions.map((item) => (
+            <li>{item}</li>
+          ))}
+        </ul>
+      </CaseStudySection>
+    )}
+
+    {project.results.length > 0 && (
+      <CaseStudySection id="results" title={sections.results}>
+        <ul class="flex list-disc flex-col gap-gutter-sm pl-gutter-lg text-body-md text-on-surface-variant marker:text-primary">
+          {project.results.map((item) => (
+            <li>{item}</li>
+          ))}
+        </ul>
+      </CaseStudySection>
+    )}
+
+    {project.related.length > 0 && (
+      <section
+        id="related"
+        aria-labelledby="related-heading"
+        class="flex flex-col gap-gutter-md border-t border-outline-variant pt-gutter-lg"
+      >
+        <h2 id="related-heading" class="font-display text-headline-sm text-on-surface">
+          {sections.related}
+        </h2>
+        <ul class="grid grid-cols-1 gap-gutter-md sm:grid-cols-2">
+          {project.related.map((item) => (
+            <li>
+              <a
+                href={localizePath(`/projects/${item.slug}/`, locale)}
+                class="group flex h-full min-h-11 items-center justify-between gap-gutter-md rounded-lg border border-outline-variant bg-surface-container-lowest p-gutter-md transition-state hover:border-primary dark:bg-surface-container"
+              >
+                <span class="flex flex-col gap-gutter-xs">
+                  <span class="font-display text-title-md text-on-surface">{item.title}</span>
+                  <span class="line-clamp-2 text-body-sm text-on-surface-variant">
+                    {item.summary}
+                  </span>
+                </span>
+                <Icon name="arrow-right" size={18} class="shrink-0 text-primary" />
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+  </article>
+</BaseLayout>

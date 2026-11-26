@@ -4,6 +4,7 @@ import type { Dictionary } from './types';
 export const vi: Dictionary = {
   seo: {
     homeTitle: 'Nguyen Tuan Anh (Billy): Kỹ sư phần mềm',
+    projectTitle: '{name} | Nguyen Tuan Anh (Billy)',
     projectsTitle: 'Dự án | Nguyen Tuan Anh (Billy)',
     projectsDescription:
       'Sản phẩm kỹ thuật, phần mềm làm nhóm, nghiên cứu và công cụ cho lập trình viên của Nguyen Tuan Anh (Billy). Tìm theo tên hoặc công nghệ.',
@@ -80,6 +81,8 @@ export const vi: Dictionary = {
     emptyTitle: 'Không có dự án phù hợp',
     emptyDescription: 'Hãy xóa từ khóa tìm kiếm hoặc chọn loại khác.',
     reset: 'Đặt lại bộ lọc',
+    sampleBanner:
+      'Nội dung mẫu. Repository của dự án này là riêng tư nên trang này chỉ hiển thị văn bản tạm. Thông tin thật sẽ thay thế sau.',
     coverPlaceholder: 'Ảnh chụp màn hình sẽ được bổ sung',
     stackLabel: 'Công nghệ',
     backToProjects: 'Quay lại danh sách dự án',

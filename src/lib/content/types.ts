@@ -33,6 +33,8 @@ export interface ProjectDetailView extends ProjectView {
   architecture?: string;
   decisions: string[];
   results: string[];
+  /** Up to two projects worth reading next; empty when nothing is genuinely related. */
+  related: ProjectView[];
 }
 
 export interface SkillCategoryView {

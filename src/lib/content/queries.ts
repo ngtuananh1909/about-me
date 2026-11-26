@@ -1,5 +1,6 @@
 import { getCollection, getEntry } from 'astro:content';
 import type { Locale } from '../../i18n/locales';
+import { getRelatedProjects } from '../projects/related';
 import { sortProjectViews, toProjectDetailView, toProjectView } from './project-view';
 import type {
   AchievementView,
@@ -32,7 +33,9 @@ export async function getProjectDetail(
   locale: Locale,
 ): Promise<ProjectDetailView | undefined> {
   const entry = await getEntry('projects', slug);
-  return entry ? toProjectDetailView(entry.id, entry.data, locale) : undefined;
+  if (!entry) return undefined;
+  const related = getRelatedProjects(await getProjects(locale), slug);
+  return toProjectDetailView(entry.id, entry.data, locale, related);
 }
 
 export async function getProfile(locale: Locale): Promise<ProfileView> {

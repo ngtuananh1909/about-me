@@ -36,3 +36,13 @@ Stitch (`stitch_billy_portfolio_v2/`) is the visual reference. Each entry below 
 | Uniform three-column grid | Featured project spans two columns at lg; one column on phones, two at md | Keeps the featured-first order from the homepage. |
 | No state for a shared or reloaded search | `?q=` and `?type=` in the address | A filtered view can be shared; the address is updated without adding history entries. |
 | Filter state is lost on reload; no result count | A polite live region announces the number of results | Screen-reader users hear the effect of a filter. |
+
+## Case studies
+
+| Stitch | Build | Reason |
+| --- | --- | --- |
+| Contextual header (Back to Projects, "Case Study Template", Repository) replaces the site header | The normal site header stays; the back link and repository/demo buttons sit in the page body | One navigation model across the site, including language and theme controls on every page. |
+| Sections: problem, contribution, architecture and decisions with a code block | Problem, contribution, technical approach, architecture, decisions, results and related, each shown only when the data has it | Brief: no empty decorative containers and no invented results. Stitch's copy about the Waybar project was a sample. |
+| Related Projects cards link to the listing | Related cards link to each project's case study | Stitch's links pointed at the wrong page. |
+| Cover is always a dashed placeholder | A real screenshot when one exists, otherwise a labelled placeholder | Screenshots arrive later through `CONTENT-TODO.md`. |
+| Mock case-study text appears as real content | Smart5 is labelled with a "Sample content" tag and banner and excluded from search engines | Smart5 is a private repository; the owner asked for mock data. |

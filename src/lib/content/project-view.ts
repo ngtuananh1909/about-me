@@ -31,6 +31,7 @@ export function toProjectDetailView(
   slug: string,
   data: ProjectData,
   locale: Locale,
+  related: ProjectView[] = [],
 ): ProjectDetailView {
   return {
     ...toProjectView(slug, data, locale),
@@ -40,6 +41,7 @@ export function toProjectDetailView(
     architecture: data.architecture?.[locale],
     decisions: [...(data.decisions?.[locale] ?? [])],
     results: [...(data.results?.[locale] ?? [])],
+    related: [...related],
   };
 }
 

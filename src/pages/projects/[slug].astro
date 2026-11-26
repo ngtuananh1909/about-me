@@ -1,0 +1,13 @@
+---
+import { getProjectSlugs } from '../../lib/content/queries';
+import ProjectDetailView from '../../views/ProjectDetailView.astro';
+
+export async function getStaticPaths() {
+  return (await getProjectSlugs()).map((slug) => ({ params: { slug } }));
+}
+
+const { slug } = Astro.params;
+if (!slug) throw new Error('Missing project slug');
+---
+
+<ProjectDetailView slug={slug} locale="en" />

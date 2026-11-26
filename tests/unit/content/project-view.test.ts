@@ -58,6 +58,17 @@ describe('toProjectView', () => {
   });
 });
 
+describe('toProjectDetailView related projects', () => {
+  it('defaults to no related projects', () => {
+    expect(toProjectDetailView('alpha', makeProject(), 'en').related).toEqual([]);
+  });
+
+  it('carries the related projects it is given', () => {
+    const related = [toProjectView('beta', makeProject({ title: 'Beta' }), 'en')];
+    expect(toProjectDetailView('alpha', makeProject(), 'en', related).related).toEqual(related);
+  });
+});
+
 describe('toProjectDetailView', () => {
   it('normalises absent optional sections to undefined or empty lists', () => {
     const detail = toProjectDetailView('alpha', makeProject(), 'en');
