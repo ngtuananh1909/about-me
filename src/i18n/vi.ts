@@ -13,6 +13,9 @@ export const vi: Dictionary = {
     qrTitle: 'Tạo mã QR | Nguyen Tuan Anh (Billy)',
     qrDescription:
       'Biến một liên kết hoặc đoạn văn bản bất kỳ thành mã QR và tải về dạng PNG. Mọi thứ chạy ngay trong trình duyệt.',
+    desktopTitle: 'Chế độ Developer | Nguyen Tuan Anh (Billy)',
+    desktopDescription:
+      'Một desktop kiểu Hyprland chạy trong trình duyệt: cửa sổ nổi, dock và các công cụ cho lập trình viên.',
   },
   common: {
     skipToContent: 'Chuyển đến nội dung',
@@ -238,6 +241,45 @@ export const vi: Dictionary = {
       downloadFailed: 'Không lưu được ảnh. Hãy thử tạo lại mã.',
     },
     noscript: 'Công cụ tạo mã QR cần JavaScript để chạy. Không có gì được gửi tới máy chủ.',
+  },
+  desktop: {
+    title: 'Desktop của Billy',
+    loading: 'Đang khởi động desktop…',
+    noscript: 'Chế độ Developer cần JavaScript. Chế độ Professional vẫn hoạt động mà không cần nó.',
+    workspaceLabel: 'Các cửa sổ trên desktop',
+    statusBar: 'Thanh trạng thái của desktop',
+    workspace: 'Không gian làm việc 1',
+    host: 'billy@arch · Hyprland',
+    professionalMode: 'Chế độ Professional',
+    noWindow: 'desktop',
+    dock: { label: 'Ứng dụng', open: '(đang mở)' },
+    window: {
+      minimize: 'Thu nhỏ {app}',
+      maximize: 'Phóng to {app}',
+      restore: 'Khôi phục {app}',
+      close: 'Đóng {app}',
+    },
+    apps: {
+      welcome: {
+        name: 'Chào mừng',
+        title: 'welcome.md',
+        open: 'Mở Chào mừng',
+        keywords: 'trang chủ bắt đầu giới thiệu welcome',
+      },
+      qr: {
+        name: 'Mã QR',
+        title: 'qr-gen',
+        open: 'Mở công cụ tạo mã QR',
+        keywords: 'qr ma qr tao ma cong cu',
+      },
+    },
+    welcome: {
+      heading: 'Chào mừng đến với Desktop của Billy',
+      subtitle: 'Arch Linux · Hyprland · mô phỏng ngay trong trình duyệt',
+      body: 'Một desktop kiểu Hyprland chạy hoàn toàn trong trình duyệt của bạn. Mở ứng dụng từ dock bên dưới.',
+      avatarPlaceholder: 'Ảnh avatar anime (chỗ giữ chỗ)',
+      openApp: 'Mở {app}',
+    },
   },
   footer: {
     contact: 'Liên hệ',

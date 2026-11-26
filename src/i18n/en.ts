@@ -15,6 +15,9 @@ export const en = {
     qrTitle: 'QR Generator | Nguyen Tuan Anh (Billy)',
     qrDescription:
       'Turn a link or any text into a QR code and download it as a PNG. Everything runs in your browser.',
+    desktopTitle: 'Developer Mode | Nguyen Tuan Anh (Billy)',
+    desktopDescription:
+      'A Hyprland-style desktop that runs in your browser: floating windows, a dock and developer tools.',
   },
   common: {
     skipToContent: 'Skip to content',
@@ -238,6 +241,45 @@ export const en = {
       downloadFailed: 'The image could not be saved. Try generating the code again.',
     },
     noscript: 'The QR generator needs JavaScript to run. Nothing is sent to a server.',
+  },
+  desktop: {
+    title: "Billy's Desktop",
+    loading: 'Starting the desktop…',
+    noscript: 'Developer Mode needs JavaScript. Professional Mode works without it.',
+    workspaceLabel: 'Desktop windows',
+    statusBar: 'Desktop status bar',
+    workspace: 'Workspace 1',
+    host: 'billy@arch · Hyprland',
+    professionalMode: 'Professional Mode',
+    noWindow: 'desktop',
+    dock: { label: 'Applications', open: '(open)' },
+    window: {
+      minimize: 'Minimize {app}',
+      maximize: 'Maximize {app}',
+      restore: 'Restore {app}',
+      close: 'Close {app}',
+    },
+    apps: {
+      welcome: {
+        name: 'Welcome',
+        title: 'welcome.md',
+        open: 'Open Welcome',
+        keywords: 'home start intro',
+      },
+      qr: {
+        name: 'QR Tool',
+        title: 'qr-gen',
+        open: 'Open QR Generator',
+        keywords: 'qr code generator tool',
+      },
+    },
+    welcome: {
+      heading: "Welcome to Billy's Desktop",
+      subtitle: 'Arch Linux · Hyprland · simulated in your browser',
+      body: 'A Hyprland-style desktop that runs entirely in your browser. Open apps from the dock below.',
+      avatarPlaceholder: 'Anime avatar placeholder',
+      openApp: 'Open {app}',
+    },
   },
   footer: {
     contact: 'Contact',

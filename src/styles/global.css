@@ -264,6 +264,17 @@
   }
 }
 
+/* The Developer Mode background: an abstract wallpaper of my own design (public/wallpapers). */
+.desktop-wallpaper {
+  background-color: var(--surface);
+  background-image: url('/wallpapers/arch-abstract-light.svg');
+  background-size: cover;
+  background-position: center;
+}
+.dark .desktop-wallpaper {
+  background-image: url('/wallpapers/arch-abstract-dark.svg');
+}
+
 @utility transition-state {
   transition-property: color, background-color, border-color, opacity, box-shadow, transform;
   transition-duration: 100ms;

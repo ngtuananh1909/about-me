@@ -1,0 +1,53 @@
+---
+import {
+  buildPaletteCommands,
+  paletteStrings,
+  type PaletteApp,
+} from '../../features/command-palette/commands';
+import { getDictionary, type Locale } from '../../i18n';
+import { getProfile, getProjects } from '../../lib/content/queries';
+import { toScriptJson } from '../../lib/script-json';
+
+interface Props {
+  locale: Locale;
+  /** The page the palette will be opened on, so switching language can stay on the same page. */
+  currentPath: string;
+  /** Desktop apps the palette can open in place. Empty outside the desktop. */
+  apps?: readonly PaletteApp[];
+}
+
+const { locale, currentPath, apps = [] } = Astro.props;
+const dict = getDictionary(locale);
+const [profile, projects] = await Promise.all([getProfile(locale), getProjects(locale)]);
+
+// The command palette's data is embedded as JSON and read when the palette first opens.
+// No Codeforces link exists yet, so no Codeforces command is built.
+const paletteData = {
+  commands: buildPaletteCommands({
+    locale,
+    dict,
+    projects: projects.map(({ slug, title, summary, stack, sample }) => ({
+      slug,
+      title,
+      summary,
+      stack,
+      sample,
+    })),
+    links: {
+      github: profile.links.github,
+      leetcode: profile.links.leetcode,
+      codeforces: profile.links.codeforces,
+    },
+    apps,
+    currentPath,
+  }),
+  strings: paletteStrings(dict),
+};
+---
+
+<script
+  is:inline
+  type="application/json"
+  id="palette-data"
+  set:html={toScriptJson(paletteData)}
+></script>

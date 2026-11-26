@@ -70,3 +70,19 @@ Stitch (`stitch_billy_portfolio_v2/`) is the visual reference. Each entry below 
 | Clear only empties the field | Clear also removes the code and any message, and returns focus to the field | A single, predictable way back to a blank start. |
 | The Stitch preview follows the theme | The preview frame is white in both themes, and the code is black on white | A code on a dark background does not scan on many readers. Text inside the frame uses fixed black, because the theme's text colours turn light in dark mode (an axe `color-contrast` finding). |
 | Single mock text | After the text changes, the old code stays visible with a note to press Generate | Changing the field must not silently leave a code that no longer matches it. |
+
+## Developer Mode desktop
+
+| Stitch | Build | Reason |
+| --- | --- | --- |
+| Status bar with workspaces 1, 2 and 3 | One workspace, "1" | There are no other workspaces, so showing three would be a fake control. |
+| Status bar with an "Apps" button and a fixed date | No Apps button until the launcher exists (Task 15); a live local clock that follows the page language | A button that does nothing is not shipped. |
+| A date and time typed into the markup | The clock is real, in the visitor's time zone, and updates when the minute changes | A fixed time would be wrong on every visit. |
+| Windows laid out in a grid | Absolutely positioned floating windows that stack, minimize, maximize and close; the first window opens at a cascade offset | Hyprland-style floating windows; dragging and resizing arrive in Task 14. |
+| Terminal, Projects, Stats, Setup and Hobbies in the dock | Welcome and QR Tool in the dock for now; each other app is added by the task that builds it | Only working apps are listed. A Welcome entry lets a closed Welcome window come back. |
+| Window buttons are 20px | 28px buttons with names such as "Close QR Tool" | WCAG 2.5.8 target size, and each button says which window it affects. |
+| "Arch Linux · Hyprland · Waybar" | "Arch Linux · Hyprland · simulated in your browser" | Arch Linux and Hyprland are the owner's real setup; saying it is simulated keeps the page honest. |
+| The wallpaper is a hosted image of the Arch logo style | Two own-design abstract SVGs (light and dark) in `public/wallpapers` | No third-party logo or hosted image. |
+| Welcome shows a photo | A labelled "Anime avatar placeholder" until `animeAvatar` is set in `profile.yaml` | No image was provided and none was invented. |
+| Tailwind CDN classes `light-*` and `dark-*` | The semantic theme tokens used by the rest of the site | One theme system, and the choice persists across both modes. |
+| Phone layout is the same desktop | Below 768px it is still the desktop for now; Task 21 replaces it with a launcher and full-screen apps | Windows scroll inside themselves at 390px, which is usable but cramped. |

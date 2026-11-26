@@ -1,0 +1,31 @@
+/**
+ * The desktop's apps, as plain data. No React and no icons here, so the window manager and the
+ * command palette can import it without loading any components. Names and descriptions live in the
+ * dictionaries (`desktop.apps`); the components and icons are in `app-registry.tsx`.
+ */
+import type { Size } from './geometry';
+
+/** Every app the desktop can open. Later tasks add terminal, projects, stats, setup and hobbies. */
+export const APP_IDS = ['welcome', 'qr'] as const;
+export type AppId = (typeof APP_IDS)[number];
+
+export interface AppMeta {
+  id: AppId;
+  /** Size of a newly opened window, before it is fitted to the workspace. */
+  defaultSize: Size;
+}
+
+export const APP_META: Record<AppId, AppMeta> = {
+  welcome: { id: 'welcome', defaultSize: { width: 520, height: 380 } },
+  qr: { id: 'qr', defaultSize: { width: 660, height: 440 } },
+};
+
+export function isAppId(value: unknown): value is AppId {
+  return typeof value === 'string' && (APP_IDS as readonly string[]).includes(value);
+}
+
+/** The app named in a `?app=` address, or null. Unknown names are ignored, never an error. */
+export function parseAppParam(search: string): AppId | null {
+  const value = new URLSearchParams(search).get('app');
+  return isAppId(value) ? value : null;
+}

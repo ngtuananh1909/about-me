@@ -1,0 +1,70 @@
+---
+import { getImage } from 'astro:assets';
+import { APP_IDS } from '../features/desktop/app-meta';
+import { Desktop } from '../features/desktop/Desktop';
+import { getAlternatePath, getDictionary, localizePath, type Locale } from '../i18n';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getProfile } from '../lib/content/queries';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const dict = getDictionary(locale);
+const profile = await getProfile(locale);
+
+// The anime avatar is a placeholder until the owner supplies one (CONTENT-TODO.md). When it
+// exists it is optimised here and handed to the island as a plain address.
+const avatarImage = profile.animeAvatar
+  ? await getImage({ src: profile.animeAvatar, width: 128, height: 128, format: 'webp' })
+  : undefined;
+const animeAvatar =
+  avatarImage && profile.animeAvatarAlt
+    ? { src: avatarImage.src, alt: profile.animeAvatarAlt }
+    : undefined;
+
+// What the command palette can open in place on this page. Elsewhere the list is empty.
+const paletteApps = APP_IDS.map((id) => ({
+  id,
+  label: dict.desktop.apps[id].open,
+  keywords: dict.desktop.apps[id].keywords,
+  fallbackHref: localizePath(`/desktop/?app=${id}`, locale),
+}));
+---
+
+<BaseLayout
+  variant="desktop"
+  title={dict.seo.desktopTitle}
+  description={dict.seo.desktopDescription}
+  paletteApps={paletteApps}
+>
+  <Desktop
+    client:only="react"
+    locale={locale}
+    strings={{ desktop: dict.desktop, qr: dict.qr, theme: dict.theme, language: dict.language }}
+    homeHref={localizePath('/', locale)}
+    languageHref={getAlternatePath(Astro.url.pathname)}
+    animeAvatar={animeAvatar}
+  >
+    <!-- Shown until the island has started. -->
+    <div
+      slot="fallback"
+      role="status"
+      class="desktop-wallpaper grid h-dvh place-items-center font-mono text-mono-md text-on-surface"
+    >
+      {dict.desktop.loading}
+    </div>
+  </Desktop>
+  <noscript>
+    <div class="desktop-wallpaper fixed inset-0 z-40 flex flex-col items-center justify-center gap-gutter-md p-gutter-lg text-center text-on-surface">
+      <p class="max-w-md text-body-lg">{dict.desktop.noscript}</p>
+      <a
+        href={localizePath('/', locale)}
+        class="inline-flex min-h-11 items-center rounded-control bg-primary px-gutter-md text-label-lg text-on-primary"
+      >
+        {dict.desktop.professionalMode}
+      </a>
+    </div>
+  </noscript>
+</BaseLayout>

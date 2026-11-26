@@ -1,0 +1,99 @@
+import type { RefObject } from 'react';
+import type { Locale } from '../../i18n/locales';
+import { APP_ICONS, renderApp } from './app-registry';
+import { APP_IDS, type AppId } from './app-meta';
+import { Dock } from './Dock';
+import type { AnimeAvatar, DesktopStrings } from './types';
+import { Waybar } from './Waybar';
+import { Window } from './Window';
+import { getWindow, type DesktopState } from './window-manager';
+
+export interface DesktopShellProps {
+  locale: Locale;
+  strings: DesktopStrings;
+  state: DesktopState;
+  focusedAppId: AppId | null;
+  homeHref: string;
+  languageHref: string;
+  animeAvatar?: AnimeAvatar;
+  workspaceRef: RefObject<HTMLElement | null>;
+  onOpen: (appId: AppId) => void;
+  onFocus: (appId: AppId) => void;
+  onMinimize: (appId: AppId) => void;
+  onToggleMaximize: (appId: AppId) => void;
+  onClose: (appId: AppId) => void;
+}
+
+/** The layout of the desktop: status bar on top, the window area, and the dock below. */
+export function DesktopShell({
+  locale,
+  strings,
+  state,
+  focusedAppId,
+  homeHref,
+  languageHref,
+  animeAvatar,
+  workspaceRef,
+  onOpen,
+  onFocus,
+  onMinimize,
+  onToggleMaximize,
+  onClose,
+}: DesktopShellProps) {
+  const text = strings.desktop;
+  const focusedTitle = focusedAppId ? text.apps[focusedAppId].title : text.noWindow;
+
+  return (
+    <div className="desktop-wallpaper relative flex h-dvh flex-col overflow-hidden text-on-surface">
+      <h1 className="sr-only">{text.title}</h1>
+      <Waybar
+        locale={locale}
+        strings={strings}
+        focusedTitle={focusedTitle}
+        homeHref={homeHref}
+        languageHref={languageHref}
+      />
+
+      {/* The window layer. `isolate` keeps window stacking numbers below the status bar and dock. */}
+      <main
+        id="main"
+        ref={workspaceRef}
+        tabIndex={-1}
+        data-workspace
+        aria-label={text.workspaceLabel}
+        className="relative isolate min-h-0 flex-1 outline-none"
+      >
+        {state.windows.map((window) => (
+          <Window
+            key={window.appId}
+            state={window}
+            title={text.apps[window.appId].title}
+            appName={text.apps[window.appId].name}
+            Icon={APP_ICONS[window.appId]}
+            focused={window.appId === focusedAppId}
+            strings={text.window}
+            onFocus={() => onFocus(window.appId)}
+            onMinimize={() => onMinimize(window.appId)}
+            onToggleMaximize={() => onToggleMaximize(window.appId)}
+            onClose={() => onClose(window.appId)}
+          >
+            {renderApp(window.appId, { strings, openApp: onOpen, animeAvatar })}
+          </Window>
+        ))}
+      </main>
+
+      <Dock
+        label={text.dock.label}
+        openText={text.dock.open}
+        onOpen={onOpen}
+        items={APP_IDS.map((id) => ({
+          id,
+          name: text.apps[id].name,
+          Icon: APP_ICONS[id],
+          open: getWindow(state, id) !== undefined,
+          focused: focusedAppId === id,
+        }))}
+      />
+    </div>
+  );
+}
