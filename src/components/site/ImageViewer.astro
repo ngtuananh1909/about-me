@@ -1,0 +1,38 @@
+---
+import { getDictionary, type Locale } from '../../i18n';
+import Icon from '../ui/Icon.astro';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const dict = getDictionary(locale).achievements;
+---
+
+<!-- Shared enlarged-image dialog. Filled and opened by src/lib/image-viewer.ts. A native modal dialog
+     focuses its first focusable element (the close button) when it opens, so no autofocus is needed. -->
+<dialog
+  id="image-viewer"
+  aria-modal="true"
+  aria-label={dict.viewerLabel}
+  class="m-auto max-h-[92vh] w-[min(92vw,64rem)] overflow-hidden rounded-lg border border-outline-variant bg-surface-container-lowest p-0 text-on-surface backdrop:bg-black/75"
+>
+  <div class="relative flex max-h-[92vh] flex-col">
+    <button
+      type="button"
+      data-viewer-close
+      aria-label={dict.closeViewer}
+      class="absolute right-gutter-sm top-gutter-sm z-10 inline-flex size-11 items-center justify-center rounded-control border border-outline-variant bg-surface-container-lowest/90 text-on-surface transition-state hover:border-primary"
+    >
+      <Icon name="close" size={20} />
+    </button>
+    <div class="flex min-h-0 flex-1 items-center justify-center overflow-auto bg-surface-container p-gutter-sm">
+      <img data-viewer-image alt="" class="max-h-[72vh] w-auto max-w-full object-contain" />
+    </div>
+    <div class="flex flex-col gap-gutter-xs border-t border-outline-variant p-gutter-md">
+      <p data-viewer-title class="font-display text-title-md" hidden></p>
+      <p data-viewer-caption class="text-body-sm text-on-surface-variant" hidden></p>
+    </div>
+  </div>
+</dialog>

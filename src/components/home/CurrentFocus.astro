@@ -1,0 +1,49 @@
+---
+import { getDictionary, localizePath, type Locale } from '../../i18n';
+import type { ProjectView } from '../../lib/content/types';
+import Icon from '../ui/Icon.astro';
+
+interface Props {
+  /** Free text from profile.yaml. Hidden when the owner has not written any. */
+  text?: string;
+  recent: ProjectView[];
+  locale: Locale;
+}
+
+const { text, recent, locale } = Astro.props;
+const dict = getDictionary(locale);
+const hasContent = Boolean(text) || recent.length > 0;
+---
+
+{hasContent && (
+  <section
+    data-testid="current-focus"
+    aria-labelledby="focus-heading"
+    class="flex flex-col gap-gutter-sm rounded-lg border border-outline-variant bg-surface-container-lowest p-gutter-lg dark:bg-surface-container"
+  >
+    <div class="flex items-center gap-gutter-sm text-primary">
+      <Icon name="activity" size={20} />
+      <h2 id="focus-heading" class="font-display text-title-md text-on-surface">
+        {dict.focus.title}
+      </h2>
+    </div>
+    {text && <p class="text-body-sm text-on-surface-variant">{text}</p>}
+    {recent.length > 0 && (
+      <div class="flex flex-col gap-gutter-xs">
+        <span class="text-label-md text-on-surface-variant">{dict.focus.recentlyUpdated}</span>
+        <ul class="flex flex-wrap gap-gutter-xs">
+          {recent.map((project) => (
+            <li>
+              <a
+                href={localizePath(`/projects/${project.slug}/`, locale)}
+                class="inline-flex min-h-11 items-center rounded-control border border-outline-variant bg-surface-container-low px-gutter-sm text-label-md text-primary transition-state hover:border-primary md:min-h-9 dark:bg-surface-container-high"
+              >
+                {project.title}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    )}
+  </section>
+)}

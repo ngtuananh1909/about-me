@@ -29,7 +29,7 @@ export const vi: Dictionary = {
     developerMode: 'Chế độ Dev',
     openMenu: 'Mở menu',
     closeMenu: 'Đóng menu',
-    homeLabel: 'Billy, trang chủ',
+    homeLabel: 'Billy NTA, trang chủ',
   },
   palette: {
     open: 'Mở bảng lệnh',
@@ -123,6 +123,7 @@ export const vi: Dictionary = {
     title: 'Thành tích',
     description: 'Chọn một chứng nhận để xem ảnh lớn hơn.',
     viewLarger: 'Xem ảnh lớn',
+    viewerLabel: 'Trình xem ảnh',
     closeViewer: 'Đóng trình xem ảnh',
   },
   focus: {

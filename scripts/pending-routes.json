@@ -5,12 +5,6 @@
   "/vi/desktop/",
   "/tools/qr/",
   "/vi/tools/qr/",
-  "/#tech-stack",
-  "/#experience",
-  "/#achievements",
-  "/vi/#tech-stack",
-  "/vi/#experience",
-  "/vi/#achievements",
   "/projects/finpilot/",
   "/vi/projects/finpilot/",
   "/projects/tool-check-tkb/",
@@ -22,5 +16,7 @@
   "/projects/form-filled/",
   "/vi/projects/form-filled/",
   "/projects/my-hyprland/",
-  "/vi/projects/my-hyprland/"
+  "/vi/projects/my-hyprland/",
+  "/projects/billy-portfolio/",
+  "/vi/projects/billy-portfolio/"
 ]

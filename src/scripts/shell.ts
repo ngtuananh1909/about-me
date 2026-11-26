@@ -3,6 +3,7 @@
  * redirect to the saved language. Plain DOM code, no framework, so every page stays light.
  */
 import { isLocale, localizePath, type Locale } from '../i18n';
+import { setupImageViewer } from '../lib/image-viewer';
 import {
   LOCALE_STORAGE_KEY,
   saveLocalePreference,
@@ -143,4 +144,5 @@ redirectToSavedLanguage();
 setupLanguageLinks();
 setupThemeMenu();
 setupMobileMenu();
+setupImageViewer();
 watchSystemTheme();

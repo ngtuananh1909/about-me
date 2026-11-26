@@ -31,7 +31,7 @@ export const en = {
     developerMode: 'Developer Mode',
     openMenu: 'Open menu',
     closeMenu: 'Close menu',
-    homeLabel: 'Billy, home page',
+    homeLabel: 'Billy NTA, home page',
   },
   palette: {
     open: 'Open command palette',
@@ -123,6 +123,7 @@ export const en = {
     title: 'Achievements',
     description: 'Select a certificate to view it larger.',
     viewLarger: 'View larger',
+    viewerLabel: 'Image viewer',
     closeViewer: 'Close image viewer',
   },
   focus: {
