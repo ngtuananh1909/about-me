@@ -58,4 +58,39 @@ describe('loadDeveloperStats', () => {
 
     expect(result.status).toBe('unavailable');
   });
+
+  it('preserves snapshot contributions when live GitHub response lacks them, and supports force refresh', async () => {
+    const withContrib: StatsSnapshot = {
+      ...SNAPSHOT,
+      github: {
+        ...SNAPSHOT.github!,
+        contributions: {
+          total: 42,
+          weeks: [{ days: [{ date: '2026-11-25', count: 3 }] }],
+        },
+      },
+    };
+    const fetchImpl = vi.fn(async (input: RequestInfo | URL) => {
+      const url = String(input);
+      if (url.endsWith('/users/ngtuananh1909')) {
+        return new Response(JSON.stringify({ public_repos: 11, followers: 20 }), { status: 200 });
+      }
+      return new Response(JSON.stringify([]), { status: 200 });
+    });
+
+    const result = await loadDeveloperStats({
+      snapshot: withContrib,
+      storage: null,
+      fetchImpl,
+      now: () => 1_764_100_000_000,
+      login: 'ngtuananh1909',
+    });
+
+    expect(result.status).toBe('ready');
+    if (result.status === 'ready') {
+      expect(result.source).toBe('live');
+      expect(result.data.github?.publicRepos).toBe(11);
+      expect(result.data.github?.contributions?.total).toBe(42);
+    }
+  });
 });

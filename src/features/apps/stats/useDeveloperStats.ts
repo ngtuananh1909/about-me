@@ -30,6 +30,7 @@ export function useDeveloperStats(
       },
       login,
       codeforcesHandle,
+      force: generation > 0,
     }).then((result) => {
       if (active) setState(result);
     });

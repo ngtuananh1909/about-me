@@ -519,7 +519,7 @@ export const en = {
       recentRepos: 'Recent repositories',
       heatmapLabel: 'GitHub contribution heatmap',
       heatmapSummary: '{total} contributions in the last year',
-      heatmapUnavailable: 'Contribution calendar unavailable without a build-time token.',
+      heatmapUnavailable: 'Contribution calendar unavailable.',
       codeforcesHeading: 'Codeforces',
       codeforcesUnlinked: 'Codeforces profile not linked yet.',
       leetcodeLink: 'View LeetCode profile',

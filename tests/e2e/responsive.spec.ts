@@ -37,4 +37,17 @@ test.describe('responsive sweep across breakpoints', () => {
       expect(h).toBeLessThanOrEqual(48);
     }
   });
+
+  test('captures visual sweep screenshots for key routes and breakpoints', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await page.goto('/');
+    await page.screenshot({ path: 'test-results/visual/sweep-home-1280.png' });
+
+    await page.goto('/404.html');
+    await page.screenshot({ path: 'test-results/visual/sweep-404-1280.png' });
+
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto('/vi/');
+    await page.screenshot({ path: 'test-results/visual/sweep-vi-home-390.png' });
+  });
 });

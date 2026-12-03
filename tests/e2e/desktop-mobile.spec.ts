@@ -39,6 +39,12 @@ test.describe('Mobile Developer Mode @mobile', () => {
       await page.getByRole('button', { name: '← Apps' }).click();
       await expect(page.locator('[data-mobile-desktop]')).toBeVisible();
 
+      // Going back after "← Apps" must not reopen the app that was just closed.
+      await page.goBack();
+      await expect(page.locator('[data-mobile-app="terminal"]')).toHaveCount(0);
+
+      await page.goto('/desktop/');
+      await expect(page.locator('[data-mobile-desktop]')).toBeVisible();
       await page.getByRole('link', { name: 'Professional Mode' }).click();
       await expect(page).toHaveURL(/\/$/);
     });

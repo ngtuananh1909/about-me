@@ -11,6 +11,7 @@ export interface LoadStatsOptions {
   timeoutMs?: number;
   login: string;
   codeforcesHandle?: string;
+  force?: boolean;
 }
 
 function noticeForError(err: unknown): StatsNotice {
@@ -29,10 +30,11 @@ export async function loadDeveloperStats({
   timeoutMs = 8000,
   login,
   codeforcesHandle,
+  force = false,
 }: LoadStatsOptions): Promise<LoadedStats> {
   const currentTime = now();
   const cached = readStatsCache(storage, currentTime);
-  if (cached?.fresh) {
+  if (!force && cached?.fresh) {
     return {
       status: 'ready',
       source: 'cache',
@@ -46,12 +48,16 @@ export async function loadDeveloperStats({
   const timer = setTimeout(() => controller.abort(), timeoutMs);
 
   try {
-    const [github, codeforces] = await Promise.all([
+    const [rawGithub, codeforces] = await Promise.all([
       fetchGithubStats(login, { fetchImpl, signal: controller.signal }),
       fetchCodeforcesStats(codeforcesHandle, { fetchImpl, signal: controller.signal }).catch(() =>
         codeforcesHandle ? snapshot.codeforces : ('not-configured' as const),
       ),
     ]);
+
+    const contributions =
+      rawGithub.contributions ?? cached?.github?.contributions ?? snapshot.github?.contributions;
+    const github = contributions ? { ...rawGithub, contributions } : rawGithub;
 
     const fetchedAt = new Date(currentTime).toISOString();
     writeStatsCache(storage, { fetchedAt, github, codeforces });

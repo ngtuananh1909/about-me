@@ -18,7 +18,6 @@ import { SetupApp } from '../apps/SetupApp';
 import { StatsApp } from '../apps/StatsApp';
 import { WelcomeApp } from '../apps/WelcomeApp';
 import type { StatsSnapshot } from '../developer-stats/types';
-import { en } from '../../i18n/en';
 import { QrGenerator } from '../qr-generator/QrGenerator';
 import { TerminalApp } from '../terminal/TerminalApp';
 import type { VfsContent } from '../terminal/vfs';
@@ -117,7 +116,14 @@ export function renderApp(appId: AppId, context: AppContext): ReactNode {
           githubUrl={githubUrl}
           leetcodeUrl={context.terminalContent.profile.leetcode}
           strings={context.strings.desktop.statsApp}
-          common={context.strings.common ?? en.common}
+          common={
+            context.strings.common ?? {
+              loading: 'Loading…',
+              unavailable: 'Unavailable',
+              retry: 'Try again',
+              lastUpdated: 'Last updated {time}',
+            }
+          }
         />
       );
     }

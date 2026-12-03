@@ -13,7 +13,7 @@ export interface StatsAppProps {
   codeforcesHandle?: string;
   leetcodeUrl?: string;
   strings: Dictionary['desktop']['statsApp'];
-  common: Dictionary['common'];
+  common: Pick<Dictionary['common'], 'loading' | 'unavailable' | 'retry' | 'lastUpdated'>;
 }
 
 export function StatsApp({

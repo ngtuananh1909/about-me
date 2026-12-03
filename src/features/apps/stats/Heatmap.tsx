@@ -18,7 +18,10 @@ const LEVEL_CLASS = [
 ] as const;
 
 export function Heatmap({ weeks, label, summary }: HeatmapProps) {
-  const cells = useMemo(() => toHeatmapCells(weeks), [weeks]);
+  const levelByDate = useMemo(
+    () => new Map(toHeatmapCells(weeks).map((cell) => [cell.date, cell.level])),
+    [weeks],
+  );
   const cols = Math.max(1, weeks.length);
   const size = 10;
   const gap = 2;
@@ -36,8 +39,7 @@ export function Heatmap({ weeks, label, summary }: HeatmapProps) {
         >
           {weeks.map((week, col) =>
             week.days.map((day, row) => {
-              const cell = cells.find((c) => c.date === day.date);
-              const level = cell?.level ?? 0;
+              const level = levelByDate.get(day.date) ?? 0;
               return (
                 <rect
                   key={day.date}

@@ -79,7 +79,7 @@ Stitch (`stitch_billy_portfolio_v2/`) is the visual reference. Each entry below 
 | Status bar with an "Apps" button and a fixed date | No Apps button until the launcher exists (Task 15); a live local clock that follows the page language | A button that does nothing is not shipped. |
 | A date and time typed into the markup | The clock is real, in the visitor's time zone, and updates when the minute changes | A fixed time would be wrong on every visit. |
 | Windows laid out in a grid | Absolutely positioned floating windows that stack, minimize, maximize and close; the first window opens at a cascade offset | Hyprland-style floating windows; dragging and resizing arrive in Task 14. |
-| Terminal, Projects, Stats, Setup and Hobbies in the dock | Welcome, Terminal, Projects, My Setup, Hobbies and QR Tool in the dock; Stats arrives in Task 20 | Only working apps are listed. A Welcome entry lets a closed Welcome window come back. |
+| Terminal, Projects, Stats, Setup and Hobbies in the dock | Welcome, Terminal, Projects, Stats, My Setup, Hobbies and QR Tool in the dock | Only working apps are listed. A Welcome entry lets a closed Welcome window come back. |
 | Window buttons are 20px | 28px buttons with names such as "Close QR Tool" | WCAG 2.5.8 target size, and each button says which window it affects. |
 | "Arch Linux · Hyprland · Waybar" | "Arch Linux · Hyprland · simulated in your browser" | Arch Linux and Hyprland are the owner's real setup; saying it is simulated keeps the page honest. |
 | The wallpaper is a hosted image of the Arch logo style | Two own-design abstract SVGs (light and dark) in `public/wallpapers` | No third-party logo or hosted image. |
@@ -122,3 +122,22 @@ Stitch (`stitch_billy_portfolio_v2/`) is the visual reference. Each entry below 
 | Drawn placeholder projects, hardware specs, and anime list | `ProjectsApp` reuses `filterProjects` and marks Smart5 as Sample content; `SetupApp` hides hardware until set and labels its screenshot placeholder; `HobbiesApp` shows Genshin & Liên Quân via the image viewer, Wuthering Waves as text, and a labelled anime avatar placeholder | Brief: show only verified data and label every placeholder honestly. |
 | Legacy `/game.html` page | Static meta-refresh page (`noindex`) redirecting to `/desktop/?app=hobbies` | Keeps old bookmarks working until Vercel 308 redirects land in Task 22. |
 | Viewport shrink/grow | Shrunken windows stay refitted when the viewport grows back | Prevents unexpected jumps; covered by `window-manager` tests. |
+
+## Developer Activity & Stats
+
+| Stitch | Build | Reason |
+| --- | --- | --- |
+| Static GitHub & Codeforces numbers and charts | Server-rendered snapshot from build time (`STATS_SOURCE`), 6h `billy:stats:v1` cache, live GitHub refresh preserving build-time contributions, hand-written SVG `Heatmap` and `RatingChart` with text alternatives | No invented stats; works offline/rate-limited without console errors. |
+| Codeforces profile & rating chart | Card shows "Codeforces profile not linked yet." and links to LeetCode | No Codeforces handle is configured (`CONTENT-TODO.md`). |
+
+## Mobile Developer Mode
+
+| Stitch | Build | Reason |
+| --- | --- | --- |
+| Mobile launcher with 6 apps | `MobileLauncher` (`<= 767px`) shows all 7 working apps (`welcome`, `terminal`, `projects`, `stats`, `setup`, `hobbies`, `qr`) in a 2-column grid, plus `MobileAppView` with `"← Apps"` and `history.pushState`/`popstate` | Every desktop app is reachable on phones with 44px+ touch targets and no window drag/resize. |
+
+## 404 & Security Headers
+
+| Stitch | Build | Reason |
+| --- | --- | --- |
+| No 404 page or header config in Stitch | Bilingual terminal-styled `404.astro` (`noindex`, `alternates={false}`), `public/robots.txt`, and `vercel.json` with `Referrer-Policy: strict-origin-when-cross-origin`, `nosniff`, `X-Frame-Options: DENY`, and 308 redirects | `strict-origin-when-cross-origin` is required so the language redirect can check `document.referrer`. |

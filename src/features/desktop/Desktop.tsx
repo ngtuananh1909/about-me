@@ -128,8 +128,9 @@ export function Desktop({
     if (!isMobile && focusedAppId) setFocusRequest({ kind: 'window', appId: focusedAppId });
   };
 
-  // Keep the reducer's idea of the window area equal to the real one.
+  // Keep the reducer's idea of the window area equal to the real one (re-attach when switching back from mobile).
   useLayoutEffect(() => {
+    if (isMobile) return;
     const element = workspaceRef.current;
     if (!element) return;
     const report = (width: number, height: number) =>
@@ -142,7 +143,7 @@ export function Desktop({
     });
     observer.observe(element);
     return () => observer.disconnect();
-  }, []);
+  }, [isMobile]);
 
   // Each request is a new object, so asking twice for the same place still runs the effect.
   const openApp = useCallback(
@@ -163,8 +164,13 @@ export function Desktop({
     [isMobile],
   );
   const closeMobileApp = useCallback(() => {
+    const historyState = window.history.state as { mobileApp?: unknown } | null;
+    if (historyState?.mobileApp) {
+      window.history.back();
+      return;
+    }
     try {
-      window.history.pushState(null, '', window.location.pathname);
+      window.history.replaceState(null, '', window.location.pathname);
     } catch {
       // Ignore history limits.
     }

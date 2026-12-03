@@ -13,6 +13,21 @@ export interface CachedStatsEntry {
 const isRecord = (value: unknown): value is Record<string, unknown> =>
   typeof value === 'object' && value !== null && !Array.isArray(value);
 
+function isValidContributions(value: unknown): boolean {
+  if (value === undefined) return true;
+  if (!isRecord(value) || typeof value.total !== 'number' || !Array.isArray(value.weeks)) {
+    return false;
+  }
+  return value.weeks.every(
+    (week) =>
+      isRecord(week) &&
+      Array.isArray(week.days) &&
+      week.days.every(
+        (day) => isRecord(day) && typeof day.date === 'string' && typeof day.count === 'number',
+      ),
+  );
+}
+
 function isValidGithubStats(value: unknown): value is GithubStats {
   if (!isRecord(value)) return false;
   return (
@@ -20,7 +35,8 @@ function isValidGithubStats(value: unknown): value is GithubStats {
     typeof value.publicRepos === 'number' &&
     typeof value.followers === 'number' &&
     Array.isArray(value.topLanguages) &&
-    Array.isArray(value.recentRepos)
+    Array.isArray(value.recentRepos) &&
+    isValidContributions(value.contributions)
   );
 }
 

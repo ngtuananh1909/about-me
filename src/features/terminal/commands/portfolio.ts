@@ -188,6 +188,15 @@ const codeforces: TerminalCommand = {
   name: 'codeforces',
   summaryKey: 'codeforces',
   run(_args, ctx) {
+    const cf = ctx.content.stats?.codeforces;
+    if (cf && cf !== 'not-configured') {
+      return {
+        lines: [
+          { text: `${cf.handle}: ${cf.rating} (${cf.rank})` },
+          { text: `Max: ${cf.maxRating} (${cf.maxRank})`, tone: 'muted' },
+        ],
+      };
+    }
     return {
       lines: [
         { text: ctx.text.portfolio.codeforcesNotConfigured },

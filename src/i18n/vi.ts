@@ -519,7 +519,7 @@ export const vi: Dictionary = {
       recentRepos: 'Repo gần đây',
       heatmapLabel: 'Biểu đồ đóng góp GitHub',
       heatmapSummary: '{total} đóng góp trong năm qua',
-      heatmapUnavailable: 'Biểu đồ đóng góp cần token khi build.',
+      heatmapUnavailable: 'Biểu đồ đóng góp hiện chưa khả dụng.',
       codeforcesHeading: 'Codeforces',
       codeforcesUnlinked: 'Chưa liên kết hồ sơ Codeforces.',
       leetcodeLink: 'Xem hồ sơ LeetCode',
