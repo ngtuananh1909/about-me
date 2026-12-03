@@ -35,7 +35,9 @@ function isValidCodeforces(value: unknown): value is CodeforcesStats | 'not-conf
   );
 }
 
-export function readStatsCache(storage: Storage | null, now: number): CachedStatsEntry | null {
+export type StatsStorage = Pick<Storage, 'getItem' | 'setItem'>;
+
+export function readStatsCache(storage: StatsStorage | null, now: number): CachedStatsEntry | null {
   if (!storage) return null;
   try {
     const raw = storage.getItem(STATS_CACHE_KEY);
@@ -59,7 +61,7 @@ export function readStatsCache(storage: Storage | null, now: number): CachedStat
 }
 
 export function writeStatsCache(
-  storage: Storage | null,
+  storage: StatsStorage | null,
   entry: {
     fetchedAt: string;
     github: GithubStats | null;

@@ -191,7 +191,7 @@ test.describe('the keyboard is never trapped', () => {
     await field(page).fill('c');
     await page.keyboard.press('Tab');
     await expect(field(page)).toBeFocused();
-    expect(await lines(page)).toContain('cat  cd  clear');
+    expect(await lines(page)).toContain('cat  cd  clear  codeforces');
     await page.keyboard.press('Tab');
     await expect(field(page)).not.toBeFocused();
   });

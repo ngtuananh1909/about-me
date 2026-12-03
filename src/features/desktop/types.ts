@@ -6,6 +6,7 @@ export interface DesktopStrings {
   qr: Dictionary['qr'];
   theme: Dictionary['theme'];
   language: Dictionary['language'];
+  common?: Dictionary['common'];
   projectsFilterAll?: string;
 }
 

@@ -5,8 +5,15 @@
  */
 import type { Size } from './geometry';
 
-/** Every app the desktop can open. Task 20 adds stats. */
-export const APP_IDS = ['welcome', 'terminal', 'projects', 'setup', 'hobbies', 'qr'] as const;
+export const APP_IDS = [
+  'welcome',
+  'terminal',
+  'projects',
+  'stats',
+  'setup',
+  'hobbies',
+  'qr',
+] as const;
 export type AppId = (typeof APP_IDS)[number];
 
 export interface AppMeta {
@@ -25,6 +32,7 @@ export const APP_META: Record<AppId, AppMeta> = {
     anchor: 'right',
   },
   projects: { id: 'projects', defaultSize: { width: 680, height: 480 } },
+  stats: { id: 'stats', defaultSize: { width: 680, height: 480 } },
   setup: { id: 'setup', defaultSize: { width: 580, height: 440 } },
   hobbies: { id: 'hobbies', defaultSize: { width: 620, height: 460 } },
   qr: { id: 'qr', defaultSize: { width: 660, height: 440 } },

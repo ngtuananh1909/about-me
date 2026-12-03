@@ -2,12 +2,23 @@
  * The components and icons behind each app id. Kept apart from `app-meta.ts` so that the window
  * manager and the command palette never import React components.
  */
-import { FolderGit2, Gamepad2, Hand, Monitor, QrCode, SquareTerminal } from 'lucide-react';
+import {
+  Activity,
+  FolderGit2,
+  Gamepad2,
+  Hand,
+  Monitor,
+  QrCode,
+  SquareTerminal,
+} from 'lucide-react';
 import type { ComponentType, ReactNode } from 'react';
 import { HobbiesApp } from '../apps/HobbiesApp';
 import { ProjectsApp } from '../apps/ProjectsApp';
 import { SetupApp } from '../apps/SetupApp';
+import { StatsApp } from '../apps/StatsApp';
 import { WelcomeApp } from '../apps/WelcomeApp';
+import type { StatsSnapshot } from '../developer-stats/types';
+import { en } from '../../i18n/en';
 import { QrGenerator } from '../qr-generator/QrGenerator';
 import { TerminalApp } from '../terminal/TerminalApp';
 import type { VfsContent } from '../terminal/vfs';
@@ -30,6 +41,7 @@ export const APP_ICONS: Record<AppId, ComponentType<IconProps>> = {
   welcome: Hand,
   terminal: SquareTerminal,
   projects: FolderGit2,
+  stats: Activity,
   setup: Monitor,
   hobbies: Gamepad2,
   qr: QrCode,
@@ -44,6 +56,7 @@ export interface AppContext {
   projects: readonly DesktopProjectItem[];
   setup: DesktopSetupInfo;
   hobbies: readonly DesktopHobbyItem[];
+  statsSnapshot?: StatsSnapshot;
   openApp: (appId: AppId) => void;
   animeAvatar?: AnimeAvatar;
 }
@@ -83,6 +96,27 @@ export function renderApp(appId: AppId, context: AppContext): ReactNode {
           allLabel={context.strings.projectsFilterAll ?? 'All'}
         />
       );
+    case 'stats': {
+      const snapshot: StatsSnapshot = context.statsSnapshot ?? {
+        version: 1,
+        generatedAt: new Date().toISOString(),
+        origin: 'none',
+        github: null,
+        codeforces: 'not-configured',
+      };
+      const githubUrl = context.terminalContent.profile.github;
+      const login = githubUrl.split('/').filter(Boolean).pop() ?? 'ngtuananh1909';
+      return (
+        <StatsApp
+          snapshot={snapshot}
+          githubLogin={login}
+          githubUrl={githubUrl}
+          leetcodeUrl={context.terminalContent.profile.leetcode}
+          strings={context.strings.desktop.statsApp}
+          common={context.strings.common ?? en.common}
+        />
+      );
+    }
     case 'setup':
       return <SetupApp setup={context.setup} strings={context.strings.desktop.setupApp} />;
     case 'hobbies':

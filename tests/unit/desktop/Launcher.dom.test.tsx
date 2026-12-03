@@ -63,6 +63,7 @@ describe('the Apps button', () => {
       'Welcomewelcome.md',
       'Terminalterminal',
       'Projectsprojects/',
+      'Statsdev-stats',
       'My Setupmy-setup',
       'Hobbieshobbies',
       'QR Toolqr-gen',
@@ -151,7 +152,7 @@ describe('searching', () => {
     await user.click(button);
     const status = screen.getByRole('status');
     expect(status).toHaveAttribute('aria-live', 'polite');
-    expect(status).toHaveTextContent('6 apps');
+    expect(status).toHaveTextContent('7 apps');
   });
 });
 
@@ -189,6 +190,7 @@ describe('choosing an app', () => {
       'Welcomewelcome.md',
       'Terminalterminal',
       'Projectsprojects/',
+      'Statsdev-stats',
       'My Setupmy-setup',
       'Hobbieshobbies',
       'QR Tool (open)qr-gen',
@@ -216,9 +218,9 @@ describe('the keyboard', () => {
   it('jumps to the first and last app with Home and End', async () => {
     const { user, button } = setup();
     await user.click(button);
-    expect(options()).toHaveLength(6);
+    expect(options()).toHaveLength(7);
     await user.keyboard('{End}');
-    expect(active()).toBe(options()[5]);
+    expect(active()).toBe(options()[6]);
     await user.keyboard('{Home}');
     expect(active()).toBe(options()[0]);
   });

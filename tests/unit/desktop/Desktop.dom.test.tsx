@@ -61,6 +61,7 @@ describe('opening state', () => {
       'Welcome (open)',
       'Terminal',
       'Projects',
+      'Stats',
       'My Setup',
       'Hobbies',
       'QR Tool',

@@ -378,7 +378,7 @@ describe('the Tab key', () => {
     await user.keyboard('{Tab}');
     expect(input()).toHaveValue('c');
     expect(lines()).toContain('billy@arch:~$ c');
-    expect(lines()).toContain('cat  cd  clear');
+    expect(lines()).toContain('cat  cd  clear  codeforces');
   });
 
   it('keeps focus in the field and the line in place after listing', async () => {
@@ -413,7 +413,7 @@ describe('the Tab key', () => {
       expect(fireEvent.keyDown(input(), { key: 'Tab', cancelable: true })).toBe(false);
       expect(fireEvent.keyDown(input(), { key: 'Tab', cancelable: true })).toBe(true);
       // The list is not printed a second time.
-      expect(lines().filter((line) => line === 'cat  cd  clear')).toHaveLength(1);
+      expect(lines().filter((line) => line === 'cat  cd  clear  codeforces')).toHaveLength(1);
     });
     it('Shift+Tab is always left alone, so focus can always go back', async () => {
       const { user } = setup();

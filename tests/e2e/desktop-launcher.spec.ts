@@ -35,6 +35,7 @@ test.describe('the Apps launcher', () => {
       'Welcome (open)welcome.md',
       'Terminal (open)terminal',
       'Projectsprojects/',
+      'Statsdev-stats',
       'My Setupmy-setup',
       'Hobbieshobbies',
       'QR Toolqr-gen',

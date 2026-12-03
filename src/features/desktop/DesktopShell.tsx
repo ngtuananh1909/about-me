@@ -2,6 +2,7 @@ import type { RefObject } from 'react';
 import type { Locale } from '../../i18n/locales';
 import { APP_ICONS, renderApp } from './app-registry';
 import { APP_IDS, type AppId } from './app-meta';
+import type { StatsSnapshot } from '../developer-stats/types';
 import type { VfsContent } from '../terminal/vfs';
 import { Dock } from './Dock';
 import type { Rect } from './geometry';
@@ -28,6 +29,7 @@ export interface DesktopShellProps {
   projects: readonly DesktopProjectItem[];
   setup: DesktopSetupInfo;
   hobbies: readonly DesktopHobbyItem[];
+  statsSnapshot?: StatsSnapshot;
   /** True while the boot screen covers the desktop: nothing behind it can be reached. */
   inert?: boolean;
   workspaceRef: RefObject<HTMLElement | null>;
@@ -53,6 +55,7 @@ export function DesktopShell({
   projects,
   setup,
   hobbies,
+  statsSnapshot,
   inert = false,
   workspaceRef,
   onOpen,
@@ -126,6 +129,7 @@ export function DesktopShell({
               projects,
               setup,
               hobbies,
+              statsSnapshot,
               openApp: onOpen,
               animeAvatar,
             })}

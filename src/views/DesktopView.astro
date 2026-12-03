@@ -4,6 +4,7 @@ import { APP_IDS } from '../features/desktop/app-meta';
 import { Desktop } from '../features/desktop/Desktop';
 import { getAlternatePath, getDictionary, localizePath, type Locale } from '../i18n';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { getCachedBuildStatsSnapshot } from '../features/developer-stats/snapshot.server';
 import type { VfsContent } from '../features/terminal/vfs';
 import {
   getAchievements,
@@ -26,6 +27,10 @@ const [profile, projects, skillCategories, achievements, hobbies] = await Promis
   getAchievements(locale),
   getHobbies(locale),
 ]);
+const statsSnapshot = await getCachedBuildStatsSnapshot(
+  profile.githubLogin,
+  profile.codeforcesHandle,
+);
 
 // The anime avatar is a placeholder until the owner supplies one (CONTENT-TODO.md). When it
 // exists it is optimised here and handed to the island as a plain address.
@@ -133,6 +138,7 @@ const terminalContent: VfsContent = {
     skills,
   })),
   achievements: achievements.map(({ id, title, caption, year }) => ({ id, title, caption, year })),
+  stats: statsSnapshot,
   text: dict.desktop.terminal,
 };
 ---
@@ -151,6 +157,7 @@ const terminalContent: VfsContent = {
       qr: dict.qr,
       theme: dict.theme,
       language: dict.language,
+      common: dict.common,
       projectsFilterAll: dict.projects.filterAll,
     }}
     homeHref={localizePath('/', locale)}

@@ -9,6 +9,7 @@ import { registerAppOpener } from '../command-palette/app-opener';
 import { browserStorage } from '../../lib/preferences/storage';
 import { isAppId, parseAppParam, type AppId } from './app-meta';
 import { markBooted, shouldShowBoot } from './boot';
+import type { StatsSnapshot } from '../developer-stats/types';
 import type { VfsContent } from '../terminal/vfs';
 import { BootScreen } from './BootScreen';
 import { DesktopShell } from './DesktopShell';
@@ -36,6 +37,7 @@ export interface DesktopProps {
   projects?: readonly DesktopProjectItem[];
   setup?: DesktopSetupInfo;
   hobbies?: readonly DesktopHobbyItem[];
+  statsSnapshot?: StatsSnapshot;
 }
 
 // The terminal opens last, so it is the focused window.
@@ -71,6 +73,7 @@ export function Desktop({
   projects = [],
   setup = terminalContent.profile.setup,
   hobbies = [],
+  statsSnapshot = terminalContent.stats,
 }: DesktopProps) {
   const [state, dispatch] = useReducer(desktopReducer, undefined, () =>
     // The first guess at the window area; the measurement below replaces it as soon as it can.
@@ -167,6 +170,7 @@ export function Desktop({
         projects={projects}
         setup={setup}
         hobbies={hobbies}
+        statsSnapshot={statsSnapshot}
         inert={booting}
         workspaceRef={workspaceRef}
         onOpen={openApp}

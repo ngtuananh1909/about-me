@@ -4,13 +4,15 @@ import { completeInput } from '../../../src/features/terminal/complete';
 import { NOW, makeContext, run, startState, texts } from './context';
 
 describe('portfolio commands list', () => {
-  it('exposes projects, skills, neofetch, open and exit', () => {
+  it('exposes projects, skills, neofetch, open, exit, github and codeforces', () => {
     expect(portfolioCommands.map((c) => c.name)).toEqual([
       'projects',
       'skills',
       'neofetch',
       'open',
       'exit',
+      'github',
+      'codeforces',
     ]);
   });
 });
@@ -118,5 +120,19 @@ describe('exit command', () => {
     const outcome = run('exit');
     expect(outcome.effect).toEqual({ type: 'exit' });
     expect(texts(outcome).length).toBeGreaterThan(0);
+  });
+});
+
+describe('github and codeforces commands', () => {
+  it('github prints repository count and URL', () => {
+    const out = texts(run('github')).join('\n');
+    expect(out).toContain('Public repositories: 2');
+    expect(out).toContain('https://github.com/ngtuananh1909');
+  });
+
+  it('codeforces prints not configured and LeetCode link', () => {
+    const out = texts(run('codeforces')).join('\n');
+    expect(out).toContain('not configured');
+    expect(out).toContain('leetcode.com');
   });
 });

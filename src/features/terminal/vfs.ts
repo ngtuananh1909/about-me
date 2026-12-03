@@ -7,6 +7,7 @@
  * prototype chain.
  */
 import type { Dictionary } from '../../i18n';
+import type { StatsSnapshot } from '../developer-stats/types';
 
 export const HOME = '/home/billy';
 
@@ -59,6 +60,7 @@ export interface VfsContent {
   }>;
   skills: Array<{ id: string; title: string; description: string; skills: string[] }>;
   achievements: Array<{ id: string; title: string; caption: string; year?: string }>;
+  stats?: StatsSnapshot;
   text: Dictionary['desktop']['terminal'];
 }
 

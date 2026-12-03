@@ -166,10 +166,45 @@ const exit: TerminalCommand = {
   },
 };
 
+const github: TerminalCommand = {
+  name: 'github',
+  summaryKey: 'github',
+  run(_args, ctx) {
+    const repoCount =
+      ctx.content.stats?.github?.publicRepos ??
+      ctx.content.projects.filter((p) => !p.sample).length;
+    return {
+      lines: [
+        {
+          text: formatMessage(ctx.text.portfolio.githubRepos, { count: repoCount }),
+        },
+        { text: ctx.content.profile.github, tone: 'muted' },
+      ],
+    };
+  },
+};
+
+const codeforces: TerminalCommand = {
+  name: 'codeforces',
+  summaryKey: 'codeforces',
+  run(_args, ctx) {
+    return {
+      lines: [
+        { text: ctx.text.portfolio.codeforcesNotConfigured },
+        ...(ctx.content.profile.leetcode
+          ? [{ text: ctx.content.profile.leetcode, tone: 'muted' as const }]
+          : []),
+      ],
+    };
+  },
+};
+
 export const portfolioCommands: readonly TerminalCommand[] = [
   projects,
   skills,
   neofetch,
   open,
   exit,
+  github,
+  codeforces,
 ];

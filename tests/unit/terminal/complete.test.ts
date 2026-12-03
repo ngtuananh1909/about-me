@@ -23,7 +23,7 @@ describe('completing the command name', () => {
 
   it('lists the choices, in alphabetical order, when several commands start that way', () => {
     const result = complete('c');
-    expect(result.candidates).toEqual(['cat', 'cd', 'clear']);
+    expect(result.candidates).toEqual(['cat', 'cd', 'clear', 'codeforces']);
     expect(result.value).toBe('c'); // nothing more is shared than what was typed
   });
 
@@ -147,7 +147,7 @@ describe('completing the argument of help', () => {
   it('offers command names', () => {
     expect(complete('help he').value).toBe('help help ');
     expect(complete('help ').candidates).toContain('whoami');
-    expect(complete('help ').candidates).toHaveLength(19);
+    expect(complete('help ').candidates).toHaveLength(21);
   });
 
   it('offers nothing for a second argument', () => {

@@ -1,11 +1,11 @@
-import { readStatsCache, writeStatsCache } from './cache';
+import { readStatsCache, writeStatsCache, type StatsStorage } from './cache';
 import { fetchCodeforcesStats } from './codeforces';
 import { GithubApiError, fetchGithubStats } from './github';
 import type { LoadedStats, StatsNotice, StatsSnapshot } from './types';
 
 export interface LoadStatsOptions {
   snapshot: StatsSnapshot;
-  storage: Storage | null;
+  storage: StatsStorage | null;
   fetchImpl?: typeof fetch;
   now?: () => number;
   timeoutMs?: number;

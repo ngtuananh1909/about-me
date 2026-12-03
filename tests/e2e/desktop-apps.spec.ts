@@ -52,7 +52,7 @@ test.describe('desktop apps (Projects, My Setup, Hobbies)', () => {
       test(`${name} Projects/Setup/Hobbies pass axe in ${scheme} theme`, async ({ page }) => {
         await page.emulateMedia({ colorScheme: scheme });
         await skipBoot(page);
-        for (const app of ['projects', 'setup', 'hobbies']) {
+        for (const app of ['projects', 'stats', 'setup', 'hobbies']) {
           await page.goto(`${base}?app=${app}`);
           await expect(page.locator(`[data-window="${app}"]`)).toBeVisible();
           const results = await new AxeBuilder({ page }).withTags(TAGS).analyze();
