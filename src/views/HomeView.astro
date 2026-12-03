@@ -1,11 +1,13 @@
 ---
 import Achievements from '../components/home/Achievements.astro';
 import CurrentFocus from '../components/home/CurrentFocus.astro';
+import DeveloperActivity from '../components/home/DeveloperActivity.astro';
 import DevModeCard from '../components/home/DevModeCard.astro';
 import ExperienceTimeline from '../components/home/ExperienceTimeline.astro';
 import FeaturedProjects from '../components/home/FeaturedProjects.astro';
 import Hero from '../components/home/Hero.astro';
 import TechStack from '../components/home/TechStack.astro';
+import { getCachedBuildStatsSnapshot } from '../features/developer-stats/snapshot.server';
 import { getDictionary, type Locale } from '../i18n';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import {
@@ -32,12 +34,23 @@ const [profile, featured, categories, experience, achievements] = await Promise.
 ]);
 // "Current focus" is derived from the data: the two featured projects touched most recently.
 const recent = pickRecentlyUpdated(featured, 2);
+const statsSnapshot = await getCachedBuildStatsSnapshot(
+  profile.githubLogin,
+  profile.codeforcesHandle,
+);
 ---
 
 <BaseLayout title={dict.seo.homeTitle} description={dict.seo.homeDescription}>
   <Hero profile={profile} locale={locale} />
   <FeaturedProjects projects={featured} locale={locale} />
   <TechStack categories={categories} locale={locale} />
+  <DeveloperActivity
+    snapshot={statsSnapshot}
+    githubLogin={profile.githubLogin}
+    githubUrl={profile.links.github}
+    leetcodeUrl={profile.links.leetcode}
+    locale={locale}
+  />
   <div class="grid grid-cols-1 items-start gap-gutter-lg lg:grid-cols-12">
     <div class="lg:col-span-7">
       <ExperienceTimeline entries={experience} locale={locale} />

@@ -1,0 +1,184 @@
+---
+import { formatMessage } from '../../i18n/format';
+import { getDictionary, localizePath, type Locale } from '../../i18n';
+import type { StatsSnapshot } from '../../features/developer-stats/types';
+import SectionHeader from '../ui/SectionHeader.astro';
+import Card from '../ui/Card.astro';
+
+interface Props {
+  snapshot: StatsSnapshot;
+  githubLogin: string;
+  githubUrl: string;
+  leetcodeUrl?: string;
+  locale: Locale;
+}
+
+const { snapshot, githubLogin, githubUrl, leetcodeUrl, locale } = Astro.props;
+const dict = getDictionary(locale);
+const t = dict.developerActivity;
+const gh = snapshot.github;
+const updatedLabel = formatMessage(dict.common.lastUpdated, {
+  time: snapshot.generatedAt.slice(0, 10),
+});
+---
+
+<section
+  id="activity"
+  aria-labelledby="activity-heading"
+  data-developer-activity
+  data-github-login={githubLogin}
+  data-last-updated-template={dict.common.lastUpdated}
+  class="py-section-sm"
+>
+  <div class="mb-gutter-md flex flex-wrap items-baseline justify-between gap-gutter-sm">
+    <SectionHeader id="activity-heading" title={t.title} description={t.subtitle} />
+    <div class="flex items-center gap-gutter-sm">
+      {snapshot.origin === 'fixture' && (
+        <span class="rounded-full border border-warning bg-surface-container-high px-2.5 py-0.5 text-label-xs text-on-surface">
+          {t.fixtureBadge}
+        </span>
+      )}
+      <span data-stats-updated class="font-mono text-mono-xs text-on-surface-variant">
+        {updatedLabel}
+      </span>
+    </div>
+  </div>
+
+  <div class="grid grid-cols-1 gap-gutter-md lg:grid-cols-12">
+    <Card class="lg:col-span-8">
+      <div class="mb-gutter-sm flex items-center justify-between gap-gutter-sm">
+        <h3 class="font-display text-title-md font-semibold text-on-surface">
+          <a href={githubUrl} target="_blank" rel="noopener noreferrer" class="hover:underline">
+            {t.githubTitle} (@{githubLogin})
+          </a>
+        </h3>
+        <a
+          href={localizePath('/desktop/?app=stats', locale)}
+          class="text-label-sm font-medium text-primary hover:underline"
+        >
+          {t.openStatsApp}
+        </a>
+      </div>
+
+      {gh ? (
+        <div class="space-y-gutter-md">
+          <dl class="grid grid-cols-2 gap-gutter-sm sm:grid-cols-3">
+            <div>
+              <dt class="text-label-xs text-on-surface-variant">{t.publicRepos}</dt>
+              <dd
+                data-stats-repos
+                class="font-display text-headline-sm font-semibold text-on-surface"
+              >
+                {gh.publicRepos}
+              </dd>
+            </div>
+            <div>
+              <dt class="text-label-xs text-on-surface-variant">{t.followers}</dt>
+              <dd
+                data-stats-followers
+                class="font-display text-headline-sm font-semibold text-on-surface"
+              >
+                {gh.followers}
+              </dd>
+            </div>
+            {gh.topLanguages.length > 0 && (
+              <div class="col-span-2 sm:col-span-1">
+                <dt class="text-label-xs text-on-surface-variant">{t.topLanguages}</dt>
+                <dd class="text-body-sm text-on-surface">
+                  {gh.topLanguages
+                    .slice(0, 3)
+                    .map((l) => l.name)
+                    .join(', ')}
+                </dd>
+              </div>
+            )}
+          </dl>
+
+          {gh.recentRepos.length > 0 && (
+            <div>
+              <p class="mb-1.5 text-label-xs text-on-surface-variant">{t.recentRepos}</p>
+              <ul class="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                {gh.recentRepos.slice(0, 4).map((repo) => (
+                  <li class="rounded-control border border-outline-variant bg-surface-container-lowest px-3 py-2">
+                    <a
+                      href={repo.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="font-mono text-mono-sm font-medium text-primary hover:underline"
+                    >
+                      {repo.name}
+                    </a>
+                    {repo.language && (
+                      <span class="ml-2 text-label-xs text-on-surface-variant">
+                        {repo.language}
+                      </span>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </div>
+      ) : (
+        <p class="text-body-sm text-on-surface-variant">{t.unavailable}</p>
+      )}
+    </Card>
+
+    <Card class="flex flex-col justify-between gap-gutter-sm lg:col-span-4">
+      <div class="space-y-2">
+        <h3 class="font-display text-title-md font-semibold text-on-surface">
+          {t.codeforcesTitle}
+        </h3>
+        {snapshot.codeforces === 'not-configured' ? (
+          <p class="text-body-sm text-on-surface-variant">{t.codeforcesUnlinked}</p>
+        ) : (
+          <p class="font-mono text-mono-sm text-on-surface">
+            {snapshot.codeforces.handle}: {snapshot.codeforces.rating} ({snapshot.codeforces.rank})
+          </p>
+        )}
+      </div>
+      {leetcodeUrl && (
+        <a
+          href={leetcodeUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex min-h-11 items-center text-label-md font-medium text-primary hover:underline"
+        >
+          {t.leetcodeLink}
+        </a>
+      )}
+    </Card>
+  </div>
+</section>
+
+<script>
+  const section = document.querySelector<HTMLElement>('[data-developer-activity]');
+  const login = section?.dataset.githubLogin;
+  const tpl = section?.dataset.lastUpdatedTemplate;
+  if (section && login && tpl) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 6000);
+    fetch(`https://api.github.com/users/${encodeURIComponent(login)}`, {
+      signal: controller.signal,
+      headers: { accept: 'application/vnd.github+json' },
+    })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data: { public_repos?: unknown; followers?: unknown } | null) => {
+        if (!data || typeof data.public_repos !== 'number') return;
+        const reposEl = section.querySelector('[data-stats-repos]');
+        const followersEl = section.querySelector('[data-stats-followers]');
+        const updatedEl = section.querySelector('[data-stats-updated]');
+        if (reposEl) reposEl.textContent = String(data.public_repos);
+        if (followersEl && typeof data.followers === 'number') {
+          followersEl.textContent = String(data.followers);
+        }
+        if (updatedEl) {
+          updatedEl.textContent = tpl.replace('{time}', new Date().toISOString().slice(0, 10));
+        }
+      })
+      .catch(() => {
+        // Offline or rate-limited: keep the server-rendered snapshot silently.
+      })
+      .finally(() => clearTimeout(timer));
+  }
+</script>
