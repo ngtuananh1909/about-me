@@ -1,68 +1,59 @@
-# 🚀 Nguyen Tuan Anh Portfolio
+# Billy Portfolio V2 (`ngtuananh.vercel.app`)
 
-A professional, engineering-centric portfolio designed to showcase software engineering expertise, algorithmic skills, and a passion for the Linux ecosystem.
+Static, bilingual (**English** and **Vietnamese**) engineering portfolio for **Nguyen Tuan Anh (Billy)**, featuring **Professional Mode** and a browser-based Hyprland-style **Developer Mode** (`/desktop/`). Built with Astro 7, React 19, TypeScript 6, and Tailwind CSS 4.
 
-**Live Demo:** [about-me-delta-gray.vercel.app](https://about-me-delta-gray.vercel.app/)
+## Prerequisites & Install
 
----
+- **Node.js:** `>= 22.23.4` (Vercel configured with Node 24)
+- **Install dependencies:**
 
-## 🎨 Design Philosophy
-This project was built with a **Modern Technical Minimalist** aesthetic. It focuses on clarity, technical motifs (like the Linux terminal), and high-impact visual feedback through dynamic animations and a premium Dark/Light mode system.
-
-## 🛠️ Tech Stack
-- **Core:** HTML5, Modern JavaScript (ES6+), [Lucide](https://lucide.dev/) for iconography.
-- **Styling:** [Tailwind CSS](https://tailwindcss.com/) with a custom engineering-focused design system.
-- **Build Tool:** [Vite](https://vitejs.dev/) for high-performance bundling and instant hot module replacement.
-- **Animations:** [AOS (Animate on Scroll)](https://michalsnik.github.io/aos/) and custom CSS-in-JS reveal effects.
-- **Integration:** Codeforces API for real-time competitive programming statistics.
-
-## ✨ Key Features
-- **Interactive Terminal:** Dynamic typing effect that summarizes professional identity and curiosity.
-- **Dynamic CP Stats:** Automatically fetches and displays current rank, rating, and max rank from Codeforces.
-- **Theme Toggle:** Fully responsive Dark/Light mode logic with local storage persistence.
-- **Tooling Sub-pages:** Includes a built-in **QR Encoder** utility and a **Game Showcase** page.
-- **Responsive Layout:** Optimized for 4K desktops down to the smallest mobile devices.
-
-## 📁 Project Structure
-```text
-├── index.html          # Main Landing Page
-├── qr.html             # QR Generation Tool
-├── game.html           # Professional Hobby Showcase
-├── tailwind.config.js  # Custom Theme & Design Tokens
-├── vite.config.js      # Multi-page Build Pipeline
-└── src/
-    ├── css/
-    │   └── main.css    # Unified Styling & Theme Variables
-    └── js/
-        └── main.js     # Core Logic, Animations & API Fetching
+```bash
+npm install
 ```
 
-## 🚀 Getting Started
+## Scripts
 
-### Prerequisites
-- [Node.js](https://nodejs.org/) (v16.0 or higher)
-- npm or yarn
+| Command | Purpose |
+| --- | --- |
+| `npm run dev` | Start Astro dev server |
+| `npm run build` | Build static site into `dist/` |
+| `npm run preview` | Preview built `dist/` locally |
+| `npm run check` | Run `astro check` (TypeScript + Astro diagnostics) |
+| `npm run lint` | Run ESLint 9 |
+| `npm run format:check` | Check Prettier formatting |
+| `npm run format` | Format with Prettier |
+| `npm test` | Run Vitest unit & DOM tests |
+| `npm run test:links` | Check internal links & palette actions across `dist/` |
+| `npm run test:e2e` | Run Playwright end-to-end & axe accessibility tests |
+| `npm run verify:quick` | `check` + `lint` + `test` |
+| `npm run verify` | `verify:quick` + `build` + `test:links` + `test:e2e` |
+| `node scripts/report-bundle.mjs` | Measure homepage initial JS bundle (limit: 15 KB gzip) |
 
-### Installation
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/ngtuananh1909/about-me.git
-   ```
-2. Install dependencies:
-   ```bash
-   npm install
-   ```
-3. Run in development mode:
-   ```bash
-   npm run dev
-   ```
-4. Build for production:
-   ```bash
-   npm run build
-   ```
+> **Opt-in visual comparison against Stitch:** `npx playwright test --project=visual` (requires network for Stitch's Tailwind CDN).
 
-## 🌐 Deployment
-This project is optimized for **Vercel** with "Zero Config" support. Any push to the `main` branch will automatically trigger a production build.
+## Editing Content
 
----
-Developed with ❤️ by **Nguyen Tuan Anh**
+All portfolio data lives in `src/content/` with `en` and `vi` fields side by side:
+
+- **Profile & links:** `src/content/profile.yaml`
+- **Projects:** `src/content/projects/<slug>.yaml`
+- **Skills, experience, achievements, hobbies:** `src/content/{skills,experience,achievements,hobbies}.yaml`
+- **UI dictionary:** `src/i18n/en.ts` and `src/i18n/vi.ts` (type-checked + tested for key and `{placeholder}` parity by `tests/unit/i18n.test.ts`).
+
+### Adding a project
+
+1. Create `src/content/projects/<slug>.yaml` following the strict schema in `src/content/config.ts`.
+2. Add any screenshots under `src/assets/projects/` and reference them with a relative path.
+3. Run `npm run verify:quick` and `npm run build` to validate schema, links, and i18n.
+
+### Replacing placeholders
+
+Pending content items (resume PDF, LinkedIn, Codeforces handle, project screenshots, anime avatar, setup screenshot) are tracked in [`CONTENT-TODO.md`](./CONTENT-TODO.md). Adding the fields in YAML updates both Professional Mode and Developer Mode automatically.
+
+## GitHub Stats & Deployment (Vercel)
+
+- Copy `.env.example` to `.env` if needed locally.
+- **`GITHUB_TOKEN`** (optional, server/build-only): set in Vercel Environment Variables to include the GitHub GraphQL contribution calendar in the build snapshot. Never expose it to client code.
+- **`STATS_SOURCE`**: `live` (default), `fixture` (used by Playwright), or `none`.
+- **Optional scheduled rebuild:** `.github/workflows/refresh-stats.yml` triggers `VERCEL_DEPLOY_HOOK_URL` daily when that repository secret is configured (and skips cleanly when absent).
+- **Vercel:** static output (`dist/`), `vercel.json` configures `trailingSlash: true`, 308 redirects (`/qr`, `/qr.html`, `/game`, `/game.html`), and security headers (`Referrer-Policy: strict-origin-when-cross-origin`, `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Permissions-Policy`).

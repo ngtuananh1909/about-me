@@ -25,7 +25,7 @@ Items are grouped by what you need to provide. Tick a box once the real content 
 - [ ] **Current learning / focus** (PLACEHOLDER). The "Currently learning" card shows only what is in the data. Add one or two sentences when you want it visible.
   - Edit: `src/content/profile.yaml`, add `currentFocus: { en: "...", vi: "..." }`.
 - [ ] **Site URL** (EXISTING). Assumed to be `https://ngtuananh.vercel.app` (from the repository homepage field and your profile README). The old README linked `about-me-delta-gray.vercel.app` instead.
-  - Edit: `site` in `astro.config.mjs`, then the same value in `public/robots.txt` once it exists.
+  - Edit: `site` in `astro.config.mjs`, then the same value in `public/robots.txt`.
 - [ ] **Phone number** (removed on purpose). The old site showed one; the new site never does. The content tests fail if a phone number is added by mistake.
 
 ## Projects
