@@ -276,3 +276,58 @@ test.describe('accessibility', () => {
     }
   }
 });
+
+test.describe('portfolio commands and mobile quick keys', () => {
+  test('open qr opens the QR window, open scrum navigates, and exit returns home', async ({
+    page,
+  }) => {
+    await open(page);
+    await type(page, 'neofetch');
+    await expect(log(page)).toContainText('Arch Linux');
+    await expect(log(page)).toContainText('web browser (simulated)');
+
+    await type(page, 'open qr');
+    await expect(page.locator('[data-window="qr"]')).toBeVisible();
+
+    await open(page);
+    await type(page, 'open scrum');
+    await expect(page).toHaveURL(/\/projects\/scrum\/$/);
+
+    await open(page);
+    await type(page, 'exit');
+    await expect(page).toHaveURL(/\/$/);
+  });
+
+  test('quick-key toolbar is hidden on desktop and usable on @mobile', async ({
+    page,
+    isMobile,
+  }) => {
+    await open(page);
+    const toolbar = terminal(page).getByRole('toolbar', {
+      name: /^(Quick terminal keys|Phím nhanh terminal)$/,
+    });
+    if (!isMobile) {
+      await expect(toolbar).toBeHidden();
+      return;
+    }
+
+    await expect(toolbar).toBeVisible();
+    const buttons = toolbar.getByRole('button');
+    const count = await buttons.count();
+    expect(count).toBe(5);
+    for (let i = 0; i < count; i += 1) {
+      const box = await buttons.nth(i).boundingBox();
+      expect(box!.width).toBeGreaterThanOrEqual(44);
+      expect(box!.height).toBeGreaterThanOrEqual(44);
+    }
+
+    await field(page).fill('cd pro');
+    await buttons.nth(0).click();
+    await expect(field(page)).toHaveValue('cd projects/');
+    await expect(field(page)).toBeFocused();
+
+    await buttons.nth(3).click();
+    await expect(log(page)).toContainText('Commands:');
+    await expect(field(page)).toBeFocused();
+  });
+});

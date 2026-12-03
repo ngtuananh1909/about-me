@@ -16,7 +16,8 @@ import {
 } from 'react';
 import type { Locale } from '../../i18n/locales';
 import { isComposing } from '../../lib/ime';
-import { coreCommands } from './commands/core';
+import type { AppId } from '../desktop/app-meta';
+import { allCommands } from './commands';
 import { completeInput } from './complete';
 import { navigateHistory, type HistoryCursor } from './history-nav';
 import { normalizeInput, sanitizeInput } from './parser';
@@ -24,6 +25,12 @@ import { promptFor } from './prompt';
 import { executeLine, type CommandContext, type OutputLine, type TerminalState } from './registry';
 import { appendEntries, type ScreenEntry } from './screen';
 import { HOME, buildVirtualFs, type VfsContent } from './vfs';
+
+export interface TerminalHost {
+  openApp?: (appId: AppId) => void;
+  navigate?: (href: string, external?: boolean) => void;
+  exit?: () => void;
+}
 
 const BANNER_LINES = 2;
 
@@ -36,16 +43,18 @@ function outputEntries(lines: readonly OutputLine[], nextId: () => number): Scre
   }));
 }
 
-export function useTerminal(content: VfsContent, locale: Locale) {
+export function useTerminal(content: VfsContent, locale: Locale, host?: TerminalHost) {
   const promptId = useId();
   const inputRef = useRef<HTMLInputElement>(null);
   // The banner takes ids 1 and 2.
   const counter = useRef(BANNER_LINES);
   const nextId = useCallback(() => (counter.current += 1), []);
+  const startedAt = useMemo(() => new Date(), []);
 
   const context = useMemo<CommandContext>(
     () => ({
       root: buildVirtualFs(content),
+      content,
       profile: {
         name: content.profile.name,
         nickname: content.profile.nickname,
@@ -53,10 +62,12 @@ export function useTerminal(content: VfsContent, locale: Locale) {
       },
       text: content.text,
       locale,
-      commands: coreCommands,
+      commands: allCommands,
       now: () => new Date(),
+      startedAt,
+      random: () => Math.random(),
     }),
-    [content, locale],
+    [content, locale, startedAt],
   );
 
   const [entries, setEntries] = useState<ScreenEntry[]>(() => [
@@ -87,9 +98,9 @@ export function useTerminal(content: VfsContent, locale: Locale) {
     setValue(next);
   }
 
-  function run() {
-    const outcome = executeLine(value, state, context);
-    const typed: ScreenEntry = { id: nextId(), kind: 'input', prompt, text: value };
+  function runLine(line: string, clearInput = true) {
+    const outcome = executeLine(line, state, context);
+    const typed: ScreenEntry = { id: nextId(), kind: 'input', prompt, text: line };
     if (outcome.effect?.type === 'clear') {
       setEntries([]);
     } else {
@@ -100,16 +111,24 @@ export function useTerminal(content: VfsContent, locale: Locale) {
     setState(outcome.state);
     setCursor({ index: outcome.state.history.length, draft: '' });
     listedFor.current = null;
-    setValue('');
+    if (clearInput) setValue('');
+
+    if (outcome.effect?.type === 'open-app') {
+      host?.openApp?.(outcome.effect.appId);
+    } else if (outcome.effect?.type === 'navigate') {
+      host?.navigate?.(outcome.effect.href, Boolean(outcome.effect.external));
+    } else if (outcome.effect?.type === 'exit') {
+      host?.exit?.();
+    }
   }
 
-  function complete(event: KeyboardEvent<HTMLInputElement>) {
+  /** Complete the current input. Returns true when Tab changed the line or printed a new list. */
+  function complete(): boolean {
     const result = completeInput(value, context, state);
     const changed = result.value !== value;
     const listing = result.candidates.length > 1;
     // Never keep the key: with nothing to do, or a list already shown for this line, Tab moves on.
-    if (!changed && (!listing || listedFor.current === value)) return;
-    event.preventDefault();
+    if (!changed && (!listing || listedFor.current === value)) return false;
     const finished = normalizeInput(result.value);
     if (changed) show(finished);
     if (listing) {
@@ -121,30 +140,30 @@ export function useTerminal(content: VfsContent, locale: Locale) {
         ]),
       );
     }
+    return true;
+  }
+
+  function stepHistory(direction: 'up' | 'down'): boolean {
+    const step = navigateHistory(state.history, cursor, direction, value);
+    if (!step) return false;
+    setCursor({ index: step.index, draft: step.draft });
+    show(step.value);
+    return true;
   }
 
   function onKeyDown(event: KeyboardEvent<HTMLInputElement>) {
     if (isComposing(event)) return;
     if (event.key === 'Enter') {
       event.preventDefault();
-      run();
+      runLine(value);
       return;
     }
     const plain = !event.shiftKey && !event.ctrlKey && !event.altKey && !event.metaKey;
     if (!plain) return;
     if (event.key === 'Tab') {
-      complete(event);
+      if (complete()) event.preventDefault();
     } else if (event.key === 'ArrowUp' || event.key === 'ArrowDown') {
-      const step = navigateHistory(
-        state.history,
-        cursor,
-        event.key === 'ArrowUp' ? 'up' : 'down',
-        value,
-      );
-      if (!step) return;
-      event.preventDefault();
-      setCursor({ index: step.index, draft: step.draft });
-      show(step.value);
+      if (stepHistory(event.key === 'ArrowUp' ? 'up' : 'down')) event.preventDefault();
     }
   }
 
@@ -174,5 +193,18 @@ export function useTerminal(content: VfsContent, locale: Locale) {
     if (selected === '') inputRef.current?.focus();
   }
 
-  return { entries, prompt, promptId, value, inputRef, onKeyDown, onChange, onPaste, focusInput };
+  return {
+    entries,
+    prompt,
+    promptId,
+    value,
+    inputRef,
+    onKeyDown,
+    onChange,
+    onPaste,
+    focusInput,
+    runLine,
+    complete,
+    stepHistory,
+  };
 }

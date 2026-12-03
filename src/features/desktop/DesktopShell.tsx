@@ -109,6 +109,7 @@ export function DesktopShell({
             {renderApp(window.appId, {
               strings,
               locale,
+              homeHref,
               terminalContent,
               openApp: onOpen,
               animeAvatar,

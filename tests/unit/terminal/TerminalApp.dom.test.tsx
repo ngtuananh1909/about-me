@@ -1,14 +1,14 @@
 // @vitest-environment jsdom
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { TerminalApp } from '../../../src/features/terminal/TerminalApp';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { TerminalApp, type TerminalHost } from '../../../src/features/terminal/TerminalApp';
 import { MAX_INPUT_LENGTH } from '../../../src/features/terminal/parser';
 import { makeContent } from './fixtures';
 
-function setup(locale: 'en' | 'vi' = 'en') {
+function setup(locale: 'en' | 'vi' = 'en', host?: TerminalHost) {
   const user = userEvent.setup();
-  render(<TerminalApp content={makeContent(locale)} locale={locale} />);
+  render(<TerminalApp content={makeContent(locale)} locale={locale} host={host} />);
   return { user };
 }
 
@@ -513,5 +513,78 @@ describe('Vietnamese', () => {
     const { user } = setup('vi');
     await run(user, 'echo Xin chào 😀 ứng dụng');
     expect(lines().at(-1)).toBe('Xin chào 😀 ứng dụng');
+  });
+});
+
+describe('portfolio commands, effects and quick keys', () => {
+  it('dispatches open-app, navigate and exit effects to the host', async () => {
+    const host: TerminalHost = {
+      openApp: vi.fn(),
+      navigate: vi.fn(),
+      exit: vi.fn(),
+    };
+    const { user } = setup('en', host);
+
+    await run(user, 'open qr');
+    expect(host.openApp).toHaveBeenCalledWith('qr');
+
+    await run(user, 'open scrum');
+    expect(host.navigate).toHaveBeenCalledWith('/projects/scrum/', false);
+
+    await run(user, 'open github');
+    expect(host.navigate).toHaveBeenCalledWith('https://github.com/ngtuananh1909', true);
+
+    await run(user, 'exit');
+    expect(host.exit).toHaveBeenCalledTimes(1);
+  });
+
+  it('prints neofetch, projects, skills, fortune, sudo and pacman without creating markup', async () => {
+    const { user } = setup();
+    await run(user, 'neofetch');
+    expect(lines().join('\n')).toContain('Arch Linux');
+    expect(lines().join('\n')).toContain('web browser (simulated)');
+
+    await run(user, 'open <img src=x onerror=alert(1)>');
+    expect(document.querySelector('img')).toBeNull();
+
+    await run(user, 'sudo $(whoami)');
+    expect(lines().join('\n').toLowerCase()).toContain('sudoers');
+
+    await run(user, 'pacman -Syu');
+    expect(lines().join('\n')).toContain('(simulated)');
+  });
+
+  it('quick-key buttons complete, walk history, run help/clear and return focus to the input', async () => {
+    const { user } = setup();
+    const toolbar = screen.getByRole('toolbar', { name: 'Quick terminal keys' });
+
+    await run(user, 'echo first');
+    await run(user, 'echo second');
+
+    await user.click(within(toolbar).getByRole('button', { name: 'Previous command' }));
+    expect(input()).toHaveValue('echo second');
+    expect(input()).toHaveFocus();
+
+    await user.click(within(toolbar).getByRole('button', { name: 'Previous command' }));
+    expect(input()).toHaveValue('echo first');
+    expect(input()).toHaveFocus();
+
+    await user.click(within(toolbar).getByRole('button', { name: 'Next command' }));
+    expect(input()).toHaveValue('echo second');
+    expect(input()).toHaveFocus();
+
+    await user.clear(input());
+    await user.type(input(), 'cd pro');
+    await user.click(within(toolbar).getByRole('button', { name: 'Autocomplete command or path' }));
+    expect(input()).toHaveValue('cd projects/');
+    expect(input()).toHaveFocus();
+
+    await user.click(within(toolbar).getByRole('button', { name: 'Run help command' }));
+    expect(lines()).toContain('Commands:');
+    expect(input()).toHaveFocus();
+
+    await user.click(within(toolbar).getByRole('button', { name: 'Clear terminal screen' }));
+    expect(lines()).toEqual([]);
+    expect(input()).toHaveFocus();
   });
 });

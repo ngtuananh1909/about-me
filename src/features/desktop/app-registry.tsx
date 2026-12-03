@@ -26,6 +26,7 @@ export const APP_ICONS: Record<AppId, ComponentType<IconProps>> = {
 export interface AppContext {
   strings: DesktopStrings;
   locale: Locale;
+  homeHref: string;
   /** What the terminal's file system is built from. */
   terminalContent: VfsContent;
   openApp: (appId: AppId) => void;
@@ -45,7 +46,20 @@ export function renderApp(appId: AppId, context: AppContext): ReactNode {
         />
       );
     case 'terminal':
-      return <TerminalApp content={context.terminalContent} locale={context.locale} />;
+      return (
+        <TerminalApp
+          content={context.terminalContent}
+          locale={context.locale}
+          host={{
+            openApp: context.openApp,
+            navigate: (href, external) => {
+              if (external) window.open(href, '_blank', 'noopener,noreferrer');
+              else window.location.assign(href);
+            },
+            exit: () => window.location.assign(context.homeHref),
+          }}
+        />
+      );
     case 'qr':
       return <QrGenerator dict={context.strings.qr} variant="window" />;
   }

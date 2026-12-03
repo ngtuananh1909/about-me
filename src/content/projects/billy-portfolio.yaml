@@ -10,15 +10,17 @@ links:
 approach:
   en:
     - Static output served from Vercel, with no backend, database or tracking.
-    - React loads only for the command palette (when it is first opened), the QR tool and the Developer Mode desktop. Every other page ships plain HTML.
+    - React loads only for the command palette (when it is first opened), the QR tool and the Developer Mode desktop (with its window manager and read-only terminal). Every other page ships plain HTML.
     - The desktop's window manager is a pure reducer with no DOM code. Its rules (one window per app, a reachable titlebar even after the browser window shrinks, focus on the topmost visible window) are checked by unit tests and by a seeded test that applies hundreds of random actions.
+    - The terminal parses commands into plain data over a read-only virtual file system built from the site's own content, renders output as text nodes only, and supports Tab completion, history and portfolio navigation.
     - The QR tool encodes in the browser, counts the size in UTF-8 bytes against the largest QR code, and downloads a PNG; nothing is sent to a server.
     - English and Vietnamese share one typed content layer validated at build time.
     - Search on the project list and in the command palette ignores Vietnamese accents and matches the start of words.
   vi:
     - Xuất bản tĩnh trên Vercel, không có backend, cơ sở dữ liệu hay theo dõi người dùng.
-    - React chỉ được tải cho command palette (khi mở lần đầu), công cụ QR và desktop của Chế độ Developer. Mọi trang còn lại là HTML thuần.
+    - React chỉ được tải cho command palette (khi mở lần đầu), công cụ QR và desktop của Chế độ Developer (cùng trình quản lý cửa sổ và terminal chỉ đọc). Mọi trang còn lại là HTML thuần.
     - Trình quản lý cửa sổ của desktop là một reducer thuần, không chứa mã DOM. Các quy tắc của nó (mỗi ứng dụng một cửa sổ, thanh tiêu đề luôn với tới được kể cả khi cửa sổ trình duyệt thu nhỏ, tiêu điểm thuộc cửa sổ trên cùng đang hiển thị) được kiểm tra bằng unit test và một bài test dùng hạt giống ngẫu nhiên áp dụng hàng trăm thao tác.
+    - Terminal phân tích lệnh thành dữ liệu thuần trên hệ thống tệp ảo chỉ đọc được dựng từ chính nội dung của trang, chỉ hiển thị bằng text node, hỗ trợ hoàn thành bằng Tab, lịch sử lệnh và điều hướng trong portfolio.
     - Công cụ QR mã hóa ngay trong trình duyệt, tính kích thước theo byte UTF-8 so với mã QR lớn nhất và tải về ảnh PNG; không có gì được gửi tới máy chủ.
     - Tiếng Anh và tiếng Việt dùng chung một lớp nội dung có kiểu, được kiểm tra khi build.
     - Tìm kiếm ở danh sách dự án và trong command palette bỏ qua dấu tiếng Việt và khớp theo đầu từ.

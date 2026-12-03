@@ -12,8 +12,8 @@ describe('completing the command name', () => {
     ['he', 'help '],
     ['hi', 'history '],
     ['w', 'whoami '],
-    ['p', 'pwd '],
-    ['e', 'echo '],
+    ['pw', 'pwd '],
+    ['ec', 'echo '],
     ['d', 'date '],
     ['t', 'tree '],
     ['ls', 'ls '],
@@ -147,7 +147,7 @@ describe('completing the argument of help', () => {
   it('offers command names', () => {
     expect(complete('help he').value).toBe('help help ');
     expect(complete('help ').candidates).toContain('whoami');
-    expect(complete('help ').candidates).toHaveLength(11);
+    expect(complete('help ').candidates).toHaveLength(19);
   });
 
   it('offers nothing for a second argument', () => {

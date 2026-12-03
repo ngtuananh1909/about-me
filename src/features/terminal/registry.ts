@@ -6,9 +6,10 @@
 import type { Dictionary } from '../../i18n';
 import { formatMessage } from '../../i18n/format';
 import type { Locale } from '../../i18n/locales';
+import type { AppId } from '../desktop/app-meta';
 import { MAX_INPUT_LENGTH, parseCommandLine } from './parser';
 import { suggestCommand } from './suggest';
-import type { VfsDir } from './vfs';
+import type { VfsContent, VfsDir } from './vfs';
 
 export type TerminalText = Dictionary['desktop']['terminal'];
 export type SummaryKey = keyof TerminalText['summaries'];
@@ -21,8 +22,12 @@ export interface OutputLine {
   tone?: LineTone;
 }
 
-/** Something the command asks the app around the terminal to do. Later tasks add more kinds. */
-export type TerminalEffect = { type: 'clear' };
+/** Something the command asks the app around the terminal to do. */
+export type TerminalEffect =
+  | { type: 'clear' }
+  | { type: 'open-app'; appId: AppId }
+  | { type: 'navigate'; href: string; external?: boolean }
+  | { type: 'exit' };
 
 export interface TerminalState {
   cwd: string;
@@ -33,11 +38,14 @@ export interface TerminalState {
 /** What a command can see. The same for every command in a session. */
 export interface CommandContext {
   root: VfsDir;
+  content: VfsContent;
   profile: { name: string; nickname: string; roles: string[] };
   text: TerminalText;
   locale: Locale;
   commands: readonly TerminalCommand[];
   now: () => Date;
+  startedAt: Date;
+  random: () => number;
   /** An IANA time zone for the `date` command; the visitor's own when absent. */
   timeZone?: string;
 }

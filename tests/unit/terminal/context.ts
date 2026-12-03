@@ -1,4 +1,4 @@
-import { coreCommands } from '../../../src/features/terminal/commands/core';
+import { allCommands } from '../../../src/features/terminal/commands';
 import type {
   CommandContext,
   ExecuteOutcome,
@@ -15,6 +15,7 @@ export function makeContext(locale: 'en' | 'vi' = 'en'): CommandContext {
   const content = makeContent(locale);
   return {
     root: buildVirtualFs(content),
+    content,
     profile: {
       name: content.profile.name,
       nickname: content.profile.nickname,
@@ -22,8 +23,10 @@ export function makeContext(locale: 'en' | 'vi' = 'en'): CommandContext {
     },
     text: content.text,
     locale,
-    commands: coreCommands,
+    commands: allCommands,
     now: () => NOW,
+    startedAt: NOW,
+    random: () => 0,
     timeZone: 'UTC',
   };
 }
