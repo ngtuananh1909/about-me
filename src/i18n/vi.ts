@@ -473,7 +473,7 @@ export const vi: Dictionary = {
       editor: 'Trình soạn thảo',
       hardware: 'Phần cứng',
       dotfiles: 'Mở My-Hyprland trên GitHub',
-      screenshotPlaceholder: 'Ảnh chụp màn hình desktop (chỗ giữ chỗ — CONTENT-TODO)',
+      screenshotPlaceholder: 'Ảnh chụp màn hình desktop (chỗ giữ chỗ)',
     },
     hobbiesApp: {
       heading: 'Sở thích & Trò chơi',

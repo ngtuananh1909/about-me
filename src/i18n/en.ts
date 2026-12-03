@@ -473,7 +473,7 @@ export const en = {
       editor: 'Editor',
       hardware: 'Hardware',
       dotfiles: 'Open My-Hyprland on GitHub',
-      screenshotPlaceholder: 'Desktop screenshot placeholder (CONTENT-TODO)',
+      screenshotPlaceholder: 'Desktop screenshot placeholder',
     },
     hobbiesApp: {
       heading: 'Hobbies & Games',

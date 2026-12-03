@@ -79,7 +79,7 @@ Stitch (`stitch_billy_portfolio_v2/`) is the visual reference. Each entry below 
 | Status bar with an "Apps" button and a fixed date | No Apps button until the launcher exists (Task 15); a live local clock that follows the page language | A button that does nothing is not shipped. |
 | A date and time typed into the markup | The clock is real, in the visitor's time zone, and updates when the minute changes | A fixed time would be wrong on every visit. |
 | Windows laid out in a grid | Absolutely positioned floating windows that stack, minimize, maximize and close; the first window opens at a cascade offset | Hyprland-style floating windows; dragging and resizing arrive in Task 14. |
-| Terminal, Projects, Stats, Setup and Hobbies in the dock | Welcome and QR Tool in the dock for now; each other app is added by the task that builds it | Only working apps are listed. A Welcome entry lets a closed Welcome window come back. |
+| Terminal, Projects, Stats, Setup and Hobbies in the dock | Welcome, Terminal, Projects, My Setup, Hobbies and QR Tool in the dock; Stats arrives in Task 20 | Only working apps are listed. A Welcome entry lets a closed Welcome window come back. |
 | Window buttons are 20px | 28px buttons with names such as "Close QR Tool" | WCAG 2.5.8 target size, and each button says which window it affects. |
 | "Arch Linux · Hyprland · Waybar" | "Arch Linux · Hyprland · simulated in your browser" | Arch Linux and Hyprland are the owner's real setup; saying it is simulated keeps the page honest. |
 | The wallpaper is a hosted image of the Arch logo style | Two own-design abstract SVGs (light and dark) in `public/wallpapers` | No third-party logo or hosted image. |
@@ -112,3 +112,13 @@ Stitch (`stitch_billy_portfolio_v2/`) is the visual reference. Each entry below 
 | Fixed output with invented system data | A banner that says it is a simulation, and no hardware figures | Nothing on the page is a real system reading. |
 | Windows open in a cascade | The terminal opens against the right margin, beside Welcome | A cascade would cover Welcome on a 1280px screen. |
 | Autofocus not specified | The field takes focus when the window is opened or raised, not when the page loads | Page-load focus skips the links before it and raises a phone keyboard. |
+| No quick-key row | A `Tab`, `↑`, `↓`, `help`, `clear` button row appears on coarse-pointer (touch) devices | Mobile keyboards often lack Tab and arrow keys. |
+| Fictional hardware/author quotes in neofetch/fortune | `neofetch` shows only verified setup + `(simulated)` host/uptime; `fortune`, `sudo`, `pacman -Syu` are self-written and marked `(simulated)` | Brief: no invented hardware figures or unverified claims. |
+
+## Projects, My Setup, and Hobbies apps
+
+| Stitch | Build | Reason |
+| --- | --- | --- |
+| Drawn placeholder projects, hardware specs, and anime list | `ProjectsApp` reuses `filterProjects` and marks Smart5 as Sample content; `SetupApp` hides hardware until set and labels its screenshot placeholder; `HobbiesApp` shows Genshin & Liên Quân via the image viewer, Wuthering Waves as text, and a labelled anime avatar placeholder | Brief: show only verified data and label every placeholder honestly. |
+| Legacy `/game.html` page | Static meta-refresh page (`noindex`) redirecting to `/desktop/?app=hobbies` | Keeps old bookmarks working until Vercel 308 redirects land in Task 22. |
+| Viewport shrink/grow | Shrunken windows stay refitted when the viewport grows back | Prevents unexpected jumps; covered by `window-manager` tests. |

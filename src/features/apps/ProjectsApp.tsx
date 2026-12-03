@@ -109,8 +109,13 @@ export function ProjectsApp({ projects, strings, allLabel }: ProjectsAppProps) {
                   <span className="rounded-full bg-surface-container-high px-2 py-0.5 text-label-xs text-on-surface-variant">
                     {project.kindLabel}
                   </span>
+                  {project.statusLabel && (
+                    <span className="rounded-full bg-surface-container-high px-2 py-0.5 text-label-xs text-on-surface-variant">
+                      {project.statusLabel}
+                    </span>
+                  )}
                   {project.sample && (
-                    <span className="rounded-full border border-warning/40 bg-warning/10 px-2 py-0.5 text-label-xs text-warning">
+                    <span className="rounded-full border border-warning bg-surface-container-high px-2 py-0.5 text-label-xs text-on-surface">
                       {strings.sample}
                     </span>
                   )}

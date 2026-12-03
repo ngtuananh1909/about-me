@@ -303,7 +303,7 @@ test.describe('portfolio commands and mobile quick keys', () => {
     isMobile,
   }) => {
     await open(page);
-    const toolbar = terminal(page).getByRole('toolbar', {
+    const toolbar = terminal(page).getByRole('group', {
       name: /^(Quick terminal keys|Phím nhanh terminal)$/,
     });
     if (!isMobile) {

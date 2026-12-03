@@ -42,7 +42,10 @@ describe('ProjectsApp', () => {
 
     expect(screen.getByText('FinPilot')).toBeVisible();
     expect(screen.getByText('Smart5')).toBeVisible();
-    expect(screen.getByText('Sample content')).toBeVisible();
+    const sampleBadge = screen.getByText('Sample content');
+    expect(sampleBadge).toBeVisible();
+    expect(sampleBadge.className).toContain('text-on-surface');
+    expect(sampleBadge.className).not.toContain('text-warning');
 
     await user.click(screen.getByRole('button', { name: 'Research' }));
     expect(screen.queryByText('FinPilot')).not.toBeInTheDocument();

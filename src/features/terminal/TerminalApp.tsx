@@ -128,7 +128,7 @@ export function TerminalApp({ content, locale, host }: TerminalAppProps) {
       </div>
 
       <div
-        role="toolbar"
+        role="group"
         aria-label={text.quickKeys.groupLabel}
         className="hidden shrink-0 items-center gap-gutter-xs border-t border-outline-variant bg-surface-container px-gutter-sm py-1.5 pointer-coarse:flex"
       >

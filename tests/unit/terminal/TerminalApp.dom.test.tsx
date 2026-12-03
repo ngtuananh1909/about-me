@@ -556,7 +556,7 @@ describe('portfolio commands, effects and quick keys', () => {
 
   it('quick-key buttons complete, walk history, run help/clear and return focus to the input', async () => {
     const { user } = setup();
-    const toolbar = screen.getByRole('toolbar', { name: 'Quick terminal keys' });
+    const toolbar = screen.getByRole('group', { name: 'Quick terminal keys' });
 
     await run(user, 'echo first');
     await run(user, 'echo second');
