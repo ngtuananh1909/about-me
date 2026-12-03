@@ -29,6 +29,7 @@ interface Props {
   variant?: 'site' | 'desktop';
   /** Desktop apps the command palette can open in place (desktop variant only). */
   paletteApps?: readonly PaletteApp[];
+  languageHref?: string;
 }
 
 const {
@@ -41,6 +42,7 @@ const {
   grid = true,
   variant = 'site',
   paletteApps = [],
+  languageHref,
 } = Astro.props;
 // The language comes from the URL: "/vi/..." is Vietnamese, everything else is English.
 const locale = getLocaleFromPath(Astro.url.pathname);
@@ -89,7 +91,7 @@ const profile = await getProfile(locale);
       <slot />
     ) : (
       <>
-        <SiteHeader locale={locale} />
+        <SiteHeader locale={locale} languageHref={languageHref} />
         <main
           id="main"
           tabindex="-1"

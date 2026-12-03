@@ -8,9 +8,10 @@ import ThemeMenu from './ThemeMenu.astro';
 
 interface Props {
   locale: Locale;
+  languageHref?: string;
 }
 
-const { locale } = Astro.props;
+const { locale, languageHref } = Astro.props;
 const dict = getDictionary(locale);
 
 const links = [
@@ -52,7 +53,7 @@ const linkClass = 'text-label-lg text-on-surface-variant transition-state hover:
 
     <div class="flex items-center gap-gutter-sm">
       <PaletteButton locale={locale} variant="header" />
-      <LanguageLink />
+      <LanguageLink href={languageHref} />
       <ThemeMenu />
       <button
         type="button"

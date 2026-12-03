@@ -34,6 +34,9 @@ const contentPages = [
   { name: 'Vietnamese case study', path: '/vi/projects/scrum/' },
   { name: 'English sample case study (Smart5)', path: '/projects/smart5/' },
   { name: 'Vietnamese sample case study (Smart5)', path: '/vi/projects/smart5/' },
+  { name: 'English QR tool', path: '/tools/qr/' },
+  { name: 'Vietnamese QR tool', path: '/vi/tools/qr/' },
+  { name: '404 page', path: '/404.html' },
 ];
 
 for (const { name, path } of contentPages) {
@@ -54,7 +57,16 @@ for (const { name, path } of contentPages) {
 
 // Axe lists heading-order as a best practice, not a WCAG rule, so it is checked directly: a page
 // should never jump from an h1 to an h3.
-for (const path of ['/', '/vi/', '/projects/', '/vi/projects/', '/projects/finpilot/']) {
+for (const path of [
+  '/',
+  '/vi/',
+  '/projects/',
+  '/vi/projects/',
+  '/projects/finpilot/',
+  '/tools/qr/',
+  '/vi/tools/qr/',
+  '/404.html',
+]) {
   test(`${path} does not skip heading levels`, async ({ page }) => {
     await page.goto(path);
     const levels = await page.$$eval('h1, h2, h3, h4, h5, h6', (headings) =>

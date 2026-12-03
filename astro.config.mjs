@@ -74,4 +74,7 @@ export default defineConfig({
   vite: {
     plugins: [tailwindcss()],
   },
+  security: {
+    csp: true,
+  },
 });

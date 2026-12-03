@@ -1,0 +1,46 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getDictionary } from '../i18n';
+
+const en = getDictionary('en');
+const vi = getDictionary('vi');
+---
+
+<BaseLayout
+  title="404 — Not Found | Nguyen Tuan Anh (Billy)"
+  description="The requested page could not be found."
+  alternates={false}
+  noindex={true}
+  languageHref="/vi/"
+>
+  <section class="mx-auto max-w-2xl py-section-md">
+    <div class="rounded-lg border border-outline-variant bg-surface-container p-gutter-lg font-mono">
+      <p class="text-mono-sm text-primary">billy@arch:~$</p>
+      <h1 class="mt-2 text-headline-md font-semibold text-on-surface">
+        404 — cd: no such file or directory
+      </h1>
+      <p class="mt-3 font-sans text-body-md text-on-surface-variant">
+        The path you requested does not exist on this site.
+      </p>
+      <p class="mt-1 font-sans text-body-md text-on-surface-variant" lang="vi">
+        Đường dẫn bạn yêu cầu không tồn tại trên trang này.
+      </p>
+
+      <div class="mt-6 flex flex-wrap gap-gutter-sm font-sans">
+        <a
+          href="/"
+          class="inline-flex min-h-11 items-center rounded-control bg-primary px-4 text-label-lg font-medium text-on-primary hover:opacity-90"
+        >
+          {en.nav.home} (EN)
+        </a>
+        <a
+          href="/vi/"
+          hreflang="vi"
+          class="inline-flex min-h-11 items-center rounded-control border border-outline-variant bg-surface-container-lowest px-4 text-label-lg font-medium text-on-surface hover:bg-surface-container-high"
+        >
+          {vi.nav.home} (VI)
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

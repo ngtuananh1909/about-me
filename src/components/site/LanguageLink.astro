@@ -1,6 +1,11 @@
 ---
 import { getAlternatePath, getDictionary, getLocaleFromPath, type Locale } from '../../i18n';
 
+interface Props {
+  href?: string;
+}
+
+const { href } = Astro.props;
 const path = Astro.url.pathname;
 const current: Locale = getLocaleFromPath(path);
 const other: Locale = current === 'en' ? 'vi' : 'en';
@@ -13,7 +18,7 @@ const dict = getDictionary(current);
   the language of the page the link leads to.
 -->
 <a
-  href={getAlternatePath(path)}
+  href={href ?? getAlternatePath(path)}
   hreflang={other}
   aria-label={`${dict.language.current} / ${dict.language.other}: ${dict.language.switchTo}`}
   data-locale-link={other}

@@ -44,7 +44,7 @@ const ogLocaleAlternate = locale === 'vi' ? 'en_US' : 'vi_VN';
 
 <title>{title}</title>
 <meta name="description" content={description} />
-<link rel="canonical" href={canonical} />
+{(alternates || !noindex) && <link rel="canonical" href={canonical} />}
 {noindex && <meta name="robots" content="noindex" />}
 {alternates && (
   <>
@@ -57,7 +57,7 @@ const ogLocaleAlternate = locale === 'vi' ? 'en_US' : 'vi_VN';
 <meta property="og:site_name" content="Billy · Nguyen Tuan Anh" />
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
-<meta property="og:url" content={canonical} />
+{(alternates || !noindex) && <meta property="og:url" content={canonical} />}
 <meta property="og:locale" content={ogLocale} />
 {alternates && <meta property="og:locale:alternate" content={ogLocaleAlternate} />}
 {imageUrl && (
