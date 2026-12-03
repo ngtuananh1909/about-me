@@ -17,6 +17,7 @@ import {
 import { useEffect, useId, useMemo, useRef, useState, type ComponentType } from 'react';
 import { GithubIcon } from '../../components/ui/brand-icons';
 import { formatMessage, selectPlural } from '../../i18n/format';
+import { isComposing } from '../../lib/ime';
 import { lockScroll } from '../../lib/scroll-lock';
 import { rankItems } from '../../lib/search/rank';
 import {
@@ -49,17 +50,6 @@ export interface CommandPaletteProps {
   strings: PaletteStrings;
   onRun: (command: PaletteCommand) => void;
   onClose: () => void;
-}
-
-/**
- * True while an input method is composing text (Vietnamese Telex or VNI, for example). Enter then
- * commits the syllable and Escape cancels it, so neither belongs to the palette. Safari reports the
- * Enter that ends a composition with `isComposing` already false, but with the legacy keyCode 229,
- * which is why that deprecated field is still read here.
- */
-function isComposing(event: React.KeyboardEvent): boolean {
-  const legacy = event.nativeEvent as { keyCode?: number };
-  return event.nativeEvent.isComposing || legacy.keyCode === 229;
 }
 
 export function CommandPalette({ commands, strings, onRun, onClose }: CommandPaletteProps) {

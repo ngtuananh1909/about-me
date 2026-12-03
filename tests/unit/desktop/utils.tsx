@@ -34,17 +34,31 @@ export function resizeWorkspace(width: number, height: number) {
   });
 }
 
+export interface BrowserStubOptions {
+  /**
+   * Behave like a visitor who has never seen the desktop, so the boot screen plays. By default the
+   * desktop has been seen already, which keeps the boot out of every other test.
+   */
+  firstVisit?: boolean;
+  /** The visitor's system asks for reduced motion. */
+  reducedMotion?: boolean;
+}
+
 /** Call in `beforeEach`. Pair it with `vi.unstubAllGlobals()` in `afterEach`. */
-export function installBrowserStubs() {
+export function installBrowserStubs({
+  firstVisit = false,
+  reducedMotion = false,
+}: BrowserStubOptions = {}) {
   observers.length = 0;
   vi.stubGlobal('ResizeObserver', FakeResizeObserver);
   window.matchMedia = ((query: string) => ({
-    matches: false,
+    matches: reducedMotion && query.includes('prefers-reduced-motion'),
     media: query,
     addEventListener: () => {},
     removeEventListener: () => {},
   })) as unknown as typeof window.matchMedia;
   localStorage.clear();
+  if (!firstVisit) localStorage.setItem('billy:desktop-booted', '1');
   document.documentElement.className = '';
   delete document.documentElement.dataset.theme;
 }

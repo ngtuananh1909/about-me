@@ -97,3 +97,11 @@ Stitch (`stitch_billy_portfolio_v2/`) is the visual reference. Each entry below 
 | No resize handles | Handles are invisible, hidden from assistive technology and not tab stops; the cursor changes over them | The keyboard shortcuts are the accessible way to resize. |
 | No hint of the shortcuts | The Welcome window says how to move and resize with the keyboard, in both languages | They cannot be discovered otherwise. |
 | The page shows no scrollbar room | The desktop reserves no scrollbar gutter, unlike the rest of the site | It is one fixed screen. The gutter, kept on ordinary pages so that locking scroll does not shift them, left an empty strip beside the wallpaper. |
+
+## Launcher and boot screen
+
+| Stitch | Build | Reason |
+| --- | --- | --- |
+| An "Apps" button that does nothing | The button opens a searchable list of the desktop's apps, with arrows, Enter and Escape | A control that does nothing is not shipped, and a search field is the keyboard-friendly way to reach apps. |
+| No boot screen | A short start-up log on the first visit only, with "(simulated)" on every line, skippable by any key, a click or tap, or a Skip button, and never shown to visitors who ask for reduced motion | It adds the Linux desktop feeling the brief asks for without making anyone wait, and it does not pretend to be a real boot. |
+| The Apps button always shows its label | On screens narrower than 640px it shows only its icon, and keeps its name for assistive technology | Vietnamese "Ứng dụng" wrapped onto two lines at 360px. |

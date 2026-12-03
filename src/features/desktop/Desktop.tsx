@@ -6,7 +6,10 @@
 import { useCallback, useEffect, useLayoutEffect, useReducer, useRef, useState } from 'react';
 import type { Locale } from '../../i18n/locales';
 import { registerAppOpener } from '../command-palette/app-opener';
+import { browserStorage } from '../../lib/preferences/storage';
 import { isAppId, parseAppParam, type AppId } from './app-meta';
+import { markBooted, shouldShowBoot } from './boot';
+import { BootScreen } from './BootScreen';
 import { DesktopShell } from './DesktopShell';
 import type { AnimeAvatar, DesktopStrings } from './types';
 import { createInitialDesktopState, desktopReducer, getFocusedAppId } from './window-manager';
@@ -29,6 +32,11 @@ const DEFAULT_APPS: readonly AppId[] = ['welcome'];
 interface FocusRequest {
   kind: 'window' | 'dock';
   appId: AppId;
+}
+
+/** True when the visitor's system asks for less motion. A browser without matchMedia counts as no. */
+function prefersReducedMotion(): boolean {
+  return window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
 }
 
 /** The apps to open at the start: the defaults, then the one named in `?app=`, which ends up focused. */
@@ -57,6 +65,20 @@ export function Desktop({
   const workspaceRef = useRef<HTMLElement>(null);
   const [focusRequest, setFocusRequest] = useState<FocusRequest | null>(null);
   const focusedAppId = getFocusedAppId(state);
+
+  // The boot screen plays on the first visit only, and never for a visitor who asks for less motion.
+  const [booting, setBooting] = useState(() =>
+    shouldShowBoot({ storage: browserStorage, reducedMotion: prefersReducedMotion() }),
+  );
+  // Remember the visit as soon as the desktop starts, so leaving in the middle of the boot, or
+  // skipping it, both count as having seen it.
+  useEffect(() => markBooted(browserStorage), []);
+
+  const finishBoot = () => {
+    setBooting(false);
+    // The Skip button held focus. Hand it to the focused window, or it would fall to the page.
+    if (focusedAppId) setFocusRequest({ kind: 'window', appId: focusedAppId });
+  };
 
   // Keep the reducer's idea of the window area equal to the real one.
   useLayoutEffect(() => {
@@ -113,22 +135,26 @@ export function Desktop({
   );
 
   return (
-    <DesktopShell
-      locale={locale}
-      strings={strings}
-      state={state}
-      focusedAppId={focusedAppId}
-      homeHref={homeHref}
-      languageHref={languageHref}
-      animeAvatar={animeAvatar}
-      workspaceRef={workspaceRef}
-      onOpen={openApp}
-      onFocus={(appId) => dispatch({ type: 'focus', appId })}
-      onMinimize={minimizeApp}
-      onToggleMaximize={(appId) => dispatch({ type: 'toggleMaximize', appId })}
-      onClose={closeApp}
-      onMove={(appId, x, y) => dispatch({ type: 'move', appId, x, y })}
-      onResize={(appId, rect) => dispatch({ type: 'resize', appId, rect })}
-    />
+    <>
+      <DesktopShell
+        locale={locale}
+        strings={strings}
+        state={state}
+        focusedAppId={focusedAppId}
+        homeHref={homeHref}
+        languageHref={languageHref}
+        animeAvatar={animeAvatar}
+        inert={booting}
+        workspaceRef={workspaceRef}
+        onOpen={openApp}
+        onFocus={(appId) => dispatch({ type: 'focus', appId })}
+        onMinimize={minimizeApp}
+        onToggleMaximize={(appId) => dispatch({ type: 'toggleMaximize', appId })}
+        onClose={closeApp}
+        onMove={(appId, x, y) => dispatch({ type: 'move', appId, x, y })}
+        onResize={(appId, rect) => dispatch({ type: 'resize', appId, rect })}
+      />
+      {booting && <BootScreen strings={strings.desktop.boot} onDone={finishBoot} />}
+    </>
   );
 }

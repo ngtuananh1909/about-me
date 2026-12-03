@@ -17,6 +17,8 @@ export interface DesktopShellProps {
   homeHref: string;
   languageHref: string;
   animeAvatar?: AnimeAvatar;
+  /** True while the boot screen covers the desktop: nothing behind it can be reached. */
+  inert?: boolean;
   workspaceRef: RefObject<HTMLElement | null>;
   onOpen: (appId: AppId) => void;
   onFocus: (appId: AppId) => void;
@@ -36,6 +38,7 @@ export function DesktopShell({
   homeHref,
   languageHref,
   animeAvatar,
+  inert = false,
   workspaceRef,
   onOpen,
   onFocus,
@@ -49,7 +52,11 @@ export function DesktopShell({
   const focusedTitle = focusedAppId ? text.apps[focusedAppId].title : text.noWindow;
 
   return (
-    <div className="desktop-wallpaper relative flex h-dvh flex-col overflow-clip text-on-surface">
+    <div
+      inert={inert}
+      data-desktop-root
+      className="desktop-wallpaper relative flex h-dvh flex-col overflow-clip text-on-surface"
+    >
       <h1 className="sr-only">{text.title}</h1>
       <Waybar
         locale={locale}
@@ -57,6 +64,15 @@ export function DesktopShell({
         focusedTitle={focusedTitle}
         homeHref={homeHref}
         languageHref={languageHref}
+        launcherItems={APP_IDS.map((id) => ({
+          id,
+          name: text.apps[id].name,
+          title: text.apps[id].title,
+          keywords: text.apps[id].keywords,
+          Icon: APP_ICONS[id],
+          open: getWindow(state, id) !== undefined,
+        }))}
+        onOpenApp={onOpen}
       />
 
       {/* The window layer. `isolate` keeps window stacking numbers below the status bar and dock. */}

@@ -1,5 +1,6 @@
 import { expect, test, type Locator, type Page } from '@playwright/test';
 import { TITLEBAR_CONTROLS_WIDTH } from '../../src/features/desktop/geometry';
+import { skipBoot } from './desktop-helpers';
 
 const frame = (page: Page, appId: string) => page.locator(`[data-window="${appId}"]`);
 const titlebar = (page: Page, appId: string) => frame(page, appId).locator('[data-titlebar]');
@@ -10,6 +11,7 @@ const workspace = (page: Page) => page.locator('main[data-workspace]');
 const dock = (page: Page, appId: string) => page.locator(`[data-dock-app="${appId}"]`);
 
 async function open(page: Page, path = '/desktop/?app=qr') {
+  await skipBoot(page);
   await page.goto(path);
   await expect(workspace(page)).toBeVisible();
   await expect(frame(page, 'welcome')).toBeVisible();

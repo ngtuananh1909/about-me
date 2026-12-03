@@ -1,5 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Locator, type Page } from '@playwright/test';
+import { skipBoot } from './desktop-helpers';
 
 const TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'];
 
@@ -10,6 +11,7 @@ const workspace = (page: Page) => page.locator('main[data-workspace]');
 
 /** Wait until the island has started: before that only the loading text is on the page. */
 async function open(page: Page, path = '/desktop/') {
+  await skipBoot(page);
   await page.goto(path);
   await expect(workspace(page)).toBeVisible();
 }
@@ -30,6 +32,7 @@ test.describe('the page', () => {
     const errors: string[] = [];
     page.on('pageerror', (error) => errors.push(error.message));
     page.on('console', (message) => message.type() === 'error' && errors.push(message.text()));
+    await skipBoot(page);
     const response = await page.goto('/desktop/');
     expect(response?.status()).toBe(200);
     await expect(workspace(page)).toBeVisible();
@@ -85,6 +88,7 @@ test.describe('the page', () => {
   });
 
   test('every link to the desktop on the site now leads to a real page', async ({ page }) => {
+    await skipBoot(page);
     await page.goto('/');
     await page
       .getByRole('navigation', { name: 'Primary' })

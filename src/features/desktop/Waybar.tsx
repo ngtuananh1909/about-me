@@ -2,12 +2,16 @@ import { LogOut } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import type { Locale } from '../../i18n/locales';
 import { saveLocalePreference } from '../../lib/preferences/locale-preference';
+import type { AppId } from './app-meta';
+import { Launcher, type LauncherItem } from './Launcher';
 import { ThemeMenu } from './ThemeMenu';
 import type { DesktopStrings } from './types';
 
 export interface WaybarProps {
   locale: Locale;
   strings: DesktopStrings;
+  launcherItems: readonly LauncherItem[];
+  onOpenApp: (appId: AppId) => void;
   /** Title of the focused window, or the "no window" text. */
   focusedTitle: string;
   homeHref: string;
@@ -43,7 +47,15 @@ function useNow(): Date {
   return now;
 }
 
-export function Waybar({ locale, strings, focusedTitle, homeHref, languageHref }: WaybarProps) {
+export function Waybar({
+  locale,
+  strings,
+  launcherItems,
+  onOpenApp,
+  focusedTitle,
+  homeHref,
+  languageHref,
+}: WaybarProps) {
   const text = strings.desktop;
   const now = useNow();
   const clock = new Intl.DateTimeFormat(LOCALE_TAGS[locale], {
@@ -61,6 +73,12 @@ export function Waybar({ locale, strings, focusedTitle, homeHref, languageHref }
       className="relative z-30 m-gutter-sm flex items-center justify-between gap-gutter-md rounded-md border border-outline-variant bg-surface-container-lowest/85 px-gutter-md py-gutter-xs backdrop-blur-md dark:bg-surface-container/85"
     >
       <div className="flex min-w-0 items-center gap-gutter-sm font-mono text-mono-sm">
+        <Launcher
+          strings={text.launcher}
+          openText={text.dock.open}
+          items={launcherItems}
+          onOpenApp={onOpenApp}
+        />
         <span className="rounded-sm bg-primary px-gutter-sm py-gutter-xs text-on-primary">
           <span aria-hidden="true">1</span>
           <span className="sr-only">{text.workspace}</span>
