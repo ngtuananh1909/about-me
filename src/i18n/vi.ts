@@ -527,6 +527,10 @@ export const vi: Dictionary = {
       ratingSummary: 'Hiện tại {rating}, cao nhất {maxRating}',
       refresh: 'Làm mới',
     },
+    mobile: {
+      backToApps: '← Ứng dụng',
+      appsLabel: 'Ứng dụng',
+    },
   },
   footer: {
     contact: 'Liên hệ',

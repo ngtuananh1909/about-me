@@ -527,6 +527,10 @@ export const en = {
       ratingSummary: 'Current rating {rating}, peak {maxRating}',
       refresh: 'Refresh',
     },
+    mobile: {
+      backToApps: '← Apps',
+      appsLabel: 'Applications',
+    },
   },
   footer: {
     contact: 'Contact',

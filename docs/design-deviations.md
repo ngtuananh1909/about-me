@@ -85,7 +85,7 @@ Stitch (`stitch_billy_portfolio_v2/`) is the visual reference. Each entry below 
 | The wallpaper is a hosted image of the Arch logo style | Two own-design abstract SVGs (light and dark) in `public/wallpapers` | No third-party logo or hosted image. |
 | Welcome shows a photo | A labelled "Anime avatar placeholder" until `animeAvatar` is set in `profile.yaml` | No image was provided and none was invented. |
 | Tailwind CDN classes `light-*` and `dark-*` | The semantic theme tokens used by the rest of the site | One theme system, and the choice persists across both modes. |
-| Phone layout is the same desktop | Below 768px it is still the desktop for now; Task 21 replaces it with a launcher and full-screen apps | Windows scroll inside themselves at 390px, which is usable but cramped. |
+| Phone layout is the same desktop | Below 768px (`matchMedia('(max-width: 767px)')`), `MobileLauncher` and full-screen `MobileAppView` replace floating windows | Touch devices cannot practically drag or resize floating windows; 44px+ targets and `history.pushState` / `popstate` back navigation give native-like flow. |
 
 ## Window input
 

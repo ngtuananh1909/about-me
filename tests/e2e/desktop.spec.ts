@@ -388,7 +388,7 @@ test.describe('the command palette on the desktop', () => {
 
 test.describe('the window area', () => {
   test('windows stay inside it, even at a small size', async ({ page }) => {
-    await page.setViewportSize({ width: 700, height: 500 });
+    await page.setViewportSize({ width: 780, height: 500 });
     await open(page, '/desktop/?app=qr');
     const area = await box(workspace(page));
     for (const id of ['welcome', 'qr']) {
@@ -486,7 +486,9 @@ test.describe('phones @mobile', () => {
       page,
     }) => {
       await page.setViewportSize({ width, height: 800 });
-      await open(page);
+      await skipBoot(page);
+      await page.goto('/desktop/');
+      await expect(page.locator('[data-mobile-desktop]')).toBeVisible();
       const overflow = await page.evaluate(
         () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
       );

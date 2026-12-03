@@ -414,7 +414,7 @@ test.describe('a smaller browser window', () => {
     await page.setViewportSize({ width: 1200, height: 800 });
     await open(page);
     await frame(page, 'qr').getByRole('button', { name: 'Maximize QR Tool' }).click();
-    await page.setViewportSize({ width: 700, height: 500 });
+    await page.setViewportSize({ width: 780, height: 500 });
     const small = await box(workspace(page));
     await expect.poll(async () => (await box(frame(page, 'qr'))).width).toBeCloseTo(small.width, 0);
     await frame(page, 'qr').getByRole('button', { name: 'Restore QR Tool' }).click();

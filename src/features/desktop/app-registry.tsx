@@ -58,6 +58,7 @@ export interface AppContext {
   hobbies: readonly DesktopHobbyItem[];
   statsSnapshot?: StatsSnapshot;
   openApp: (appId: AppId) => void;
+  onExitTerminal?: () => void;
   animeAvatar?: AnimeAvatar;
 }
 
@@ -84,7 +85,10 @@ export function renderApp(appId: AppId, context: AppContext): ReactNode {
               if (external) window.open(href, '_blank', 'noopener,noreferrer');
               else window.location.assign(href);
             },
-            exit: () => window.location.assign(context.homeHref),
+            exit: () => {
+              if (context.onExitTerminal) context.onExitTerminal();
+              else window.location.assign(context.homeHref);
+            },
           }}
         />
       );

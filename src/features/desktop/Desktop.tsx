@@ -8,11 +8,14 @@ import type { Locale } from '../../i18n/locales';
 import { registerAppOpener } from '../command-palette/app-opener';
 import { browserStorage } from '../../lib/preferences/storage';
 import { isAppId, parseAppParam, type AppId } from './app-meta';
+import { renderApp } from './app-registry';
 import { markBooted, shouldShowBoot } from './boot';
 import type { StatsSnapshot } from '../developer-stats/types';
 import type { VfsContent } from '../terminal/vfs';
 import { BootScreen } from './BootScreen';
 import { DesktopShell } from './DesktopShell';
+import { MobileAppView } from './mobile/MobileAppView';
+import { MobileLauncher } from './mobile/MobileLauncher';
 import type {
   AnimeAvatar,
   DesktopHobbyItem,
@@ -54,6 +57,12 @@ function prefersReducedMotion(): boolean {
   return window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
 }
 
+const MOBILE_QUERY = '(max-width: 767px)';
+
+function matchesMobileViewport(): boolean {
+  return window.matchMedia?.(MOBILE_QUERY).matches ?? false;
+}
+
 /** The apps to open at the start: the defaults, then the one named in `?app=`, which ends up focused. */
 function startingApps(initialApps: readonly AppId[]): AppId[] {
   const requested = parseAppParam(window.location.search);
@@ -85,6 +94,24 @@ export function Desktop({
   const workspaceRef = useRef<HTMLElement>(null);
   const [focusRequest, setFocusRequest] = useState<FocusRequest | null>(null);
   const focusedAppId = getFocusedAppId(state);
+  const [isMobile, setIsMobile] = useState(matchesMobileViewport);
+  const [mobileApp, setMobileApp] = useState<AppId | null>(() =>
+    parseAppParam(window.location.search),
+  );
+
+  useEffect(() => {
+    const mq = window.matchMedia?.(MOBILE_QUERY);
+    if (!mq) return;
+    const onChange = (event: MediaQueryListEvent) => setIsMobile(event.matches);
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
+
+  useEffect(() => {
+    const onPopState = () => setMobileApp(parseAppParam(window.location.search));
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, []);
 
   // The boot screen plays on the first visit only, and never for a visitor who asks for less motion.
   const [booting, setBooting] = useState(() =>
@@ -96,8 +123,9 @@ export function Desktop({
 
   const finishBoot = () => {
     setBooting(false);
-    // The Skip button held focus. Hand it to the focused window, or it would fall to the page.
-    if (focusedAppId) setFocusRequest({ kind: 'window', appId: focusedAppId });
+    // The Skip button held focus. Hand it to the focused window on desktop; on mobile avoid raising
+    // the soft keyboard unexpectedly.
+    if (!isMobile && focusedAppId) setFocusRequest({ kind: 'window', appId: focusedAppId });
   };
 
   // Keep the reducer's idea of the window area equal to the real one.
@@ -117,9 +145,30 @@ export function Desktop({
   }, []);
 
   // Each request is a new object, so asking twice for the same place still runs the effect.
-  const openApp = useCallback((appId: AppId) => {
-    dispatch({ type: 'open', appId });
-    setFocusRequest({ kind: 'window', appId });
+  const openApp = useCallback(
+    (appId: AppId) => {
+      if (isMobile) {
+        const nextUrl = `${window.location.pathname}?app=${appId}`;
+        try {
+          window.history.pushState({ mobileApp: appId }, '', nextUrl);
+        } catch {
+          // Ignore history limits.
+        }
+        setMobileApp(appId);
+        return;
+      }
+      dispatch({ type: 'open', appId });
+      setFocusRequest({ kind: 'window', appId });
+    },
+    [isMobile],
+  );
+  const closeMobileApp = useCallback(() => {
+    try {
+      window.history.pushState(null, '', window.location.pathname);
+    } catch {
+      // Ignore history limits.
+    }
+    setMobileApp(null);
   }, []);
   const closeApp = useCallback((appId: AppId) => {
     dispatch({ type: 'close', appId });
@@ -158,29 +207,66 @@ export function Desktop({
 
   return (
     <>
-      <DesktopShell
-        locale={locale}
-        strings={strings}
-        state={state}
-        focusedAppId={focusedAppId}
-        homeHref={homeHref}
-        languageHref={languageHref}
-        animeAvatar={animeAvatar}
-        terminalContent={terminalContent}
-        projects={projects}
-        setup={setup}
-        hobbies={hobbies}
-        statsSnapshot={statsSnapshot}
-        inert={booting}
-        workspaceRef={workspaceRef}
-        onOpen={openApp}
-        onFocus={(appId) => dispatch({ type: 'focus', appId })}
-        onMinimize={minimizeApp}
-        onToggleMaximize={(appId) => dispatch({ type: 'toggleMaximize', appId })}
-        onClose={closeApp}
-        onMove={(appId, x, y) => dispatch({ type: 'move', appId, x, y })}
-        onResize={(appId, rect) => dispatch({ type: 'resize', appId, rect })}
-      />
+      {isMobile ? (
+        mobileApp ? (
+          <MobileAppView
+            appId={mobileApp}
+            strings={strings}
+            inert={booting}
+            onBack={closeMobileApp}
+          >
+            {renderApp(mobileApp, {
+              strings,
+              locale,
+              homeHref,
+              terminalContent,
+              projects,
+              setup,
+              hobbies,
+              statsSnapshot,
+              openApp,
+              onExitTerminal: closeMobileApp,
+              animeAvatar,
+            })}
+          </MobileAppView>
+        ) : (
+          <MobileLauncher
+            locale={locale}
+            strings={strings}
+            homeHref={homeHref}
+            languageHref={languageHref}
+            animeAvatar={animeAvatar}
+            nickname={terminalContent.profile.nickname}
+            fullName={terminalContent.profile.name}
+            inert={booting}
+            onOpenApp={openApp}
+          />
+        )
+      ) : (
+        <DesktopShell
+          locale={locale}
+          strings={strings}
+          state={state}
+          focusedAppId={focusedAppId}
+          homeHref={homeHref}
+          languageHref={languageHref}
+          animeAvatar={animeAvatar}
+          terminalContent={terminalContent}
+          projects={projects}
+          setup={setup}
+          hobbies={hobbies}
+          statsSnapshot={statsSnapshot}
+          inert={booting}
+          workspaceRef={workspaceRef}
+          onOpen={openApp}
+          onFocus={(appId) => dispatch({ type: 'focus', appId })}
+          onMinimize={minimizeApp}
+          onToggleMaximize={(appId) => dispatch({ type: 'toggleMaximize', appId })}
+          onClose={closeApp}
+          onMove={(appId, x, y) => dispatch({ type: 'move', appId, x, y })}
+          onResize={(appId, rect) => dispatch({ type: 'resize', appId, rect })}
+        />
+      )}
       {booting && <BootScreen strings={strings.desktop.boot} onDone={finishBoot} />}
     </>
   );

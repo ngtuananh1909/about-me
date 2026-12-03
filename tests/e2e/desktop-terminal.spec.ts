@@ -4,8 +4,9 @@ import { skipBoot } from './desktop-helpers';
 
 const TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'];
 
-const workspace = (page: Page) => page.locator('main[data-workspace]');
-const terminal = (page: Page) => page.locator('[data-window="terminal"]');
+const workspace = (page: Page) => page.locator('main#main');
+const terminal = (page: Page) =>
+  page.locator('[data-window="terminal"], [data-mobile-app="terminal"]');
 const field = (page: Page) =>
   terminal(page).getByRole('textbox', { name: /^(Terminal command|Lệnh terminal)$/ });
 const log = (page: Page) => terminal(page).getByRole('log');
@@ -302,7 +303,7 @@ test.describe('portfolio commands and mobile quick keys', () => {
     page,
     isMobile,
   }) => {
-    await open(page);
+    await open(page, isMobile ? '/desktop/?app=terminal' : '/desktop/');
     const toolbar = terminal(page).getByRole('group', {
       name: /^(Quick terminal keys|Phím nhanh terminal)$/,
     });

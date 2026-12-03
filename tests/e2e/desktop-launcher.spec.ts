@@ -126,12 +126,12 @@ test.describe('the Apps launcher', () => {
   test('does not leave the window area or overflow the screen when the browser is narrow', async ({
     page,
   }) => {
-    await page.setViewportSize({ width: 360, height: 640 });
+    await page.setViewportSize({ width: 768, height: 640 });
     await open(page);
     await appsButton(page).click();
     const panel = (await page.locator('[data-launcher-panel]').boundingBox())!;
     expect(panel.x).toBeGreaterThanOrEqual(0);
-    expect(panel.x + panel.width).toBeLessThanOrEqual(360);
+    expect(panel.x + panel.width).toBeLessThanOrEqual(768);
   });
 });
 
@@ -141,8 +141,8 @@ test.describe('the status bar on a narrow screen @mobile', () => {
     ['/desktop/', 'Apps'],
     ['/vi/desktop/', 'Ứng dụng'],
   ] as const) {
-    // 640 and 700 are just above the width where the label hides, so it is shown and the bar is tight.
-    for (const width of [700, 640, 360, 320]) {
+    // Desktop Waybar is rendered from 768px up; below 768px MobileLauncher replaces it.
+    for (const width of [768, 820]) {
       test(`${path} at ${width}px: the "${label}" button keeps its label on one line`, async ({
         page,
       }) => {
