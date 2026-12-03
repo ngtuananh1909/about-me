@@ -5,6 +5,7 @@ import userEvent from '@testing-library/user-event';
 import { vi } from 'vitest';
 import { Desktop, type DesktopProps } from '../../../src/features/desktop/Desktop';
 import { en } from '../../../src/i18n/en';
+import { makeContent } from '../terminal/fixtures';
 
 /** Stand-in ResizeObserver: the test reports the size of the window area itself. */
 const observers: Array<{ callback: ResizeObserverCallback; target?: Element }> = [];
@@ -70,6 +71,9 @@ export function setupDesktop(overrides: Partial<DesktopProps> = {}) {
     strings: { desktop: en.desktop, qr: en.qr, theme: en.theme, language: en.language },
     homeHref: '/',
     languageHref: '/vi/desktop/',
+    // Most tests are about one window. The app's own default (Welcome and the terminal) has its own test.
+    initialApps: ['welcome'],
+    terminalContent: makeContent(overrides.locale ?? 'en'),
     ...overrides,
   };
   render(<Desktop {...props} />);

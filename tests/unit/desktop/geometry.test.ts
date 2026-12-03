@@ -6,6 +6,7 @@ import {
   TITLEBAR_HEIGHT,
   TITLEBAR_VISIBLE_WIDTH,
   WORKSPACE_MARGIN,
+  anchorRightRect,
   cascadeRect,
   clampRect,
   fitRect,
@@ -264,6 +265,39 @@ describe('cascadeRect', () => {
 
   it('never returns NaN for a zero workspace', () => {
     const rect = cascadeRect(3, { x: 0, y: 0, width: 0, height: 0 }, size);
+    for (const value of Object.values(rect)) expect(Number.isFinite(value)).toBe(true);
+  });
+});
+
+describe('anchorRightRect', () => {
+  const size = { width: 640, height: 420 };
+
+  it('puts the window against the right margin and the top margin', () => {
+    expect(anchorRightRect(workspace, size)).toEqual({
+      x: workspace.width - size.width - WORKSPACE_MARGIN,
+      y: WORKSPACE_MARGIN,
+      ...size,
+    });
+  });
+
+  it('shrinks the window to fit a small workspace and keeps it inside', () => {
+    const small: Rect = { x: 0, y: 0, width: 400, height: 300 };
+    const rect = anchorRightRect(small, size);
+    expect(rect.width).toBeLessThanOrEqual(small.width);
+    expect(rect.height).toBeLessThanOrEqual(small.height);
+    expect(rect.x).toBeGreaterThanOrEqual(0);
+    expect(rect.x + rect.width).toBeLessThanOrEqual(small.width);
+  });
+
+  it('respects a workspace that does not start at the origin', () => {
+    const offset: Rect = { x: 50, y: 40, width: 1000, height: 700 };
+    const rect = anchorRightRect(offset, size);
+    expect(rect.x + rect.width).toBe(offset.x + offset.width - WORKSPACE_MARGIN);
+    expect(rect.y).toBe(offset.y + WORKSPACE_MARGIN);
+  });
+
+  it('never returns NaN for an empty workspace', () => {
+    const rect = anchorRightRect({ x: 0, y: 0, width: 0, height: 0 }, size);
     for (const value of Object.values(rect)) expect(Number.isFinite(value)).toBe(true);
   });
 });

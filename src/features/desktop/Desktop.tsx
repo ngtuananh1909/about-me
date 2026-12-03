@@ -9,6 +9,7 @@ import { registerAppOpener } from '../command-palette/app-opener';
 import { browserStorage } from '../../lib/preferences/storage';
 import { isAppId, parseAppParam, type AppId } from './app-meta';
 import { markBooted, shouldShowBoot } from './boot';
+import type { VfsContent } from '../terminal/vfs';
 import { BootScreen } from './BootScreen';
 import { DesktopShell } from './DesktopShell';
 import type { AnimeAvatar, DesktopStrings } from './types';
@@ -21,12 +22,15 @@ export interface DesktopProps {
   homeHref: string;
   /** This desktop in the other language. */
   languageHref: string;
-  /** Apps open at the start. Defaults to the Welcome window. */
+  /** Apps open at the start. Defaults to Welcome and the terminal. */
   initialApps?: readonly AppId[];
   animeAvatar?: AnimeAvatar;
+  /** The portfolio's content, as the terminal's file system is built from it. */
+  terminalContent: VfsContent;
 }
 
-const DEFAULT_APPS: readonly AppId[] = ['welcome'];
+// The terminal opens last, so it is the focused window.
+const DEFAULT_APPS: readonly AppId[] = ['welcome', 'terminal'];
 
 /** Keyboard focus to place after the next render: on a window, or back on its dock button. */
 interface FocusRequest {
@@ -54,6 +58,7 @@ export function Desktop({
   languageHref,
   initialApps = DEFAULT_APPS,
   animeAvatar,
+  terminalContent,
 }: DesktopProps) {
   const [state, dispatch] = useReducer(desktopReducer, undefined, () =>
     // The first guess at the window area; the measurement below replaces it as soon as it can.
@@ -119,7 +124,9 @@ export function Desktop({
       document.querySelector<HTMLElement>(`[data-dock-app="${appId}"]`)?.focus();
     } else {
       const element = document.querySelector<HTMLElement>(`[data-window="${appId}"]`);
-      if (element && !element.contains(document.activeElement)) element.focus();
+      // An app can name the control that should take focus (the terminal's input field).
+      const target = element?.querySelector<HTMLElement>('[data-autofocus]') ?? element;
+      if (element && target && !element.contains(document.activeElement)) target.focus();
     }
   }, [focusRequest]);
 
@@ -144,6 +151,7 @@ export function Desktop({
         homeHref={homeHref}
         languageHref={languageHref}
         animeAvatar={animeAvatar}
+        terminalContent={terminalContent}
         inert={booting}
         workspaceRef={workspaceRef}
         onOpen={openApp}

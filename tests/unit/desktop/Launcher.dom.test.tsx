@@ -61,6 +61,7 @@ describe('the Apps button', () => {
     expect(field()).toHaveAccessibleName('Search apps');
     expect(options().map((option) => option.textContent)).toEqual([
       'Welcomewelcome.md',
+      'Terminalterminal',
       'QR Toolqr-gen',
     ]);
     expect(active()).toBe(options()[0]);
@@ -92,7 +93,7 @@ describe('the Apps button', () => {
     await user.keyboard('{Escape}');
     await user.click(button);
     expect(field()).toHaveValue('');
-    expect(options()).toHaveLength(2);
+    expect(options()).toHaveLength(APP_IDS.length);
   });
 });
 
@@ -147,7 +148,7 @@ describe('searching', () => {
     await user.click(button);
     const status = screen.getByRole('status');
     expect(status).toHaveAttribute('aria-live', 'polite');
-    expect(status).toHaveTextContent('2 apps');
+    expect(status).toHaveTextContent('3 apps');
   });
 });
 
@@ -183,6 +184,7 @@ describe('choosing an app', () => {
     await user.click(button);
     expect(options().map((option) => option.textContent)).toEqual([
       'Welcomewelcome.md',
+      'Terminalterminal',
       'QR Tool (open)qr-gen',
     ]);
   });
@@ -195,17 +197,19 @@ describe('the keyboard', () => {
     await user.keyboard('{ArrowDown}');
     expect(active()).toBe(options()[1]);
     await user.keyboard('{ArrowDown}');
+    expect(active()).toBe(options()[2]);
+    await user.keyboard('{ArrowDown}');
     expect(active()).toBe(options()[0]);
     await user.keyboard('{ArrowUp}');
-    expect(active()).toBe(options()[1]);
+    expect(active()).toBe(options()[2]);
   });
 
   it('jumps to the first and last app with Home and End', async () => {
     const { user, button } = setup();
     await user.click(button);
-    expect(options()).toHaveLength(2);
+    expect(options()).toHaveLength(3);
     await user.keyboard('{End}');
-    expect(active()).toBe(options()[1]);
+    expect(active()).toBe(options()[2]);
     await user.keyboard('{Home}');
     expect(active()).toBe(options()[0]);
   });

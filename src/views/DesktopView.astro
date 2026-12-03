@@ -4,7 +4,13 @@ import { APP_IDS } from '../features/desktop/app-meta';
 import { Desktop } from '../features/desktop/Desktop';
 import { getAlternatePath, getDictionary, localizePath, type Locale } from '../i18n';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { getProfile } from '../lib/content/queries';
+import type { VfsContent } from '../features/terminal/vfs';
+import {
+  getAchievements,
+  getProfile,
+  getProjects,
+  getSkillCategories,
+} from '../lib/content/queries';
 
 interface Props {
   locale: Locale;
@@ -12,7 +18,12 @@ interface Props {
 
 const { locale } = Astro.props;
 const dict = getDictionary(locale);
-const profile = await getProfile(locale);
+const [profile, projects, skillCategories, achievements] = await Promise.all([
+  getProfile(locale),
+  getProjects(locale),
+  getSkillCategories(locale),
+  getAchievements(locale),
+]);
 
 // The anime avatar is a placeholder until the owner supplies one (CONTENT-TODO.md). When it
 // exists it is optimised here and handed to the island as a plain address.
@@ -31,6 +42,47 @@ const paletteApps = APP_IDS.map((id) => ({
   keywords: dict.desktop.apps[id].keywords,
   fallbackHref: localizePath(`/desktop/?app=${id}`, locale),
 }));
+// The terminal's file system is built from the same content as the other pages, as plain data.
+// No Codeforces entry: the handle is not known (CONTENT-TODO.md).
+const terminalContent: VfsContent = {
+  profile: {
+    name: profile.name,
+    nickname: profile.nickname,
+    roles: profile.roles,
+    intro: profile.intro,
+    education: profile.education,
+    email: profile.links.email,
+    github: profile.links.github,
+    leetcode: profile.links.leetcode,
+    setup: {
+      os: profile.setup.os,
+      desktop: profile.setup.desktop,
+      terminal: profile.setup.terminal,
+      shell: profile.setup.shell,
+      editor: profile.setup.editor,
+      dotfilesRepo: profile.setup.dotfilesRepo,
+    },
+  },
+  projects: projects.map((project) => ({
+    slug: project.slug,
+    title: project.title,
+    summary: project.summary,
+    kindLabel: dict.projects.kind[project.kind],
+    statusLabel: project.status ? dict.projects.status[project.status] : undefined,
+    stack: project.stack,
+    repo: project.links.repo,
+    demo: project.links.demo,
+    sample: project.sample,
+  })),
+  skills: skillCategories.map(({ id, title, description, skills }) => ({
+    id,
+    title,
+    description,
+    skills,
+  })),
+  achievements: achievements.map(({ id, title, caption, year }) => ({ id, title, caption, year })),
+  text: dict.desktop.terminal,
+};
 ---
 
 <BaseLayout
@@ -46,6 +98,7 @@ const paletteApps = APP_IDS.map((id) => ({
     homeHref={localizePath('/', locale)}
     languageHref={getAlternatePath(Astro.url.pathname)}
     animeAvatar={animeAvatar}
+    terminalContent={terminalContent}
   >
     <!-- Shown until the island has started. -->
     <div

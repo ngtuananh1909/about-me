@@ -105,3 +105,10 @@ Stitch (`stitch_billy_portfolio_v2/`) is the visual reference. Each entry below 
 | An "Apps" button that does nothing | The button opens a searchable list of the desktop's apps, with arrows, Enter and Escape | A control that does nothing is not shipped, and a search field is the keyboard-friendly way to reach apps. |
 | No boot screen | A short start-up log on the first visit only, with "(simulated)" on every line, skippable by any key, a click or tap, or a Skip button, and never shown to visitors who ask for reduced motion | It adds the Linux desktop feeling the brief asks for without making anyone wait, and it does not pretend to be a real boot. |
 | The Apps button always shows its label | On screens narrower than 640px it shows only its icon, and keeps its name for assistive technology | Vietnamese "Ứng dụng" wrapped onto two lines at 360px. |
+## Terminal
+| Stitch | Build | Reason |
+| --- | --- | --- |
+| Static text that looks like a terminal | A working read-only terminal: help, whoami, pwd, ls, cd, cat, tree, clear, history, echo, date over a virtual file system built from the site's own content, with history and Tab completion | The brief asks for an interactive terminal, and it must not run anything real. |
+| Fixed output with invented system data | A banner that says it is a simulation, and no hardware figures | Nothing on the page is a real system reading. |
+| Windows open in a cascade | The terminal opens against the right margin, beside Welcome | A cascade would cover Welcome on a 1280px screen. |
+| Autofocus not specified | The field takes focus when the window is opened or raised, not when the page loads | Page-load focus skips the links before it and raises a phone keyboard. |

@@ -2,10 +2,13 @@
  * The components and icons behind each app id. Kept apart from `app-meta.ts` so that the window
  * manager and the command palette never import React components.
  */
-import { Hand, QrCode } from 'lucide-react';
+import { Hand, QrCode, SquareTerminal } from 'lucide-react';
 import type { ComponentType, ReactNode } from 'react';
 import { WelcomeApp } from '../apps/WelcomeApp';
 import { QrGenerator } from '../qr-generator/QrGenerator';
+import { TerminalApp } from '../terminal/TerminalApp';
+import type { VfsContent } from '../terminal/vfs';
+import type { Locale } from '../../i18n/locales';
 import type { AppId } from './app-meta';
 import type { AnimeAvatar, DesktopStrings } from './types';
 
@@ -16,11 +19,15 @@ export interface IconProps {
 
 export const APP_ICONS: Record<AppId, ComponentType<IconProps>> = {
   welcome: Hand,
+  terminal: SquareTerminal,
   qr: QrCode,
 };
 
 export interface AppContext {
   strings: DesktopStrings;
+  locale: Locale;
+  /** What the terminal's file system is built from. */
+  terminalContent: VfsContent;
   openApp: (appId: AppId) => void;
   animeAvatar?: AnimeAvatar;
 }
@@ -37,6 +44,8 @@ export function renderApp(appId: AppId, context: AppContext): ReactNode {
           avatar={context.animeAvatar}
         />
       );
+    case 'terminal':
+      return <TerminalApp content={context.terminalContent} locale={context.locale} />;
     case 'qr':
       return <QrGenerator dict={context.strings.qr} variant="window" />;
   }

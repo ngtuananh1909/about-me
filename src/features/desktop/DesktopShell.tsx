@@ -2,6 +2,7 @@ import type { RefObject } from 'react';
 import type { Locale } from '../../i18n/locales';
 import { APP_ICONS, renderApp } from './app-registry';
 import { APP_IDS, type AppId } from './app-meta';
+import type { VfsContent } from '../terminal/vfs';
 import { Dock } from './Dock';
 import type { Rect } from './geometry';
 import type { AnimeAvatar, DesktopStrings } from './types';
@@ -17,6 +18,7 @@ export interface DesktopShellProps {
   homeHref: string;
   languageHref: string;
   animeAvatar?: AnimeAvatar;
+  terminalContent: VfsContent;
   /** True while the boot screen covers the desktop: nothing behind it can be reached. */
   inert?: boolean;
   workspaceRef: RefObject<HTMLElement | null>;
@@ -38,6 +40,7 @@ export function DesktopShell({
   homeHref,
   languageHref,
   animeAvatar,
+  terminalContent,
   inert = false,
   workspaceRef,
   onOpen,
@@ -103,7 +106,13 @@ export function DesktopShell({
             onMove={(x, y) => onMove(window.appId, x, y)}
             onResize={(rect) => onResize(window.appId, rect)}
           >
-            {renderApp(window.appId, { strings, openApp: onOpen, animeAvatar })}
+            {renderApp(window.appId, {
+              strings,
+              locale,
+              terminalContent,
+              openApp: onOpen,
+              animeAvatar,
+            })}
           </Window>
         ))}
       </main>

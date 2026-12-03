@@ -10,6 +10,7 @@ const bootScreen = (page: Page) =>
   page.getByRole('dialog', { name: /^(Starting the desktop|Đang khởi động desktop)$/ });
 const bootLines = (page: Page) => page.locator('[data-boot-line]');
 const welcome = (page: Page) => page.locator('[data-window="welcome"]');
+const terminal = (page: Page) => page.locator('[data-window="terminal"]');
 const storedFlag = (page: Page) => page.evaluate((key) => localStorage.getItem(key), BOOT_KEY);
 
 /**
@@ -75,19 +76,19 @@ test.describe('on the first visit', () => {
     expect(await storedFlag(page)).toBe('1');
   });
 
-  test('ends by itself and leaves the desktop usable with the Welcome window focused', async ({
+  test('ends by itself and leaves the desktop usable with the terminal focused', async ({
     page,
   }) => {
     await firstVisit(page);
     await page.clock.runFor(FULL_BOOT + 50);
     await expect(bootScreen(page)).toHaveCount(0);
     await expect(welcome(page)).toBeVisible();
-    await expect(welcome(page)).toHaveAttribute('data-focused', 'true');
+    await expect(terminal(page)).toHaveAttribute('data-focused', 'true');
     await expect(page.locator('main[data-workspace]').locator('xpath=..')).not.toHaveAttribute(
       'inert',
     );
     expect(
-      await welcome(page).evaluate((element) => element.contains(document.activeElement)),
+      await terminal(page).evaluate((element) => element.contains(document.activeElement)),
     ).toBe(true);
   });
 
@@ -96,7 +97,7 @@ test.describe('on the first visit', () => {
     await page.keyboard.press('Space');
     await expect(bootScreen(page)).toHaveCount(0);
     expect(
-      await welcome(page).evaluate((element) => element.contains(document.activeElement)),
+      await terminal(page).evaluate((element) => element.contains(document.activeElement)),
     ).toBe(true);
   });
 

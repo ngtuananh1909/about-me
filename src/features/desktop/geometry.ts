@@ -173,3 +173,18 @@ export function cascadeRect(index: number, workspace: Rect, size: Size): Rect {
     height,
   };
 }
+
+/**
+ * Where a window opens when it is anchored to the right: against the right margin and the top
+ * margin. Used by apps that should sit beside the first window instead of on top of it.
+ */
+export function anchorRightRect(workspace: Rect, size: Size): Rect {
+  const width = Math.min(Math.max(0, finite(size.width, 0)), workspace.width);
+  const height = Math.min(Math.max(0, finite(size.height, 0)), workspace.height);
+  return {
+    x: workspace.x + Math.max(0, workspace.width - width - WORKSPACE_MARGIN),
+    y: workspace.y + Math.min(WORKSPACE_MARGIN, Math.max(0, workspace.height - height)),
+    width,
+    height,
+  };
+}

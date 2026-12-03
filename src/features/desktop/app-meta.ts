@@ -5,18 +5,25 @@
  */
 import type { Size } from './geometry';
 
-/** Every app the desktop can open. Later tasks add terminal, projects, stats, setup and hobbies. */
-export const APP_IDS = ['welcome', 'qr'] as const;
+/** Every app the desktop can open. Later tasks add projects, stats, setup and hobbies. */
+export const APP_IDS = ['welcome', 'terminal', 'qr'] as const;
 export type AppId = (typeof APP_IDS)[number];
 
 export interface AppMeta {
   id: AppId;
   /** Size of a newly opened window, before it is fitted to the workspace. */
   defaultSize: Size;
+  /** `right` opens the window against the right margin instead of in the cascade. */
+  anchor?: 'right';
 }
 
 export const APP_META: Record<AppId, AppMeta> = {
   welcome: { id: 'welcome', defaultSize: { width: 520, height: 380 } },
+  terminal: {
+    id: 'terminal',
+    defaultSize: { width: 600, height: 420 },
+    anchor: 'right',
+  },
   qr: { id: 'qr', defaultSize: { width: 660, height: 440 } },
 };
 

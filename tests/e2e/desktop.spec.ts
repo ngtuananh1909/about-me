@@ -39,8 +39,9 @@ test.describe('the page', () => {
     await expect(page).toHaveTitle('Developer Mode | Nguyen Tuan Anh (Billy)');
     await expect(page.locator('html')).toHaveAttribute('lang', 'en');
     await expect(page.getByRole('heading', { level: 1, name: "Billy's Desktop" })).toBeAttached();
+    // The terminal opens last, so it is the focused window; Welcome is beside it.
     await expect(win(page, 'welcome.md')).toBeVisible();
-    await expect(win(page, 'welcome.md')).toHaveAttribute('data-focused', 'true');
+    await expect(win(page, 'terminal')).toHaveAttribute('data-focused', 'true');
     await expect(win(page, 'qr-gen')).toHaveCount(0);
     expect(errors).toEqual([]);
   });
@@ -130,8 +131,8 @@ test.describe('opening apps', () => {
     page.on('pageerror', (error) => errors.push(error.message));
     for (const bad of ['nope', '', '__proto__', '<script>', 'QR', 'constructor']) {
       await open(page, `/desktop/?app=${encodeURIComponent(bad)}`);
-      await expect(win(page, 'welcome.md')).toHaveAttribute('data-focused', 'true');
-      await expect(page.locator('[data-window]')).toHaveCount(1);
+      await expect(win(page, 'terminal')).toHaveAttribute('data-focused', 'true');
+      await expect(page.locator('[data-window]')).toHaveCount(2);
     }
     expect(errors).toEqual([]);
   });
@@ -158,7 +159,7 @@ test.describe('opening apps', () => {
     await dockButton(page, 'QR Tool').click();
     await dockButton(page, /Welcome/).click();
     await expect(win(page, 'welcome.md')).toHaveAttribute('data-focused', 'true');
-    await expect(page.locator('[data-window]')).toHaveCount(2);
+    await expect(page.locator('[data-window]')).toHaveCount(3);
   });
 });
 
@@ -207,7 +208,7 @@ test.describe('window controls', () => {
     await expect(win(page, 'qr-gen')).toBeHidden();
     await expect(page.locator('[data-window="qr"]')).toBeHidden();
     await expect(dockButton(page, /QR Tool \(open\)/)).toBeFocused();
-    await expect(win(page, 'welcome.md')).toHaveAttribute('data-focused', 'true');
+    await expect(win(page, 'terminal')).toHaveAttribute('data-focused', 'true');
   });
 
   test('a minimized window comes back from the dock with what was typed in it', async ({
@@ -249,7 +250,7 @@ test.describe('window controls', () => {
     await win(page, 'qr-gen').getByRole('button', { name: 'Close QR Tool' }).click();
     await expect(win(page, 'qr-gen')).toHaveCount(0);
     await expect(dockButton(page, 'QR Tool')).toBeFocused();
-    await expect(win(page, 'welcome.md')).toHaveAttribute('data-focused', 'true');
+    await expect(win(page, 'terminal')).toHaveAttribute('data-focused', 'true');
     // and the app opens again from the dock
     await dockButton(page, 'QR Tool').click();
     await expect(win(page, 'qr-gen')).toBeVisible();
@@ -404,16 +405,19 @@ test.describe('the window area', () => {
     await open(page, '/desktop/?app=qr');
     await page.setViewportSize({ width: 800, height: 520 });
     const area = await box(workspace(page));
-    for (const id of ['welcome', 'qr']) {
-      const frame = await box(page.locator(`[data-window="${id}"]`));
+    // The windows follow the new size a moment later, so both edges are polled, not read once.
+    for (const id of ['welcome', 'terminal', 'qr']) {
       await expect
-        .poll(async () => (await box(page.locator(`[data-window="${id}"]`))).x + frame.width)
-        .toBeLessThanOrEqual(area.x + area.width + 1);
-      const settled = await box(page.locator(`[data-window="${id}"]`));
-      expect(settled.y + settled.height).toBeLessThanOrEqual(area.y + area.height + 1);
+        .poll(async () => {
+          const frame = await box(page.locator(`[data-window="${id}"]`));
+          return {
+            right: frame.x + frame.width <= area.x + area.width + 1,
+            bottom: frame.y + frame.height <= area.y + area.height + 1,
+          };
+        })
+        .toEqual({ right: true, bottom: true });
     }
   });
-
   test('a maximized window follows the area when the browser window changes size', async ({
     page,
   }) => {
@@ -535,7 +539,8 @@ test.describe('accessibility', () => {
   }) => {
     await open(page);
     const seen: string[] = [];
-    for (let i = 0; i < 9; i += 1) {
+    // Welcome's three buttons and its app button come first, then the terminal's, then the dock.
+    for (let i = 0; i < 16; i += 1) {
       await page.keyboard.press('Tab');
       seen.push(
         await page.evaluate(() => {

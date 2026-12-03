@@ -57,7 +57,11 @@ describe('opening state', () => {
     const buttons = within(screen.getByRole('navigation', { name: 'Applications' })).getAllByRole(
       'button',
     );
-    expect(buttons.map((button) => button.textContent)).toEqual(['Welcome (open)', 'QR Tool']);
+    expect(buttons.map((button) => button.textContent)).toEqual([
+      'Welcome (open)',
+      'Terminal',
+      'QR Tool',
+    ]);
   });
 });
 
@@ -372,5 +376,35 @@ describe('Vietnamese', () => {
     await user.click(screen.getByRole('button', { name: /^Mã QR$/ }));
     expect(screen.getByRole('button', { name: 'Thu nhỏ Mã QR' })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Phóng to Mã QR' })).toBeInTheDocument();
+  });
+});
+describe('the terminal on the desktop', () => {
+  it('opens with Welcome by default and the terminal in front, without taking keyboard focus', () => {
+    setup({ initialApps: undefined });
+    expect(windowNamed('welcome.md')).toBeVisible();
+    expect(windowNamed('terminal')).toHaveAttribute('data-focused', 'true');
+    // Focus stays at the top of the page, so the links before the desktop can be reached.
+    expect(document.body).toHaveFocus();
+  });
+  it('does not cover the Welcome window on a wide screen', () => {
+    vi.stubGlobal('innerWidth', 1440);
+    setup({ initialApps: undefined });
+    const welcome = windowNamed('welcome.md')!;
+    const terminal = windowNamed('terminal')!;
+    expect(terminal.style.left).not.toBe(welcome.style.left);
+    expect(Number.parseFloat(terminal.style.left)).toBeGreaterThanOrEqual(
+      Number.parseFloat(welcome.style.left) + Number.parseFloat(welcome.style.width),
+    );
+  });
+  it('puts the cursor back in the field when the dock brings the window forward', async () => {
+    const { user } = setup({ initialApps: ['terminal', 'welcome'] });
+    await user.click(dockButton(/^Terminal/));
+    expect(screen.getByRole('textbox', { name: 'Terminal command' })).toHaveFocus();
+  });
+  it('runs a command typed on the desktop', async () => {
+    const { user } = setup({ initialApps: ['terminal'] });
+    await user.click(screen.getByRole('textbox', { name: 'Terminal command' }));
+    await user.keyboard('whoami{Enter}');
+    expect(within(screen.getByRole('log')).getByText('Nguyen Tuan Anh (Billy)')).toBeVisible();
   });
 });

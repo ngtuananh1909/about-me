@@ -10,6 +10,7 @@
  */
 import { APP_META, isAppId, type AppId } from './app-meta';
 import {
+  anchorRightRect,
   cascadeRect,
   clampRect,
   fitRect,
@@ -123,11 +124,12 @@ export function desktopReducer(state: DesktopState, action: DesktopAction): Desk
         }
         return isFrontmost(state, action.appId) ? state : raise(state, action.appId);
       }
-      const size = APP_META[action.appId].defaultSize;
-      const rect = clampRect(
-        cascadeRect(state.windows.length, state.workspace, size),
-        state.workspace,
-      );
+      const { defaultSize: size, anchor } = APP_META[action.appId];
+      const placed =
+        anchor === 'right'
+          ? anchorRightRect(state.workspace, size)
+          : cascadeRect(state.windows.length, state.workspace, size);
+      const rect = clampRect(placed, state.workspace);
       const created: WindowState = {
         appId: action.appId,
         rect,

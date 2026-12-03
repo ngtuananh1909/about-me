@@ -30,9 +30,10 @@ test.describe('the Apps launcher', () => {
     await open(page);
     await appsButton(page).click();
     await expect(search(page)).toBeFocused();
-    // The Welcome window is open when the desktop starts, and the list says so.
+    // The Welcome and terminal windows are open when the desktop starts, and the list says so.
     await expect(page.getByRole('option')).toHaveText([
       'Welcome (open)welcome.md',
+      'Terminal (open)terminal',
       'QR Toolqr-gen',
     ]);
     await expect(appsButton(page)).toHaveAttribute('aria-expanded', 'true');
@@ -63,6 +64,7 @@ test.describe('the Apps launcher', () => {
     await appsButton(page).focus();
     await page.keyboard.press('Enter');
     await expect(search(page)).toBeFocused();
+    await page.keyboard.press('ArrowDown');
     await page.keyboard.press('ArrowDown');
     await page.keyboard.press('Enter');
     await expect(win(page, 'qr')).toHaveAttribute('data-focused', 'true');
@@ -109,7 +111,7 @@ test.describe('the Apps launcher', () => {
     await expect(page.getByText('No apps match your search.')).toBeVisible();
     await page.keyboard.press('Enter');
     await expect(search(page)).toBeVisible();
-    await expect(page.locator('[data-window]')).toHaveCount(1);
+    await expect(page.locator('[data-window]')).toHaveCount(2);
   });
 
   test('says which apps are open', async ({ page }) => {

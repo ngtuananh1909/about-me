@@ -481,3 +481,27 @@ describe('invariants under random use', () => {
     }
   });
 });
+
+describe('where a new window opens', () => {
+  it('puts an app that is anchored to the right against the right margin, away from the first window', () => {
+    const state = run(empty(), open('welcome'), open('terminal'));
+    const welcome = rectOf(state, 'welcome');
+    const terminal = rectOf(state, 'terminal');
+    expect(terminal.x + terminal.width).toBe(workspace.width - 24);
+    expect(terminal.y).toBe(24);
+    // On a screen this wide the two windows sit side by side and do not cover each other.
+    expect(terminal.x).toBeGreaterThanOrEqual(welcome.x + welcome.width);
+  });
+
+  it('still places the other apps with the cascade', () => {
+    const state = run(empty(), open('welcome'), open('qr'));
+    expect(rectOf(state, 'qr').x).toBe(rectOf(state, 'welcome').x + 32);
+  });
+
+  it('keeps an anchored window inside a narrow area', () => {
+    const narrow = createInitialDesktopState({ width: 500, height: 400 }, ['welcome', 'terminal']);
+    const rect = rectOf(narrow, 'terminal');
+    expect(rect.x).toBeGreaterThanOrEqual(0);
+    expect(rect.x + rect.width).toBeLessThanOrEqual(500);
+  });
+});
