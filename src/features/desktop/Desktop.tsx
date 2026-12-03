@@ -12,7 +12,13 @@ import { markBooted, shouldShowBoot } from './boot';
 import type { VfsContent } from '../terminal/vfs';
 import { BootScreen } from './BootScreen';
 import { DesktopShell } from './DesktopShell';
-import type { AnimeAvatar, DesktopStrings } from './types';
+import type {
+  AnimeAvatar,
+  DesktopHobbyItem,
+  DesktopProjectItem,
+  DesktopSetupInfo,
+  DesktopStrings,
+} from './types';
 import { createInitialDesktopState, desktopReducer, getFocusedAppId } from './window-manager';
 
 export interface DesktopProps {
@@ -27,6 +33,9 @@ export interface DesktopProps {
   animeAvatar?: AnimeAvatar;
   /** The portfolio's content, as the terminal's file system is built from it. */
   terminalContent: VfsContent;
+  projects?: readonly DesktopProjectItem[];
+  setup?: DesktopSetupInfo;
+  hobbies?: readonly DesktopHobbyItem[];
 }
 
 // The terminal opens last, so it is the focused window.
@@ -59,6 +68,9 @@ export function Desktop({
   initialApps = DEFAULT_APPS,
   animeAvatar,
   terminalContent,
+  projects = [],
+  setup = terminalContent.profile.setup,
+  hobbies = [],
 }: DesktopProps) {
   const [state, dispatch] = useReducer(desktopReducer, undefined, () =>
     // The first guess at the window area; the measurement below replaces it as soon as it can.
@@ -152,6 +164,9 @@ export function Desktop({
         languageHref={languageHref}
         animeAvatar={animeAvatar}
         terminalContent={terminalContent}
+        projects={projects}
+        setup={setup}
+        hobbies={hobbies}
         inert={booting}
         workspaceRef={workspaceRef}
         onOpen={openApp}

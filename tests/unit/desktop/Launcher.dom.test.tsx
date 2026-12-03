@@ -62,6 +62,9 @@ describe('the Apps button', () => {
     expect(options().map((option) => option.textContent)).toEqual([
       'Welcomewelcome.md',
       'Terminalterminal',
+      'Projectsprojects/',
+      'My Setupmy-setup',
+      'Hobbieshobbies',
       'QR Toolqr-gen',
     ]);
     expect(active()).toBe(options()[0]);
@@ -148,7 +151,7 @@ describe('searching', () => {
     await user.click(button);
     const status = screen.getByRole('status');
     expect(status).toHaveAttribute('aria-live', 'polite');
-    expect(status).toHaveTextContent('3 apps');
+    expect(status).toHaveTextContent('6 apps');
   });
 });
 
@@ -185,6 +188,9 @@ describe('choosing an app', () => {
     expect(options().map((option) => option.textContent)).toEqual([
       'Welcomewelcome.md',
       'Terminalterminal',
+      'Projectsprojects/',
+      'My Setupmy-setup',
+      'Hobbieshobbies',
       'QR Tool (open)qr-gen',
     ]);
   });
@@ -194,22 +200,25 @@ describe('the keyboard', () => {
   it('moves through the apps with the arrows, wrapping at both ends', async () => {
     const { user, button } = setup();
     await user.click(button);
+    const total = options().length;
     await user.keyboard('{ArrowDown}');
     expect(active()).toBe(options()[1]);
     await user.keyboard('{ArrowDown}');
     expect(active()).toBe(options()[2]);
+    await user.keyboard('{End}');
+    expect(active()).toBe(options()[total - 1]);
     await user.keyboard('{ArrowDown}');
     expect(active()).toBe(options()[0]);
     await user.keyboard('{ArrowUp}');
-    expect(active()).toBe(options()[2]);
+    expect(active()).toBe(options()[total - 1]);
   });
 
   it('jumps to the first and last app with Home and End', async () => {
     const { user, button } = setup();
     await user.click(button);
-    expect(options()).toHaveLength(3);
+    expect(options()).toHaveLength(6);
     await user.keyboard('{End}');
-    expect(active()).toBe(options()[2]);
+    expect(active()).toBe(options()[5]);
     await user.keyboard('{Home}');
     expect(active()).toBe(options()[0]);
   });

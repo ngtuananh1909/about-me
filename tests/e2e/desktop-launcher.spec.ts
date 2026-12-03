@@ -34,6 +34,9 @@ test.describe('the Apps launcher', () => {
     await expect(page.getByRole('option')).toHaveText([
       'Welcome (open)welcome.md',
       'Terminal (open)terminal',
+      'Projectsprojects/',
+      'My Setupmy-setup',
+      'Hobbieshobbies',
       'QR Toolqr-gen',
     ]);
     await expect(appsButton(page)).toHaveAttribute('aria-expanded', 'true');
@@ -64,8 +67,7 @@ test.describe('the Apps launcher', () => {
     await appsButton(page).focus();
     await page.keyboard.press('Enter');
     await expect(search(page)).toBeFocused();
-    await page.keyboard.press('ArrowDown');
-    await page.keyboard.press('ArrowDown');
+    await page.keyboard.press('End');
     await page.keyboard.press('Enter');
     await expect(win(page, 'qr')).toHaveAttribute('data-focused', 'true');
   });

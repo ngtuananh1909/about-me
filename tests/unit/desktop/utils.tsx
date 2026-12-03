@@ -68,7 +68,13 @@ export function setupDesktop(overrides: Partial<DesktopProps> = {}) {
   const user = userEvent.setup();
   const props: DesktopProps = {
     locale: 'en',
-    strings: { desktop: en.desktop, qr: en.qr, theme: en.theme, language: en.language },
+    strings: {
+      desktop: en.desktop,
+      qr: en.qr,
+      theme: en.theme,
+      language: en.language,
+      projectsFilterAll: en.projects.filterAll,
+    },
     homeHref: '/',
     languageHref: '/vi/desktop/',
     // Most tests are about one window. The app's own default (Welcome and the terminal) has its own test.

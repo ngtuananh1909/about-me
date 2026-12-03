@@ -60,6 +60,9 @@ describe('opening state', () => {
     expect(buttons.map((button) => button.textContent)).toEqual([
       'Welcome (open)',
       'Terminal',
+      'Projects',
+      'My Setup',
+      'Hobbies',
       'QR Tool',
     ]);
   });

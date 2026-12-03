@@ -7,6 +7,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import type { VfsContent } from '../features/terminal/vfs';
 import {
   getAchievements,
+  getHobbies,
   getProfile,
   getProjects,
   getSkillCategories,
@@ -18,11 +19,12 @@ interface Props {
 
 const { locale } = Astro.props;
 const dict = getDictionary(locale);
-const [profile, projects, skillCategories, achievements] = await Promise.all([
+const [profile, projects, skillCategories, achievements, hobbies] = await Promise.all([
   getProfile(locale),
   getProjects(locale),
   getSkillCategories(locale),
   getAchievements(locale),
+  getHobbies(locale),
 ]);
 
 // The anime avatar is a placeholder until the owner supplies one (CONTENT-TODO.md). When it
@@ -34,6 +36,56 @@ const animeAvatar =
   avatarImage && profile.animeAvatarAlt
     ? { src: avatarImage.src, alt: profile.animeAvatarAlt }
     : undefined;
+
+const setupImage = profile.setup.screenshot
+  ? await getImage({ src: profile.setup.screenshot, width: 1280, format: 'webp' })
+  : undefined;
+
+const desktopProjects = projects.map((project) => ({
+  slug: project.slug,
+  title: project.title,
+  summary: project.summary,
+  kind: project.kind,
+  kindLabel: dict.projects.kind[project.kind],
+  statusLabel: project.status ? dict.projects.status[project.status] : undefined,
+  stack: project.stack,
+  repo: project.links.repo,
+  demo: project.links.demo,
+  sample: project.sample,
+  featured: Boolean(project.featured),
+  href: localizePath(`/projects/${project.slug}/`, locale),
+}));
+
+const desktopSetup = {
+  os: profile.setup.os,
+  desktop: profile.setup.desktop,
+  terminal: profile.setup.terminal,
+  shell: profile.setup.shell,
+  editor: profile.setup.editor,
+  dotfilesRepo: profile.setup.dotfilesRepo,
+  hardware: profile.setup.hardware,
+  screenshot: setupImage
+    ? { src: setupImage.src, alt: profile.setup.screenshotAlt ?? '' }
+    : undefined,
+};
+
+const desktopHobbies = await Promise.all(
+  hobbies.map(async (hobby) => {
+    if (!hobby.image) {
+      return { id: hobby.id, title: hobby.title, description: hobby.description };
+    }
+    const [thumb, full] = await Promise.all([
+      getImage({ src: hobby.image, width: 640, format: 'webp' }),
+      getImage({ src: hobby.image, width: 1280, format: 'webp' }),
+    ]);
+    return {
+      id: hobby.id,
+      title: hobby.title,
+      description: hobby.description,
+      image: { thumbSrc: thumb.src, fullSrc: full.src, alt: hobby.alt ?? hobby.title },
+    };
+  }),
+);
 
 // What the command palette can open in place on this page. Elsewhere the list is empty.
 const paletteApps = APP_IDS.map((id) => ({
@@ -94,11 +146,20 @@ const terminalContent: VfsContent = {
   <Desktop
     client:only="react"
     locale={locale}
-    strings={{ desktop: dict.desktop, qr: dict.qr, theme: dict.theme, language: dict.language }}
+    strings={{
+      desktop: dict.desktop,
+      qr: dict.qr,
+      theme: dict.theme,
+      language: dict.language,
+      projectsFilterAll: dict.projects.filterAll,
+    }}
     homeHref={localizePath('/', locale)}
     languageHref={getAlternatePath(Astro.url.pathname)}
     animeAvatar={animeAvatar}
     terminalContent={terminalContent}
+    projects={desktopProjects}
+    setup={desktopSetup}
+    hobbies={desktopHobbies}
   >
     <!-- Shown until the island has started. -->
     <div

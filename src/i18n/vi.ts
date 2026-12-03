@@ -419,6 +419,24 @@ export const vi: Dictionary = {
         open: 'Mở Terminal',
         keywords: 'shell dong lenh zsh cli console',
       },
+      projects: {
+        name: 'Dự án',
+        title: 'projects/',
+        open: 'Mở Dự án',
+        keywords: 'du an portfolio ung dung ma nguon',
+      },
+      setup: {
+        name: 'Cấu hình',
+        title: 'my-setup',
+        open: 'Mở Cấu hình của tôi',
+        keywords: 'arch linux hyprland kitty zsh vscode dotfiles cau hinh',
+      },
+      hobbies: {
+        name: 'Sở thích',
+        title: 'hobbies',
+        open: 'Mở Sở thích',
+        keywords: 'so thich game genshin anime wuthering waves',
+      },
       qr: {
         name: 'Mã QR',
         title: 'qr-gen',
@@ -434,6 +452,33 @@ export const vi: Dictionary = {
       openApp: 'Mở {app}',
       keyboardHint:
         'Alt + phím mũi tên di chuyển cửa sổ đang chọn. Alt + Shift + phím mũi tên đổi kích thước cửa sổ.',
+    },
+    projectsApp: {
+      searchLabel: 'Tìm dự án',
+      searchPlaceholder: 'Tìm theo tên, mô tả hoặc công nghệ…',
+      filterGroupLabel: 'Lọc dự án theo loại',
+      empty: 'Không có dự án nào khớp bộ lọc.',
+      sample: 'Nội dung mẫu',
+      caseStudy: 'Chi tiết dự án',
+      repo: 'Mã nguồn',
+      demo: 'Bản demo',
+      count: { one: '{count} dự án', other: '{count} dự án' },
+    },
+    setupApp: {
+      heading: 'Cấu hình Arch Linux & Hyprland',
+      os: 'Hệ điều hành',
+      desktop: 'Trình quản lý cửa sổ',
+      terminal: 'Terminal',
+      shell: 'Shell',
+      editor: 'Trình soạn thảo',
+      hardware: 'Phần cứng',
+      dotfiles: 'Mở My-Hyprland trên GitHub',
+      screenshotPlaceholder: 'Ảnh chụp màn hình desktop (chỗ giữ chỗ — CONTENT-TODO)',
+    },
+    hobbiesApp: {
+      heading: 'Sở thích & Trò chơi',
+      viewImage: 'Xem ảnh lớn hơn cho {title}',
+      animeHeading: 'Anime',
     },
   },
   footer: {

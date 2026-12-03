@@ -5,7 +5,13 @@ import { APP_IDS, type AppId } from './app-meta';
 import type { VfsContent } from '../terminal/vfs';
 import { Dock } from './Dock';
 import type { Rect } from './geometry';
-import type { AnimeAvatar, DesktopStrings } from './types';
+import type {
+  AnimeAvatar,
+  DesktopHobbyItem,
+  DesktopProjectItem,
+  DesktopSetupInfo,
+  DesktopStrings,
+} from './types';
 import { Waybar } from './Waybar';
 import { Window } from './Window';
 import { getWindow, type DesktopState } from './window-manager';
@@ -19,6 +25,9 @@ export interface DesktopShellProps {
   languageHref: string;
   animeAvatar?: AnimeAvatar;
   terminalContent: VfsContent;
+  projects: readonly DesktopProjectItem[];
+  setup: DesktopSetupInfo;
+  hobbies: readonly DesktopHobbyItem[];
   /** True while the boot screen covers the desktop: nothing behind it can be reached. */
   inert?: boolean;
   workspaceRef: RefObject<HTMLElement | null>;
@@ -41,6 +50,9 @@ export function DesktopShell({
   languageHref,
   animeAvatar,
   terminalContent,
+  projects,
+  setup,
+  hobbies,
   inert = false,
   workspaceRef,
   onOpen,
@@ -111,6 +123,9 @@ export function DesktopShell({
               locale,
               homeHref,
               terminalContent,
+              projects,
+              setup,
+              hobbies,
               openApp: onOpen,
               animeAvatar,
             })}
