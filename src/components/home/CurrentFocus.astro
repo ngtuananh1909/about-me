@@ -31,15 +31,20 @@ const hasContent = Boolean(text) || recent.length > 0;
     {recent.length > 0 && (
       <div class="flex flex-col gap-gutter-xs">
         <span class="text-label-md text-on-surface-variant">{dict.focus.recentlyUpdated}</span>
-        <ul class="flex flex-wrap gap-gutter-xs">
+        <ul class="flex flex-col gap-gutter-xs">
           {recent.map((project) => (
-            <li>
+            <li class="flex flex-wrap items-center justify-between gap-gutter-xs rounded-control border border-outline-variant bg-surface-container-low px-gutter-sm py-1.5 dark:bg-surface-container-high">
               <a
                 href={localizePath(`/projects/${project.slug}/`, locale)}
-                class="inline-flex min-h-11 items-center rounded-control border border-outline-variant bg-surface-container-low px-gutter-sm text-label-md text-primary transition-state hover:border-primary md:min-h-9 dark:bg-surface-container-high"
+                class="inline-flex min-h-11 items-center text-label-md font-medium text-primary transition-state hover:underline md:min-h-8"
               >
                 {project.title}
               </a>
+              {(project.period || project.updatedAt) && (
+                <span class="font-mono text-mono-sm text-on-surface-variant">
+                  {project.period ?? project.updatedAt}
+                </span>
+              )}
             </li>
           ))}
         </ul>

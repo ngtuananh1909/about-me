@@ -12,10 +12,11 @@ import {
 } from '../../../src/lib/content/schemas';
 import {
   CONTENT_DIR,
+  PORTFOLIO_FILE,
   collectStrings,
   readKeyed,
+  readPortfolio,
   readProjectFiles,
-  readYaml,
   resolveImage,
 } from './helpers';
 
@@ -184,9 +185,9 @@ describe('experience', () => {
       expect(experienceSchema.safeParse(entry).success).toBe(true);
     }
     expect(entries.map((entry) => (entry as { name: string }).name)).toEqual([
+      'Smart5',
       'SWT-TB',
       'SWT-CMN',
-      'SWT-LPI',
     ]);
   });
 });
@@ -304,9 +305,17 @@ describe('cross-file rules', () => {
     expect(allStrings.some((value) => /github\.com\/[^\s]*smart5/i.test(value))).toBe(false);
   });
 
-  it('parses every YAML file under src/content', () => {
-    for (const file of ['profile', 'skills', 'experience', 'achievements', 'hobbies']) {
-      expect(() => readYaml(path.join(CONTENT_DIR, `${file}.yaml`))).not.toThrow();
+  it('parses portfolio.json with all six sections', () => {
+    const portfolio = readPortfolio();
+    for (const section of [
+      'profile',
+      'projects',
+      'skills',
+      'experience',
+      'achievements',
+      'hobbies',
+    ]) {
+      expect(portfolio[section], `${PORTFOLIO_FILE} missing ${section}`).toBeDefined();
     }
   });
 });

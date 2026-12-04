@@ -1,5 +1,5 @@
 import { defineCollection } from 'astro:content';
-import { file, glob } from 'astro/loaders';
+import { file } from 'astro/loaders';
 import {
   createAchievementSchema,
   createHobbySchema,
@@ -9,35 +9,40 @@ import {
   skillCategorySchema,
 } from './lib/content/schemas';
 
-// One YAML file per project, so adding a project means adding a file in src/content/projects/.
+const PORTFOLIO_PATH = 'src/content/portfolio.json';
+
+function portfolioSection(section: string) {
+  return (text: string) =>
+    (JSON.parse(text) as Record<string, Record<string, Record<string, unknown>>>)[section] ?? {};
+}
+
 const projects = defineCollection({
-  loader: glob({ pattern: '*.yaml', base: './src/content/projects' }),
+  loader: file(PORTFOLIO_PATH, { parser: portfolioSection('projects') }),
   schema: ({ image }) => createProjectSchema(image),
 });
 
-// The remaining collections are keyed YAML files: the top-level key is the entry id.
 const profile = defineCollection({
-  loader: file('src/content/profile.yaml'),
+  loader: file(PORTFOLIO_PATH, { parser: portfolioSection('profile') }),
   schema: ({ image }) => createProfileSchema(image),
 });
 
 const skills = defineCollection({
-  loader: file('src/content/skills.yaml'),
+  loader: file(PORTFOLIO_PATH, { parser: portfolioSection('skills') }),
   schema: skillCategorySchema,
 });
 
 const experience = defineCollection({
-  loader: file('src/content/experience.yaml'),
+  loader: file(PORTFOLIO_PATH, { parser: portfolioSection('experience') }),
   schema: experienceSchema,
 });
 
 const achievements = defineCollection({
-  loader: file('src/content/achievements.yaml'),
+  loader: file(PORTFOLIO_PATH, { parser: portfolioSection('achievements') }),
   schema: ({ image }) => createAchievementSchema(image),
 });
 
 const hobbies = defineCollection({
-  loader: file('src/content/hobbies.yaml'),
+  loader: file(PORTFOLIO_PATH, { parser: portfolioSection('hobbies') }),
   schema: ({ image }) => createHobbySchema(image),
 });
 

@@ -1,26 +1,22 @@
 /**
- * Decides which pages the sitemap lists. Used by astro.config.mjs at build time, so it reads the
- * content files directly instead of going through Astro's content layer.
+ * Decides which pages the sitemap lists. Used by astro.config.mjs at build time, so it reads
+ * src/content/portfolio.json directly instead of going through Astro's content layer.
  *
  * A page marked `noindex` must not be listed: the two signals contradict each other. Case studies
- * of sample projects (`sample: true` in their YAML) are the noindex pages, in every language.
+ * of sample projects (`sample: true` in portfolio.json) are the noindex pages, in every language.
  */
-import { readdirSync, readFileSync } from 'node:fs';
-import { parse } from 'yaml';
+import { readFileSync } from 'node:fs';
 
-const PROJECTS_DIR = new URL('../../content/projects/', import.meta.url);
+const PORTFOLIO_FILE = new URL('../../content/portfolio.json', import.meta.url);
 
-/** Slugs of the projects whose content file says `sample: true`. */
-export function findSampleProjectSlugs(directory: URL = PROJECTS_DIR): string[] {
-  return readdirSync(directory)
-    .filter((name) => name.endsWith('.yaml'))
-    .filter((name) => {
-      const data: unknown = parse(readFileSync(new URL(name, directory), 'utf8'));
-      return (
-        typeof data === 'object' && data !== null && (data as { sample?: unknown }).sample === true
-      );
-    })
-    .map((name) => name.replace(/\.yaml$/, ''))
+/** Slugs of the projects whose entry in portfolio.json says `sample: true`. */
+export function findSampleProjectSlugs(fileUrl: URL = PORTFOLIO_FILE): string[] {
+  const data = JSON.parse(readFileSync(fileUrl, 'utf8')) as {
+    projects?: Record<string, { sample?: unknown }>;
+  };
+  return Object.entries(data.projects ?? {})
+    .filter(([, project]) => project?.sample === true)
+    .map(([slug]) => slug)
     .sort();
 }
 

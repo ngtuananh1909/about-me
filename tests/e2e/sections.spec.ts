@@ -93,7 +93,7 @@ test.describe('experience', () => {
     const items = page.locator('#experience ol > li');
     await expect(items).toHaveCount(3);
     const names = await items.getByRole('heading', { level: 3 }).allTextContents();
-    expect(names).toEqual(['SWT-TB', 'SWT-CMN', 'SWT-LPI']);
+    expect(names).toEqual(['Smart5', 'SWT-TB', 'SWT-CMN']);
     for (const item of await items.all()) {
       await expect(item).toContainText('University team project');
     }
@@ -112,16 +112,14 @@ test.describe('experience', () => {
     await page.goto('/');
     const first = page.locator('#experience ol > li').first();
     await expect(first).toContainText('Full-Stack Developer');
-    await expect(first).toContainText('05/2026 – 09/2026');
-    await expect(
-      first.getByRole('listitem').filter({ hasText: 'Playwright' }).first(),
-    ).toBeVisible();
+    await expect(first).toContainText('11/2026 – 05/2027');
+    await expect(first.getByRole('listitem').filter({ hasText: 'FastAPI' }).first()).toBeVisible();
   });
 
   test('lists the private repositories as plain text, not as dead links', async ({ page }) => {
     await page.goto('/');
     const first = page.locator('#experience ol > li').first();
-    await expect(first).toContainText('swt-tb-web-app');
+    await expect(first).toContainText('smart5-frontend');
     await expect(first.locator('a')).toHaveCount(0);
   });
 
@@ -147,6 +145,8 @@ test.describe('current focus and Developer Mode', () => {
       'href',
       '/projects/smart5/',
     );
+    await expect(focus).toContainText('11/2026 – 05/2027');
+    await expect(focus).toContainText('07/2025 – Present');
   });
 
   test('the Developer Mode card looks like a terminal prompt and links to the desktop', async ({

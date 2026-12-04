@@ -9,7 +9,7 @@ Tài liệu này hướng dẫn đúng thư mục, tên file và cách khai báo
 - **Thư mục đặt ảnh:** `src/assets/setup/`
 - **Tên file khuyên dùng:** `desktop.png` (hỗ trợ `.png`, `.jpg`, `.webp`)
   - Ví dụ: `src/assets/setup/desktop.png`
-- **Khai báo trong:** `src/content/profile.yaml` dưới mục `setup:`:
+- **Khai báo trong:** `src/content/portfolio.json` dưới `profile.owner.setup`:
 
 ```yaml
 setup:
@@ -61,7 +61,7 @@ setup:
 
 - **Thư mục đặt ảnh:** `src/assets/profile/`
 - **Tên file khuyên dùng:** `anime-avatar.png` (hoặc `.webp`, `.jpg`, tỷ lệ vuông `1:1` như `480×480`)
-- **Khai báo trong:** `src/content/profile.yaml`:
+- **Khai báo trong:** `src/content/portfolio.json` dưới `profile.owner`:
 
 ```yaml
 animeAvatar: ../assets/profile/anime-avatar.png
@@ -77,7 +77,7 @@ animeAvatarAlt:
 - **Thư mục đặt ảnh:** `src/assets/projects/`
 - **Tên file khuyên dùng:** Đặt theo **slug của dự án** (ví dụ `smart5.png`, `deadline-slayer.png`, `tool-check-tkb.png`, `finpilot.png`).
 - **Kích thước khuyên dùng:** Tỷ lệ ngang ~`16:10` hoặc `4:3` (ví dụ `1200×800` hoặc `960×640`) để vừa khung `246×180px` ở trang chủ/danh sách và khung rộng ở trang Case Study.
-- **Khai báo trong:** `src/content/projects/<slug>.yaml` (ví dụ `src/content/projects/smart5.yaml`):
+- **Khai báo trong:** `src/content/portfolio.json` dưới `projects.<slug>` (ví dụ `projects.smart5`), dùng đường dẫn `../assets/projects/<slug>.png`:
 
 ```yaml
 cover: ../../assets/projects/smart5.png

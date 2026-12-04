@@ -1,4 +1,4 @@
-import { readdirSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import {
   findSampleProjectSlugs,
@@ -6,7 +6,7 @@ import {
   sitemapFilter,
 } from '../../src/lib/seo/sitemap-filter';
 
-const CONTENT = new URL('../../src/content/projects/', import.meta.url);
+const CONTENT = new URL('../../src/content/portfolio.json', import.meta.url);
 const SITE = 'https://ngtuananh.vercel.app';
 
 describe('findSampleProjectSlugs', () => {
@@ -15,9 +15,11 @@ describe('findSampleProjectSlugs', () => {
   });
 
   it('is derived from the files, so a new sample project is picked up', () => {
-    // Guard against a hard-coded list: every slug it returns is a real content file.
-    const files = readdirSync(CONTENT).map((name) => name.replace(/\.yaml$/, ''));
-    for (const slug of findSampleProjectSlugs(CONTENT)) expect(files).toContain(slug);
+    const portfolio = JSON.parse(readFileSync(CONTENT, 'utf8')) as {
+      projects: Record<string, unknown>;
+    };
+    const slugs = Object.keys(portfolio.projects);
+    for (const slug of findSampleProjectSlugs(CONTENT)) expect(slugs).toContain(slug);
   });
 });
 
