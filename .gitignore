@@ -19,3 +19,11 @@ coverage/
 .remember/
 .claude/
 .DS_Store
+
+# local design drafts and raw asset exports
+Blog.png
+Portfolio UI - Web & Mobile (Community).zip
+public/assets/desktop/
+stitch_billy_portfolio_v2.zip
+stitch_billy_portfolio_v2/
+uxui/
