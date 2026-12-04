@@ -1,14 +1,14 @@
 import { expect, test, type Page } from '@playwright/test';
 
 const ORDER = [
-  'FinPilot',
-  'Tool-Check-TKB',
-  'Scrum',
+  'Smart5',
   'Deadline Slayer',
+  'Tool-Check-TKB',
+  'FinPilot',
+  'Scrum',
   'FormFilled',
   'My-Hyprland',
   'Billy Portfolio',
-  'Smart5',
 ];
 
 const allCards = (page: Page) => page.getByTestId('project-card');
@@ -54,12 +54,17 @@ test.describe('projects listing', () => {
     ).toHaveCount(0);
   });
 
-  test('labels Smart5 as sample content and gives it no repository link', async ({ page }) => {
+  test('shows Smart5 as an academic research project linking to NCKH-Ethostech', async ({
+    page,
+  }) => {
     await page.goto('/projects/');
     const smart5 = allCards(page).filter({ hasText: 'Smart5' });
-    await expect(smart5).toContainText('Sample content');
-    await expect(smart5).toContainText('In development');
-    await expect(smart5.getByRole('link', { name: /Repository/ })).toHaveCount(0);
+    await expect(smart5).toContainText('11/2026 – 05/2027');
+    await expect(smart5).toContainText('Academic');
+    await expect(smart5.getByRole('link', { name: /Repository/ })).toHaveAttribute(
+      'href',
+      'https://github.com/NCKH-Ethostech',
+    );
     await expect(smart5.getByRole('link', { name: 'Case Study' })).toHaveAttribute(
       'href',
       '/projects/smart5/',
@@ -109,9 +114,9 @@ test.describe('filters', () => {
     const group = page.getByRole('group', { name: 'Filter by type' });
     await group.getByRole('button', { name: 'Web apps' }).click();
     expect(await visibleTitles(page)).toEqual([
+      'Deadline Slayer',
       'FinPilot',
       'Scrum',
-      'Deadline Slayer',
       'Billy Portfolio',
     ]);
     await expect(group.getByRole('button', { name: 'Web apps' })).toHaveAttribute(
@@ -142,7 +147,7 @@ test.describe('search', () => {
   test('matches the technology stack and ignores case', async ({ page }) => {
     await page.goto('/projects/');
     await search(page).fill('SUPABASE');
-    expect(await visibleTitles(page)).toEqual(['FinPilot', 'Scrum', 'Deadline Slayer']);
+    expect(await visibleTitles(page)).toEqual(['Deadline Slayer', 'FinPilot', 'Scrum']);
   });
 
   test('matches several words in any order', async ({ page }) => {
@@ -158,7 +163,7 @@ test.describe('search', () => {
       .getByRole('button', { name: 'Web apps' })
       .click();
     await search(page).fill('next');
-    expect(await visibleTitles(page)).toEqual(['FinPilot', 'Scrum', 'Deadline Slayer']);
+    expect(await visibleTitles(page)).toEqual(['Deadline Slayer', 'FinPilot', 'Scrum']);
     await search(page).fill('python');
     await expect(visibleCards(page)).toHaveCount(0);
   });
@@ -268,7 +273,7 @@ test.describe('shareable state', () => {
   test('applies ?q= and ?type= from the address', async ({ page }) => {
     await page.goto('/projects/?q=supabase&type=web-app');
     await expect(search(page)).toHaveValue('supabase');
-    expect(await visibleTitles(page)).toEqual(['FinPilot', 'Scrum', 'Deadline Slayer']);
+    expect(await visibleTitles(page)).toEqual(['Deadline Slayer', 'FinPilot', 'Scrum']);
     await expect(
       page.getByRole('group', { name: 'Filter by type' }).getByRole('button', { name: 'Web apps' }),
     ).toHaveAttribute('aria-pressed', 'true');
@@ -317,7 +322,7 @@ test.describe('Vietnamese listing', () => {
     expect(labels).toEqual(['Tất cả', 'Ứng dụng web', 'Tự động hóa', 'Linux', 'Nghiên cứu']);
     await expect(
       allCards(page).first().getByRole('link', { name: 'Chi tiết dự án' }),
-    ).toHaveAttribute('href', '/vi/projects/finpilot/');
+    ).toHaveAttribute('href', '/vi/projects/smart5/');
     await expect(status(page)).toHaveText('Tìm thấy 8 dự án');
   });
 
@@ -329,7 +334,7 @@ test.describe('Vietnamese listing', () => {
     expect(await visibleTitles(page)).toEqual(['FinPilot']);
     // "Trợ lý" (assistant) also appears in Deadline Slayer's description.
     await search(page).fill('Trợ lý');
-    expect(await visibleTitles(page)).toEqual(['FinPilot', 'Deadline Slayer']);
+    expect(await visibleTitles(page)).toEqual(['Deadline Slayer', 'FinPilot']);
   });
 
   test('shows the Vietnamese empty state', async ({ page }) => {

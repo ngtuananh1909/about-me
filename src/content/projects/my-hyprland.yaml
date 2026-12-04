@@ -10,7 +10,7 @@ stack: [Shell, Hyprland, Waybar, Rofi, Kitty]
 links:
   repo: https://github.com/ngtuananh1909/My-Hyprland
 featured:
-  order: 6
+  order: 7
   size: compact
 approach:
   en:

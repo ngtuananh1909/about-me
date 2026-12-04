@@ -141,17 +141,19 @@ test.describe('optional sections never render empty containers', () => {
   });
 });
 
-test.describe('Smart5 sample content', () => {
-  test('is clearly labelled everywhere and has no repository link', async ({ page }) => {
+test.describe('Smart5 NCKH case study', () => {
+  test('links to NCKH-Ethostech and shows period and sub-repositories', async ({ page }) => {
     await page.goto('/projects/smart5/');
-    await expect(page.getByTestId('sample-banner')).toContainText('Sample content');
-    await expect(page.getByTestId('sample-banner')).toContainText('private');
-    await expect(page.getByRole('link', { name: /Repository/ })).toHaveCount(0);
-    await expect(page.locator('main a[href*="github.com"]')).toHaveCount(0);
-    await expect(page.locator('main')).toContainText('In development');
+    await expect(page.getByTestId('sample-banner')).toHaveCount(0);
+    await expect(page.getByRole('link', { name: /Repository/ })).toHaveAttribute(
+      'href',
+      'https://github.com/NCKH-Ethostech',
+    );
+    await expect(page.locator('main')).toContainText('11/2026 – 05/2027');
+    await expect(page.locator('main')).toContainText('smart5-frontend');
   });
 
-  test('shows the mock sections so the case study layout can be reviewed', async ({ page }) => {
+  test('shows the authored case study sections', async ({ page }) => {
     await page.goto('/projects/smart5/');
     const headings = await sectionHeadings(page);
     expect(headings).toEqual(
@@ -159,14 +161,15 @@ test.describe('Smart5 sample content', () => {
         'Problem',
         'Personal contribution',
         'Technical approach',
-        'Implementation decisions',
+        'Architecture',
       ]),
     );
   });
 
   test('is translated in Vietnamese', async ({ page }) => {
     await page.goto('/vi/projects/smart5/');
-    await expect(page.getByTestId('sample-banner')).toContainText('Nội dung mẫu');
+    await expect(page.locator('main')).toContainText('Sinh viên 5 Tốt');
+    await expect(page.getByTestId('sample-banner')).toHaveCount(0);
   });
 
   test('other projects have no sample banner', async ({ page }) => {
@@ -190,8 +193,6 @@ test.describe('related projects', () => {
 
   test('omits the section when nothing is related', async ({ page }) => {
     await page.goto('/projects/my-hyprland/');
-    await expect(page.locator('#related')).toHaveCount(0);
-    await page.goto('/projects/smart5/');
     await expect(page.locator('#related')).toHaveCount(0);
   });
 
@@ -218,10 +219,10 @@ test.describe('navigation between pages', () => {
     await page.goto('/');
     await page
       .getByTestId('project-card')
-      .filter({ hasText: 'Scrum' })
+      .filter({ hasText: 'Tool-Check-TKB' })
       .getByRole('link', { name: 'Case Study' })
       .click();
-    await expect(page).toHaveURL(/\/projects\/scrum\/$/);
+    await expect(page).toHaveURL(/\/projects\/tool-check-tkb\/$/);
     await page.getByRole('link', { name: 'Back to Projects' }).click();
     await expect(page).toHaveURL(/\/projects\/$/);
   });
@@ -269,9 +270,9 @@ test.describe('SEO and structure', () => {
     );
   });
 
-  test('Smart5 sample content is kept out of search results', async ({ page }) => {
+  test('published case studies are indexed for search engines', async ({ page }) => {
     await page.goto('/projects/smart5/');
-    await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex/);
+    await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
     await page.goto('/projects/finpilot/');
     await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
   });

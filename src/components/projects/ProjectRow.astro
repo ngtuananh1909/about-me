@@ -19,11 +19,13 @@ const { project, locale, filterable = false, headingLevel = 3, revealIndex } = A
 const Heading = `h${headingLevel}` as const;
 const dict = getDictionary(locale);
 const caseStudyHref = localizePath(`/projects/${project.slug}/`, locale);
-const yearLabel = project.updatedAt
-  ? project.updatedAt.slice(0, 4)
-  : project.status
-    ? dict.projects.status[project.status]
-    : dict.projects.kind[project.kind];
+const yearLabel =
+  project.period ??
+  (project.updatedAt
+    ? project.updatedAt.slice(0, 4)
+    : project.status
+      ? dict.projects.status[project.status]
+      : dict.projects.kind[project.kind]);
 const kindLabel = dict.projects.kind[project.kind];
 ---
 

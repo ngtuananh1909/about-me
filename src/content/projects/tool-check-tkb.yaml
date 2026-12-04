@@ -8,8 +8,11 @@ stack: [Python, Google Calendar API, Telegram Bot API, GitHub Actions, pytest, D
 links:
   repo: https://github.com/ngtuananh1909/tool-check-tkb
 featured:
-  order: 2
-  size: medium
+  order: 3
+  size: compact
+period:
+  en: 07/2025 – Present
+  vi: 07/2025 – Hiện tại
 approach:
   en:
     - Google Calendar is the only storage, so there is no separate database to maintain.

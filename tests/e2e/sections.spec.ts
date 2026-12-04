@@ -112,7 +112,7 @@ test.describe('experience', () => {
     await page.goto('/');
     const first = page.locator('#experience ol > li').first();
     await expect(first).toContainText('Full-Stack Developer');
-    await expect(first).toContainText('2026 – Present');
+    await expect(first).toContainText('05/2026 – 09/2026');
     await expect(
       first.getByRole('listitem').filter({ hasText: 'Playwright' }).first(),
     ).toBeVisible();
@@ -142,10 +142,10 @@ test.describe('current focus and Developer Mode', () => {
     const focus = page.getByTestId('current-focus');
     await expect(focus.getByRole('heading', { level: 2 })).toHaveText('Current Focus');
     const links = (await focus.getByRole('link').allTextContents()).map((text) => text.trim());
-    expect(links).toEqual(['FinPilot', 'Tool-Check-TKB']);
-    await expect(focus.getByRole('link', { name: 'FinPilot' })).toHaveAttribute(
+    expect(links).toEqual(['Smart5', 'Tool-Check-TKB']);
+    await expect(focus.getByRole('link', { name: 'Smart5' })).toHaveAttribute(
       'href',
-      '/projects/finpilot/',
+      '/projects/smart5/',
     );
   });
 

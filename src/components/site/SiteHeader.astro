@@ -15,8 +15,10 @@ const { locale, languageHref } = Astro.props;
 const dict = getDictionary(locale);
 
 const isProjects = Astro.url.pathname.includes('/projects');
+const isQr = Astro.url.pathname.includes('/tools/qr');
 const links = [
   { label: dict.nav.projects, href: localizePath('/projects/', locale), active: isProjects },
+  { label: dict.footer.qrTool, href: localizePath('/tools/qr/', locale), active: isQr },
   { label: dict.nav.developerMode, href: localizePath('/desktop/', locale), active: false },
   { label: dict.footer.contact, href: '#contact', active: false },
 ];

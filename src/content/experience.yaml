@@ -7,7 +7,7 @@ swt-tb:
   role:
     en: Full-Stack Developer
     vi: Lập trình viên Full-Stack
-  period: 2026 – Present
+  period: 05/2026 – 09/2026
   type: university-team-project
   summary:
     en: Built a microservices platform with separate Squad, Journey and Administration APIs. Contributed to the TypeScript Next.js web app, the admin dashboard and the API gateway. Integrated automated code review tooling and end-to-end testing workflows with Playwright.
@@ -28,7 +28,7 @@ swt-cmn:
   role:
     en: Backend and Mobile Developer
     vi: Lập trình viên Backend và Mobile
-  period: '2026'
+  period: 09/2026 – 03/2027
   type: university-team-project
   summary:
     en: Developed a multi-service platform with Administration, Sales and Customer APIs in C# ASP.NET. Contributed to a Flutter/Dart mobile app and a TypeScript admin web app. Built API gateway layers for the web and mobile clients and wrote end-to-end test suites with Playwright.
@@ -49,7 +49,7 @@ swt-lpi:
   role:
     en: Full-Stack Developer
     vi: Lập trình viên Full-Stack
-  period: '2026'
+  period: 05/2026 – 07/2026
   type: university-team-project
   summary:
     en: Worked on a TypeScript-first platform with a Next.js web app, an Administration API and an API gateway. Maintained infrastructure documentation and shell-based DevOps scripts in the knowledge base repository.

@@ -54,6 +54,7 @@ export function createProjectSchema<Image extends z.ZodType>(image: () => Image)
       architecture: localizedText.optional(),
       decisions: localizedList.optional(),
       results: localizedList.optional(),
+      period: localizedText.optional(),
       updatedAt: isoDate.optional(),
       sources,
     })

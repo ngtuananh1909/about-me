@@ -9,7 +9,7 @@ stack: [Next.js, TypeScript, Supabase, Zustand]
 links:
   repo: https://github.com/ngtuananh1909/scrum
 featured:
-  order: 3
+  order: 5
   size: compact
 approach:
   en:

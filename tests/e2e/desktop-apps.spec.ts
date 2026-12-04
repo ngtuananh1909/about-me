@@ -14,13 +14,13 @@ test.describe('desktop apps (Projects, My Setup, Hobbies)', () => {
     await expect(hobbiesWindow).toHaveAttribute('data-focused', 'true');
   });
 
-  test('ProjectsApp filters projects and labels Smart5 as Sample content', async ({ page }) => {
+  test('ProjectsApp filters projects including Smart5 under Research', async ({ page }) => {
     await skipBoot(page);
     await page.goto('/desktop/?app=projects');
     const win = page.locator('[data-window="projects"]');
     await expect(win).toBeVisible();
     await expect(win.getByRole('heading', { name: 'FinPilot' })).toBeVisible();
-    await expect(win.getByText('Sample content', { exact: true })).toBeVisible();
+    await expect(win.getByRole('heading', { name: 'Smart5' })).toBeVisible();
 
     await win.getByRole('button', { name: 'Research' }).click();
     await expect(win.getByRole('heading', { name: 'FinPilot' })).toBeHidden();

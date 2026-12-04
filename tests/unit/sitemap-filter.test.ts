@@ -11,7 +11,7 @@ const SITE = 'https://ngtuananh.vercel.app';
 
 describe('findSampleProjectSlugs', () => {
   it('finds exactly the projects marked `sample: true` in the content files', () => {
-    expect(findSampleProjectSlugs(CONTENT)).toEqual(['smart5']);
+    expect(findSampleProjectSlugs(CONTENT)).toEqual([]);
   });
 
   it('is derived from the files, so a new sample project is picked up', () => {
@@ -55,7 +55,8 @@ describe('isSitemapPage', () => {
 describe('sitemapFilter', () => {
   // The built sitemap itself is checked end to end in tests/e2e/seo.spec.ts.
   it('applies the sample list read from the content files', () => {
-    expect(sitemapFilter(`${SITE}/projects/smart5/`)).toBe(false);
+    expect(sitemapFilter(`${SITE}/projects/smart5/`)).toBe(true);
     expect(sitemapFilter(`${SITE}/projects/finpilot/`)).toBe(true);
+    expect(sitemapFilter(`${SITE}/404/`)).toBe(false);
   });
 });

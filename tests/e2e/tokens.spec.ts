@@ -16,7 +16,7 @@ test.describe('design tokens', () => {
   test('primary buttons use the primary and on-primary roles', async ({ page }) => {
     await page.goto('/');
     const button = page.getByRole('link', { name: 'Explore Projects' });
-    await expect(button).toHaveCSS('background-color', 'rgb(192, 50, 50)');
+    await expect(button).toHaveCSS('background-color', 'rgb(181, 43, 43)');
     await expect(button).toHaveCSS('color', 'rgb(255, 255, 255)');
   });
 

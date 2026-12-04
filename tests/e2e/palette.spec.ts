@@ -302,11 +302,11 @@ test.describe('searching and running commands', () => {
     await expect(dialog(page)).toBeVisible();
   });
 
-  test('marks Smart5 as sample content in the results', async ({ page }) => {
+  test('finds Smart5 in the project results', async ({ page }) => {
     await page.goto('/');
     await openWithShortcut(page);
     await input(page).fill('smart5');
-    await expect(dialog(page).getByRole('option')).toContainText('Sample content');
+    await expect(dialog(page).getByRole('option')).toContainText('Smart5');
   });
 });
 

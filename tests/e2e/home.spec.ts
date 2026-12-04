@@ -1,10 +1,11 @@
 import { expect, test, type Page } from '@playwright/test';
 
 const FEATURED = [
-  { title: 'FinPilot', size: 'feature' },
-  { title: 'Tool-Check-TKB', size: 'medium' },
+  { title: 'Smart5', size: 'feature' },
+  { title: 'Deadline Slayer', size: 'medium' },
+  { title: 'Tool-Check-TKB', size: 'compact' },
+  { title: 'FinPilot', size: 'compact' },
   { title: 'Scrum', size: 'compact' },
-  { title: 'Deadline Slayer', size: 'compact' },
   { title: 'FormFilled', size: 'compact' },
   { title: 'My-Hyprland', size: 'compact' },
 ] as const;
@@ -68,11 +69,11 @@ test.describe('featured projects', () => {
     expect(titles.map((t) => t.trim())).toEqual(FEATURED.slice(0, 3).map((item) => item.title));
   });
 
-  test('the first row is FinPilot with MoMo Tech Contest 2026 context', async ({ page }) => {
+  test('the first row is Smart5 (NCKH-Ethostech)', async ({ page }) => {
     await page.goto('/');
     const first = cards(page).first();
-    await expect(first).toHaveAttribute('data-slug', 'finpilot');
-    await expect(first).toContainText('MoMo Tech Contest 2026');
+    await expect(first).toHaveAttribute('data-slug', 'smart5');
+    await expect(first).toContainText('11/2026 – 05/2027');
   });
 
   test('lays out the featured works as stacked horizontal rows on a 1280px screen', async ({
@@ -147,15 +148,20 @@ test.describe('featured projects', () => {
     page,
   }) => {
     await page.goto('/');
-    const finpilot = cards(page).filter({ hasText: 'FinPilot' });
-    await expect(finpilot.getByRole('link', { name: /Repository/ })).toHaveAttribute(
+    const smart5 = cards(page).filter({ hasText: 'Smart5' });
+    await expect(smart5.getByRole('link', { name: /Repository/ })).toHaveAttribute(
       'href',
-      'https://github.com/ngtuananh1909/FinPilot',
+      'https://github.com/NCKH-Ethostech',
     );
-    await expect(finpilot.getByRole('link', { name: /Live demo/ })).toHaveCount(0);
-    await expect(finpilot.getByRole('link', { name: 'Case Study' })).toHaveAttribute(
+    await expect(smart5.getByRole('link', { name: 'Case Study' })).toHaveAttribute(
       'href',
-      '/projects/finpilot/',
+      '/projects/smart5/',
+    );
+
+    const slayer = cards(page).filter({ hasText: 'Deadline Slayer' });
+    await expect(slayer.getByRole('link', { name: /Live demo/ })).toHaveAttribute(
+      'href',
+      'https://deadlineslayer.vercel.app/',
     );
 
     const tkb = cards(page).filter({ hasText: 'Tool-Check-TKB' });
@@ -163,11 +169,7 @@ test.describe('featured projects', () => {
       'href',
       'https://github.com/ngtuananh1909/tool-check-tkb',
     );
-
-    const scrum = cards(page)
-      .filter({ hasText: /^Scrum|Scrum/ })
-      .first();
-    await expect(scrum.getByRole('link', { name: /Live demo/ })).toHaveCount(0);
+    await expect(tkb.getByRole('link', { name: /Live demo/ })).toHaveCount(0);
   });
 
   test('all external links are safe', async ({ page }) => {
@@ -193,7 +195,8 @@ test.describe('featured projects', () => {
 
   test('shows status and context tags from the data only', async ({ page }) => {
     await page.goto('/');
-    await expect(cards(page).first()).toContainText('Competition');
+    await expect(cards(page).first()).toContainText('Academic');
+    await expect(cards(page).filter({ hasText: 'Deadline Slayer' })).toContainText('Team');
     await expect(cards(page).filter({ hasText: 'Tool-Check-TKB' })).toContainText('Personal');
     // No project has a verified status, so none may claim "Live".
     await expect(cards(page).getByText('Live', { exact: true })).toHaveCount(0);
@@ -216,16 +219,16 @@ test.describe('Vietnamese home', () => {
     );
     await expect(page.locator('#about').getByRole('link', { name: 'Xem dự án' })).toBeVisible();
     await expect(page.locator('#projects-heading')).toHaveText('Dự án nổi bật');
-    await expect(cards(page).first()).toContainText('trợ lý ra quyết định tài chính');
+    await expect(cards(page).first()).toContainText('Sinh viên 5 Tốt');
     await expect(cards(page).first().getByRole('link', { name: 'Chi tiết dự án' })).toHaveAttribute(
       'href',
-      '/vi/projects/finpilot/',
+      '/vi/projects/smart5/',
     );
     await expect(page.getByRole('link', { name: 'Xem tất cả dự án' })).toHaveAttribute(
       'href',
       '/vi/projects/',
     );
-    await expect(cards(page).first()).toContainText('Cuộc thi');
+    await expect(cards(page).first()).toContainText('Học thuật');
   });
 
   test('keeps the same three featured projects in the same order', async ({ page }) => {

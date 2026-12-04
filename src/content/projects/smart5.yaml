@@ -1,31 +1,40 @@
-# Smart5 lives in a private repository, so this entry is MOCK CONTENT requested by the owner.
-# Every sentence is generic on purpose: it shows how a case study looks without claiming any real
-# technology, contribution or result. The UI shows a "Sample content" badge while `sample: true`.
-# To publish real details: replace the text, delete `sample: true`, and remove the CONTENT-TODO item.
+# Smart5 — University-level Scientific Research (NCKH cấp trường) under github.com/NCKH-Ethostech.
 title: Smart5
 summary:
-  en: Sample content. A placeholder summary for Smart5, a private research project. Real details will replace this text.
-  vi: Nội dung mẫu. Phần tóm tắt tạm thời cho Smart5, một dự án nghiên cứu riêng tư. Thông tin thật sẽ thay thế đoạn này.
+  en: AI-Powered Five-Good Student Evaluation System — a university-level scientific research project (NCKH) built by a 3-member team under NCKH-Ethostech.
+  vi: Hệ thống đánh giá Sinh viên 5 Tốt ứng dụng AI — đề tài nghiên cứu khoa học (NCKH) cấp trường do nhóm 3 thành viên phát triển tại NCKH-Ethostech.
 kind: research
+context: academic
 status: in-development
-sample: true
+sample: false
+stack: [TypeScript, Python, FastAPI, Traefik, AI Services]
+links:
+  repo: https://github.com/NCKH-Ethostech
+featured:
+  order: 1
+  size: feature
+period:
+  en: 11/2026 – 05/2027 · Team (3)
+  vi: 11/2026 – 05/2027 · Nhóm (3)
 problem:
-  en: Sample content. This section will describe the research question the project explores and why it matters.
-  vi: Nội dung mẫu. Mục này sẽ mô tả câu hỏi nghiên cứu mà dự án tìm hiểu và lý do nó quan trọng.
+  en: Evaluating Five-Good Student criteria involves heterogeneous evidence, manual cross-checking, and inconsistent scoring across student cohorts.
+  vi: Đánh giá tiêu chí Sinh viên 5 Tốt đòi hỏi xử lý nhiều loại minh chứng rời rạc, đối chiếu thủ công và dễ thiếu nhất quán giữa các đợt xét duyệt.
 contribution:
-  en: Sample content. This section will describe what I personally designed, built and decided.
-  vi: Nội dung mẫu. Mục này sẽ mô tả những gì mình trực tiếp thiết kế, xây dựng và quyết định.
+  en: Co-architected the multi-repository organization (NCKH-Ethostech), frontend SPA, FastAPI backend services, Traefik local gateway, and AI-assisted evaluation workflows across a 3-person research team.
+  vi: Tham gia thiết kế kiến trúc đa repository (NCKH-Ethostech), giao diện SPA TypeScript, dịch vụ backend FastAPI, gateway điều phối bằng Traefik và luồng đánh giá có hỗ trợ AI trong nhóm nghiên cứu 3 thành viên.
 approach:
   en:
-    - Sample content. Outline the method or system design here.
-    - Sample content. List the main components and how they fit together.
+    - Split into 7 dedicated repositories under NCKH-Ethostech for frontend, backend, AI, gateway, knowledge base, docs, and skills.
+    - TypeScript SPA frontend paired with Python FastAPI backend and AI evaluation services.
+    - Traefik gateway and local orchestration for unified service routing.
   vi:
-    - Nội dung mẫu. Phác thảo phương pháp hoặc thiết kế hệ thống tại đây.
-    - Nội dung mẫu. Liệt kê các thành phần chính và cách chúng kết nối với nhau.
-decisions:
-  en:
-    - Sample content. Record one important technical decision and the reason behind it.
-  vi:
-    - Nội dung mẫu. Ghi lại một quyết định kỹ thuật quan trọng và lý do đằng sau.
+    - Tổ chức thành 7 repository chuyên biệt thuộc NCKH-Ethostech cho frontend, backend, AI, gateway, knowledge base, tài liệu và skills.
+    - Giao diện SPA bằng TypeScript kết hợp backend Python FastAPI và dịch vụ đánh giá AI.
+    - Sử dụng Traefik gateway và công cụ điều phối cục bộ để định tuyến thống nhất các dịch vụ.
+architecture:
+  en: 'Private sub-repositories under NCKH-Ethostech: smart5-frontend (TypeScript SPA), smart5-backend (FastAPI), smart5-ai, smart5-gateway (Traefik & local orchestration), smart5-kb, smart5-docs, and Smart5-Skill.'
+  vi: 'Các sub-repository riêng tư thuộc NCKH-Ethostech: smart5-frontend (SPA TypeScript), smart5-backend (FastAPI), smart5-ai, smart5-gateway (Traefik & điều phối cục bộ), smart5-kb, smart5-docs và Smart5-Skill.'
+updatedAt: '2026-12-04'
 sources:
-  - Owner instruction on 2026-11-25 - Smart5 is a private repository; write mock data and publish no repository link
+  - Owner confirmation on 2026-12-04 (NCKH cấp trường, 11/2026 – 05/2027, team 3 người, github.com/NCKH-Ethostech)
+  - GitHub CLI repo list of NCKH-Ethostech on 2026-12-04 (7 private sub-repositories)

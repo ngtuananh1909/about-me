@@ -8,7 +8,7 @@ stack: [Python, Playwright, OpenAI-compatible APIs]
 links:
   repo: https://github.com/ngtuananh1909/form-filled
 featured:
-  order: 5
+  order: 6
   size: compact
 approach:
   en:

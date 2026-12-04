@@ -26,10 +26,11 @@ const projects = readProjectFiles();
 const bySlug = new Map(projects.map((project) => [project.slug, project]));
 
 const FEATURED_ORDER = [
-  'finpilot',
-  'tool-check-tkb',
-  'scrum',
+  'smart5',
   'deadline-slayer',
+  'tool-check-tkb',
+  'finpilot',
+  'scrum',
   'form-filled',
   'my-hyprland',
 ];
@@ -37,7 +38,7 @@ const FEATURED_ORDER = [
 describe('projects', () => {
   it('contains the eight migrated projects', () => {
     expect(projects.map((project) => project.slug)).toEqual(
-      [...FEATURED_ORDER, 'billy-portfolio', 'smart5'].sort(),
+      [...FEATURED_ORDER, 'billy-portfolio'].sort(),
     );
   });
 
@@ -49,7 +50,7 @@ describe('projects', () => {
     },
   );
 
-  it('orders featured projects 1 to 6 with exactly one feature card', () => {
+  it('orders featured projects 1 to 7 with exactly one feature card', () => {
     const featured = projects
       .map((project) => ({
         slug: project.slug,
@@ -58,27 +59,27 @@ describe('projects', () => {
       .filter((entry) => entry.featured)
       .sort((a, b) => a.featured!.order - b.featured!.order);
     expect(featured.map((entry) => entry.slug)).toEqual(FEATURED_ORDER);
-    expect(featured.map((entry) => entry.featured!.order)).toEqual([1, 2, 3, 4, 5, 6]);
+    expect(featured.map((entry) => entry.featured!.order)).toEqual([1, 2, 3, 4, 5, 6, 7]);
     expect(featured.filter((entry) => entry.featured!.size === 'feature')).toHaveLength(1);
     expect(featured[0].featured!.size).toBe('feature');
   });
 
-  it('keeps Smart5 as labelled sample content with no repository link', () => {
+  it('keeps Smart5 as a published NCKH-Ethostech research project', () => {
     const smart5 = bySlug.get('smart5')!.data as {
       sample?: boolean;
       status?: string;
       links?: Record<string, string>;
       featured?: unknown;
     };
-    expect(smart5.sample).toBe(true);
+    expect(smart5.sample).toBe(false);
     expect(smart5.status).toBe('in-development');
-    expect(smart5.links?.repo).toBeUndefined();
-    expect(smart5.featured).toBeUndefined();
+    expect(smart5.links?.repo).toBe('https://github.com/NCKH-Ethostech');
+    expect(smart5.featured).toBeDefined();
   });
 
-  it('marks only Smart5 as sample content', () => {
+  it('marks no projects as sample content', () => {
     const samples = projects.filter((project) => project.data.sample === true);
-    expect(samples.map((project) => project.slug)).toEqual(['smart5']);
+    expect(samples).toEqual([]);
   });
 
   it('never invents metrics or outcomes for projects without verified results', () => {

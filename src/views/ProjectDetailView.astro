@@ -44,11 +44,12 @@ const buttonClass =
       </h1>
       <div class="flex flex-wrap items-center gap-gutter-sm">
         <span class="inline-flex items-center rounded-full bg-primary px-3 py-0.5 font-mono text-label-md font-bold text-on-primary">
-          {project.updatedAt
-            ? project.updatedAt.slice(0, 4)
-            : project.status
-              ? text.status[project.status]
-              : text.kind[project.kind]}
+          {project.period ??
+            (project.updatedAt
+              ? project.updatedAt.slice(0, 4)
+              : project.status
+                ? text.status[project.status]
+                : text.kind[project.kind])}
         </span>
         <span class="text-body-md text-on-surface-variant">{text.kind[project.kind]}</span>
         {project.context && (

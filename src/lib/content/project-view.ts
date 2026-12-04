@@ -23,6 +23,7 @@ export function toProjectView(slug: string, data: ProjectData, locale: Locale): 
     featured: data.featured ? { ...data.featured } : undefined,
     cover: data.cover,
     coverAlt: data.cover && data.coverAlt ? data.coverAlt[locale] : undefined,
+    period: data.period?.[locale],
     updatedAt: data.updatedAt,
   };
 }

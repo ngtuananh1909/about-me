@@ -21,6 +21,8 @@ export interface ProjectView {
   featured?: { order: number; size: FeaturedSize };
   cover?: ImageMetadata;
   coverAlt?: string;
+  /** Display period such as "11/2026 – 05/2027" or "07/2025 – Present". */
+  period?: string;
   /** ISO date (YYYY-MM-DD) of the last meaningful change, used for "current focus". */
   updatedAt?: string;
 }

@@ -9,8 +9,11 @@ links:
   repo: https://github.com/ngtuananh1909/Vibe-Quest-Rpg
   demo: https://deadlineslayer.vercel.app/
 featured:
-  order: 4
-  size: compact
+  order: 2
+  size: medium
+period:
+  en: 02/2026 – 04/2026 · Team (2)
+  vi: 02/2026 – 04/2026 · Nhóm (2)
 approach:
   en:
     - A RAG-based quiz, boss combat, Study Syndicate bingo rooms and a leaderboard.

@@ -23,16 +23,9 @@ test.describe('sitemap', () => {
   });
 
   // Review 1, I-3. A page marked noindex must not be submitted in the sitemap.
-  test('lists no page that is marked noindex, and the sample pages really are noindex', async ({
-    request,
-  }) => {
-    for (const path of ['/projects/smart5/', '/vi/projects/smart5/']) {
-      const html = await (await request.get(path)).text();
-      expect(html, `${path} should be noindex`).toMatch(NOINDEX);
-    }
-
+  test('lists no page that is marked noindex and includes Smart5', async ({ request }) => {
     const paths = await sitemapPaths(request);
-    expect(paths.filter((path) => path.includes('smart5'))).toEqual([]);
+    expect(paths).toContain('/projects/smart5/');
     for (const path of paths) {
       const html = await (await request.get(path)).text();
       expect(html, `${path} is in the sitemap but marked noindex`).not.toMatch(NOINDEX);

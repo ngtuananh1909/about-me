@@ -4,24 +4,15 @@ interface Props {
   class?: string;
 }
 
-const { size = 28, class: className } = Astro.props;
+const { class: className } = Astro.props;
 ---
 
-<svg
-  width={size}
-  height={size}
-  viewBox="0 0 28 28"
-  fill="none"
+<span
   aria-hidden="true"
-  focusable="false"
-  class:list={['text-arch-blue', className]}
+  class:list={[
+    'inline-flex size-7 shrink-0 items-center justify-center rounded-md bg-primary font-mono text-label-md font-bold tracking-tight text-on-primary',
+    className,
+  ]}
 >
-  <rect width="28" height="28" rx="6" fill="currentColor" fill-opacity="0.14"></rect>
-  <path
-    d="M6 20V8L12 17V8M16 8H22M19 8V20M14 20L18.5 8L23 20"
-    stroke="currentColor"
-    stroke-width="1.8"
-    stroke-linecap="round"
-    stroke-linejoin="round"
-  ></path>
-</svg>
+  &gt;_
+</span>

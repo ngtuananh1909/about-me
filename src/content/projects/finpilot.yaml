@@ -8,8 +8,8 @@ stack: [Next.js, React, TypeScript, Tailwind CSS, Supabase, Zod, Vitest, Playwri
 links:
   repo: https://github.com/ngtuananh1909/FinPilot
 featured:
-  order: 1
-  size: feature
+  order: 4
+  size: compact
 approach:
   en:
     - Guest demo with three synthetic personas, so the app can be explored without real financial data.

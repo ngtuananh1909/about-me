@@ -64,6 +64,6 @@ describe('theme parity', () => {
   it('keeps the Arch brand colours from the design system', () => {
     const light = readTokenBlock(':root');
     expect(light.get('arch-blue')?.toLowerCase()).toBe('#1793d1');
-    expect(light.get('primary')?.toLowerCase()).toBe('#c03232');
+    expect(light.get('primary')?.toLowerCase()).toBe('#b52b2b');
   });
 });

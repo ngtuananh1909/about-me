@@ -207,7 +207,7 @@ test.describe('header and footer', () => {
     const header = page.getByRole('banner');
     await expect(header).toHaveCSS('position', 'sticky');
     const nav = page.getByRole('navigation', { name: 'Primary' });
-    for (const label of ['Projects', 'Developer Mode', 'Contact']) {
+    for (const label of ['Projects', 'QR generator', 'Developer Mode', 'Contact']) {
       await expect(nav.getByRole('link', { name: label })).toBeVisible();
     }
   });
