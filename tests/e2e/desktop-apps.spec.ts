@@ -27,14 +27,16 @@ test.describe('desktop apps (Projects, My Setup, Hobbies)', () => {
     await expect(win.getByRole('heading', { name: 'Smart5' })).toBeVisible();
   });
 
-  test('SetupApp and HobbiesApp show verified content and labelled placeholders', async ({
+  test('SetupApp and HobbiesApp show verified content and real desktop screenshot', async ({
     page,
   }) => {
     await skipBoot(page);
     await page.goto('/desktop/?app=setup');
     const setupWin = page.locator('[data-window="setup"]');
     await expect(setupWin.getByText('Arch Linux', { exact: true })).toBeVisible();
-    await expect(setupWin.getByText(/placeholder/i)).toBeVisible();
+    await expect(
+      setupWin.getByRole('img', { name: /Arch Linux and Hyprland desktop screenshot/i }),
+    ).toBeVisible();
 
     await page.locator('[data-dock-app="hobbies"]').click();
     const hobbiesWin = page.locator('[data-window="hobbies"]');
@@ -55,6 +57,7 @@ test.describe('desktop apps (Projects, My Setup, Hobbies)', () => {
         for (const app of ['projects', 'stats', 'setup', 'hobbies']) {
           await page.goto(`${base}?app=${app}`);
           await expect(page.locator(`[data-window="${app}"]`)).toBeVisible();
+          await expect(page.locator(`[data-window="${app}"]`)).toHaveCSS('opacity', '1');
           const results = await new AxeBuilder({ page }).withTags(TAGS).analyze();
           expect(results.violations).toEqual([]);
         }

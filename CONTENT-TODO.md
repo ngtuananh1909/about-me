@@ -48,15 +48,12 @@ Items are grouped by what you need to provide. `[x]` marks items already settled
 - [ ] **Wuthering Waves** (PLACEHOLDER). Listed with no image or description yet.
   - Expected asset: `src/assets/hobbies/wuthering-waves.jpg`.
   - Edit: `src/content/portfolio.json` -> `hobbies.wuthering-waves`.
-- [ ] **Anime list and avatar** (PLACEHOLDER). The Welcome window and mobile launcher show `"Anime avatar placeholder"`.
-  - Expected asset: `src/assets/profile/anime-avatar.png` (see [docs/image-guide.md](docs/image-guide.md)).
-  - Edit: add `animeAvatar` under `profile.main` in `src/content/portfolio.json`.
+- [x] **Anime avatar** (VERIFIED). Added `src/assets/profile/anime-avatar.jpg` under `profile.main.animeAvatar` in `src/content/portfolio.json`.
 
 ## Setup (Developer Mode)
 
 - [ ] **Hardware specs** (OUTDATED). Shows only verified setup (`Arch Linux`, `Hyprland`, `Kitty`, `zsh / fish`, `VS Code`). Add CPU, RAM, and GPU under `profile.main.setup.hardware` in `src/content/portfolio.json` only if you want them shown.
-- [ ] **Desktop screenshot & Wallpaper** (PLACEHOLDER). My Setup shows a labelled placeholder, and `/desktop/` uses `public/wallpapers/arch-abstract-*.svg`.
-  - See [docs/image-guide.md](docs/image-guide.md) for exact file paths and naming.
+- [x] **Desktop screenshot & Wallpaper** (VERIFIED). Added `src/assets/setup/desktop.png` (`profile.main.setup.screenshot`) and `public/wallpapers/wallpaper-{light,dark}.png` in `src/styles/global.css`.
 
 ## Privacy review
 

@@ -38,13 +38,23 @@
         "shell": "zsh / fish",
         "editor": "VS Code",
         "dotfilesRepo": "https://github.com/ngtuananh1909/My-Hyprland",
-        "dotfilesProject": "my-hyprland"
+        "dotfilesProject": "my-hyprland",
+        "screenshot": "../assets/setup/desktop.png",
+        "screenshotAlt": {
+          "en": "Arch Linux and Hyprland desktop screenshot",
+          "vi": "Ảnh chụp màn hình Arch Linux và Hyprland"
+        }
       },
       "sources": [
         "GitHub profile README (ngtuananh1909/ngtuananh1909) for roles, education, setup, LeetCode and email",
         "legacy/index.html for Discord, Facebook, Gravatar and Ko-fi links",
         "Stitch professional_homepage_desktop for the intro sentence (owner to review, see CONTENT-TODO.md)"
-      ]
+      ],
+      "animeAvatar": "../assets/profile/anime-avatar.jpg",
+      "animeAvatarAlt": {
+        "en": "Anime avatar of Billy",
+        "vi": "Ảnh đại diện anime của Billy"
+      }
     }
   },
   "projects": {

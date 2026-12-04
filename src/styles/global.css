@@ -314,12 +314,12 @@ html[data-variant='desktop'] {
 /* The Developer Mode background: an abstract wallpaper of my own design (public/wallpapers). */
 .desktop-wallpaper {
   background-color: var(--surface);
-  background-image: url('/wallpapers/arch-abstract-light.svg');
+  background-image: url('/wallpapers/wallpaper-light.png');
   background-size: cover;
   background-position: center;
 }
 .dark .desktop-wallpaper {
-  background-image: url('/wallpapers/arch-abstract-dark.svg');
+  background-image: url('/wallpapers/wallpaper-dark.png');
 }
 
 @utility transition-state {

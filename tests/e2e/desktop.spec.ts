@@ -143,13 +143,10 @@ test.describe('opening apps', () => {
     await expect(win(page, 'qr-gen')).toHaveAttribute('data-focused', 'true');
   });
 
-  test('the Welcome window shows a labelled avatar placeholder, not an invented image', async ({
-    page,
-  }) => {
+  test('the Welcome window shows the real anime avatar image', async ({ page }) => {
     await open(page);
     const welcome = win(page, 'welcome.md');
-    await expect(welcome.getByText('Anime avatar placeholder')).toBeVisible();
-    await expect(welcome.locator('img')).toHaveCount(0);
+    await expect(welcome.getByRole('img', { name: 'Anime avatar of Billy' })).toBeVisible();
   });
 
   test('opening an app that is already open raises it and does not open a second window', async ({
@@ -336,16 +333,16 @@ test.describe('the status bar', () => {
       .locator('.desktop-wallpaper')
       .first()
       .evaluate((element) => getComputedStyle(element).backgroundImage);
-    expect(dark).toContain('arch-abstract-dark.svg');
+    expect(dark).toContain('wallpaper-dark.png');
     await page.emulateMedia({ colorScheme: 'light' });
     await page.evaluate(() => document.documentElement.classList.remove('dark'));
     const light = await page
       .locator('.desktop-wallpaper')
       .first()
       .evaluate((element) => getComputedStyle(element).backgroundImage);
-    expect(light).toContain('arch-abstract-light.svg');
+    expect(light).toContain('wallpaper-light.png');
     for (const name of ['dark', 'light']) {
-      const response = await page.request.get(`/wallpapers/arch-abstract-${name}.svg`);
+      const response = await page.request.get(`/wallpapers/wallpaper-${name}.png`);
       expect(response.status()).toBe(200);
     }
   });
@@ -443,25 +440,15 @@ test.describe('the window area', () => {
 // Found in screenshots, not by an assertion: Vietnamese labels are longer than English ones.
 test.describe('text fits its box in both languages', () => {
   for (const path of ['/desktop/', '/vi/desktop/']) {
-    test(`${path}: the avatar placeholder shows its whole label`, async ({ page }) => {
+    test(`${path}: the anime avatar image loads cleanly`, async ({ page }) => {
       await open(page, path);
-      const placeholder = page
-        .locator('[data-window="welcome"]')
-        .locator('[data-avatar-placeholder]');
-      await expect(placeholder).toBeVisible();
-      const fit = await placeholder.evaluate((element) => ({
-        clippedHeight: element.scrollHeight - element.clientHeight,
-        clippedWidth: element.scrollWidth - element.clientWidth,
-        // Every line of text must lie inside the box, not stick out above or below it.
-        textOutside: (() => {
-          const range = document.createRange();
-          range.selectNodeContents(element.querySelector('span')!);
-          const text = range.getBoundingClientRect();
-          const box = element.getBoundingClientRect();
-          return text.top < box.top - 0.5 || text.bottom > box.bottom + 0.5;
-        })(),
-      }));
-      expect(fit).toEqual({ clippedHeight: 0, clippedWidth: 0, textOutside: false });
+      const img = page.locator('[data-window="welcome"] img');
+      await expect(img).toBeVisible();
+      const loaded = await img.evaluate(
+        (element) =>
+          element instanceof HTMLImageElement && element.complete && element.naturalWidth > 0,
+      );
+      expect(loaded).toBe(true);
     });
 
     test(`${path}: theme menu labels stay on one line`, async ({ page }) => {
