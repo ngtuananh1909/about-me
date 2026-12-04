@@ -1,5 +1,6 @@
 ---
 import { getDictionary, localizePath, type Locale } from '../../i18n';
+import { buildContactLinks } from '../../lib/content/contacts';
 import { getProfile } from '../../lib/content/queries';
 import ExternalLink from '../ui/ExternalLink.astro';
 
@@ -10,37 +11,26 @@ interface Props {
 const { locale } = Astro.props;
 const dict = getDictionary(locale).footer;
 const profile = await getProfile(locale);
-const { links } = profile;
-
-// Only links the owner has provided are shown, so a missing LinkedIn or resume leaves no gap.
-const contacts = [
-  { label: dict.email, href: links.email },
-  { label: dict.github, href: links.github },
-  links.leetcode && { label: dict.leetcode, href: links.leetcode },
-  links.linkedin && { label: dict.linkedin, href: links.linkedin },
-  links.discord && { label: dict.discord, href: links.discord },
-  links.facebook && { label: dict.facebook, href: links.facebook },
-  links.gravatar && { label: dict.gravatar, href: links.gravatar },
-  links.kofi && { label: dict.kofi, href: links.kofi },
-].filter((item): item is { label: string; href: string } => Boolean(item));
+const contacts = buildContactLinks(profile.links, dict);
 
 const linkClass =
-  'min-h-11 items-center px-gutter-xs text-label-md text-on-surface-variant hover:text-primary lg:min-h-0';
+  'inline-flex min-h-11 items-center gap-1.5 rounded-control border border-outline-variant bg-surface-container-low px-3.5 py-1.5 text-label-md font-medium text-on-surface transition-colors hover:border-primary hover:text-primary lg:min-h-9';
 ---
 
 <footer
   id="contact"
-  class="mx-auto flex w-full max-w-5xl flex-col items-center gap-gutter-md px-gutter-md pb-gutter-xl pt-gutter-xl text-center md:px-page-margin"
+  class="mx-auto flex w-full max-w-5xl flex-col items-center gap-gutter-md border-t border-outline-variant px-gutter-md pb-24 pt-gutter-xl text-center md:px-page-margin"
 >
+  <h2 class="font-display text-title-sm font-semibold text-on-surface">{dict.contact}</h2>
   <nav aria-label={dict.contact}>
-    <ul class="flex flex-wrap items-center justify-center gap-x-gutter-lg gap-y-gutter-xs">
+    <ul class="flex flex-wrap items-center justify-center gap-gutter-sm">
       {contacts.map((contact) => (
         <li>
           <ExternalLink href={contact.href} label={contact.label} icon={false} class={linkClass} />
         </li>
       ))}
       <li>
-        <a href={localizePath('/tools/qr/', locale)} class:list={['inline-flex', linkClass]}>
+        <a href={localizePath('/tools/qr/', locale)} class={linkClass}>
           {dict.qrTool}
         </a>
       </li>

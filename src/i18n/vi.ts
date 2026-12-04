@@ -534,6 +534,12 @@ export const vi: Dictionary = {
   },
   footer: {
     contact: 'Liên hệ',
+    quickContact: 'Liên hệ nhanh',
+    quickContactHint: 'Nhắn trực tiếp hoặc mở các kênh bên dưới.',
+    openContact: 'Mở bảng liên hệ',
+    closeContact: 'Đóng bảng liên hệ',
+    copyEmail: 'Chép',
+    emailCopied: 'Đã chép',
     builtWith: 'Portfolio kỹ thuật tĩnh xây dựng bằng Astro, React, TypeScript và Tailwind CSS.',
     email: 'Email',
     github: 'GitHub',

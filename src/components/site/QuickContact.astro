@@ -1,0 +1,126 @@
+---
+import { getDictionary, localizePath, type Locale } from '../../i18n';
+import { buildContactLinks } from '../../lib/content/contacts';
+import { getProfile } from '../../lib/content/queries';
+import Icon from '../ui/Icon.astro';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const dict = getDictionary(locale);
+const profile = await getProfile(locale);
+const contacts = buildContactLinks(profile.links, dict.footer);
+const emailAddress = profile.links.email.replace(/^mailto:/, '');
+const quickShortcuts = contacts.filter((item) => item.key === 'email' || item.key === 'github');
+---
+
+<aside
+  data-quick-contact
+  aria-label={dict.footer.quickContact}
+  class="fixed bottom-4 right-4 z-30 flex flex-col items-end gap-2 print:hidden"
+>
+  <div
+    id="quick-contact-popover"
+    data-quick-contact-popover
+    role="region"
+    aria-label={dict.footer.quickContact}
+    hidden
+    class="w-[min(21rem,calc(100vw-2rem))] rounded-lg border border-outline-variant bg-surface-container-lowest p-4 shadow-xl"
+  >
+    <div class="flex items-start justify-between gap-2">
+      <div>
+        <p class="font-display text-title-sm font-semibold text-on-surface">
+          {dict.footer.quickContact}
+        </p>
+        <p class="text-body-sm text-on-surface-variant">{dict.footer.quickContactHint}</p>
+      </div>
+      <button
+        type="button"
+        data-quick-contact-close
+        aria-label={dict.footer.closeContact}
+        class="inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-control text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface"
+      >
+        <Icon name="close" size={18} />
+      </button>
+    </div>
+
+    <div class="mt-3 flex items-center justify-between gap-2 rounded-control border border-outline-variant bg-surface-container-low px-3 py-2">
+      <span class="truncate font-mono text-body-sm text-on-surface">{emailAddress}</span>
+      <button
+        type="button"
+        data-copy-email={emailAddress}
+        data-copy-label={dict.footer.copyEmail}
+        data-copied-label={dict.footer.emailCopied}
+        class="inline-flex min-h-9 shrink-0 items-center gap-1.5 rounded-control border border-outline-variant bg-surface-container-lowest px-2.5 py-1 text-label-sm font-medium text-on-surface hover:border-primary hover:text-primary"
+      >
+        <Icon name="copy" size={14} />
+        <span data-copy-email-text>{dict.footer.copyEmail}</span>
+      </button>
+    </div>
+
+    <ul class="mt-3 grid grid-cols-2 gap-2">
+      {contacts.map((contact) => {
+        const isMail = contact.href.startsWith('mailto:');
+        return (
+          <li>
+            <a
+              href={contact.href}
+              target={isMail ? undefined : '_blank'}
+              rel={isMail ? undefined : 'noopener noreferrer'}
+              class="inline-flex min-h-11 w-full items-center justify-between gap-1.5 rounded-control border border-outline-variant bg-surface-container-low px-3 py-2 text-label-md font-medium text-on-surface transition-colors hover:border-primary hover:text-primary"
+            >
+              <span class="truncate">{contact.label}</span>
+              {!isMail && (
+                <>
+                  <Icon name="arrow-up-right" size={14} class="shrink-0 text-on-surface-variant" />
+                  <span class="sr-only"> {dict.common.opensInNewTab}</span>
+                </>
+              )}
+            </a>
+          </li>
+        );
+      })}
+      <li class="col-span-2">
+        <a
+          href={localizePath('/tools/qr/', locale)}
+          class="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-control border border-outline-variant bg-surface-container-low px-3 py-2 text-label-md font-medium text-on-surface transition-colors hover:border-primary hover:text-primary"
+        >
+          <Icon name="qr-code" size={16} />
+          <span>{dict.footer.qrTool}</span>
+        </a>
+      </li>
+    </ul>
+  </div>
+
+  <div class="glass flex items-center gap-1 rounded-full p-1.5 shadow-lg">
+    {quickShortcuts.map((shortcut) => {
+      const isMail = shortcut.href.startsWith('mailto:');
+      return (
+        <a
+          href={shortcut.href}
+          target={isMail ? undefined : '_blank'}
+          rel={isMail ? undefined : 'noopener noreferrer'}
+          aria-label={shortcut.label}
+          title={shortcut.label}
+          class="hidden min-h-11 min-w-11 items-center justify-center rounded-full text-on-surface transition-colors hover:bg-surface-container-high hover:text-primary sm:inline-flex"
+        >
+          <Icon name={shortcut.key === 'email' ? 'mail' : 'github'} size={18} />
+          {!isMail && <span class="sr-only"> {dict.common.opensInNewTab}</span>}
+        </a>
+      );
+    })}
+    <button
+      type="button"
+      data-quick-contact-toggle
+      aria-expanded="false"
+      aria-controls="quick-contact-popover"
+      aria-label={dict.footer.openContact}
+      class="inline-flex min-h-11 items-center gap-2 rounded-full bg-primary px-4 py-2 text-label-md font-semibold text-on-primary shadow-sm transition-transform hover:opacity-95 active:scale-[0.98]"
+    >
+      <Icon name="mail" size={16} />
+      <span>{dict.footer.contact}</span>
+    </button>
+  </div>
+</aside>

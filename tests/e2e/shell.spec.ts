@@ -346,4 +346,33 @@ test.describe('SEO head', () => {
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', `${SITE}/vi/`);
     await expect(page.locator('meta[property="og:locale"]')).toHaveAttribute('content', 'vi_VN');
   });
+
+  test('quick contact floating dock is immediately visible and opens its popup', async ({
+    page,
+  }) => {
+    await page.goto('/');
+    const dock = page.locator('[data-quick-contact]');
+    const toggle = dock.locator('[data-quick-contact-toggle]');
+    const popover = dock.locator('[data-quick-contact-popover]');
+
+    await expect(toggle).toBeVisible();
+    await expect(toggle).toBeInViewport();
+    await expect(popover).toBeHidden();
+
+    await toggle.click();
+    await expect(popover).toBeVisible();
+    await expect(popover.getByRole('link', { name: 'Email' })).toHaveAttribute(
+      'href',
+      'mailto:nta1909k7@gmail.com',
+    );
+    await expect(popover.getByRole('link', { name: /^LinkedIn/ })).toHaveAttribute(
+      'href',
+      'https://www.linkedin.com/in/billytuanh/',
+    );
+    await expect(popover.getByRole('link', { name: 'QR generator' })).toBeVisible();
+
+    await page.keyboard.press('Escape');
+    await expect(popover).toBeHidden();
+    await expect(toggle).toBeFocused();
+  });
 });

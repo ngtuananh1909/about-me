@@ -534,6 +534,12 @@ export const en = {
   },
   footer: {
     contact: 'Contact',
+    quickContact: 'Quick Contact',
+    quickContactHint: 'Reach out directly or open any profile below.',
+    openContact: 'Open contact menu',
+    closeContact: 'Close contact menu',
+    copyEmail: 'Copy',
+    emailCopied: 'Copied',
     builtWith: 'Static engineering portfolio built with Astro, React, TypeScript and Tailwind CSS.',
     email: 'Email',
     github: 'GitHub',

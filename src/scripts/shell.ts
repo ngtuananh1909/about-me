@@ -187,10 +187,80 @@ function setupMobileMenu(): void {
   }
 }
 
+let quickContactGlobalBound = false;
+
+function setupQuickContact(): void {
+  const root = document.querySelector<HTMLElement>('[data-quick-contact]');
+  if (!root || root.dataset.quickContactBound === 'true') return;
+  const toggle = root.querySelector<HTMLButtonElement>('[data-quick-contact-toggle]');
+  const popover = root.querySelector<HTMLElement>('[data-quick-contact-popover]');
+  const closeBtn = root.querySelector<HTMLButtonElement>('[data-quick-contact-close]');
+  const copyBtn = root.querySelector<HTMLButtonElement>('[data-copy-email]');
+  if (!toggle || !popover) return;
+  root.dataset.quickContactBound = 'true';
+
+  const setOpen = (open: boolean, returnFocus = false) => {
+    popover.hidden = !open;
+    toggle.setAttribute('aria-expanded', String(open));
+    if (open) {
+      closeBtn?.focus();
+    } else if (returnFocus) {
+      toggle.focus();
+    }
+  };
+
+  toggle.addEventListener('click', () => setOpen(popover.hidden !== false));
+  closeBtn?.addEventListener('click', () => setOpen(false, true));
+
+  if (copyBtn) {
+    let resetTimer: number | undefined;
+    copyBtn.addEventListener('click', async () => {
+      const email = copyBtn.dataset.copyEmail;
+      const labelEl = copyBtn.querySelector<HTMLElement>('[data-copy-email-text]');
+      if (!email || !labelEl) return;
+      try {
+        await navigator.clipboard?.writeText(email);
+        labelEl.textContent = copyBtn.dataset.copiedLabel ?? 'Copied';
+        window.clearTimeout(resetTimer);
+        resetTimer = window.setTimeout(() => {
+          labelEl.textContent = copyBtn.dataset.copyLabel ?? 'Copy';
+        }, 1800);
+      } catch {
+        // Clipboard permission denied; mailto link remains available right below.
+      }
+    });
+  }
+
+  if (!quickContactGlobalBound) {
+    quickContactGlobalBound = true;
+    const closeActive = (returnFocus: boolean) => {
+      const activeRoot = document.querySelector<HTMLElement>('[data-quick-contact]');
+      const activePopover = activeRoot?.querySelector<HTMLElement>('[data-quick-contact-popover]');
+      const activeToggle = activeRoot?.querySelector<HTMLButtonElement>(
+        '[data-quick-contact-toggle]',
+      );
+      if (!activePopover || !activeToggle || activePopover.hidden) return;
+      activePopover.hidden = true;
+      activeToggle.setAttribute('aria-expanded', 'false');
+      if (returnFocus) activeToggle.focus();
+    };
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') closeActive(true);
+    });
+    document.addEventListener('pointerdown', (event) => {
+      const activeRoot = document.querySelector<HTMLElement>('[data-quick-contact]');
+      if (activeRoot && !activeRoot.contains(event.target as Node)) {
+        closeActive(false);
+      }
+    });
+  }
+}
+
 function initShell(): void {
   setupLanguageLinks();
   setupThemeMenu();
   setupMobileMenu();
+  setupQuickContact();
   setupImageViewer();
   setupPalette();
   setupReveal();
