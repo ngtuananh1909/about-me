@@ -85,7 +85,12 @@
         "Owner's brief for Billy Portfolio V2 (architecture decisions)",
         "GitHub API on 2026-11-25 (repository ngtuananh1909/about-me)",
         "The approach claims are verified against the finished build in Task 24 (final audit)"
-      ]
+      ],
+      "cover": "../assets/projects/billy-portfolio.png",
+      "coverAlt": {
+        "en": "Billy Portfolio homepage interface",
+        "vi": "Giao diện trang chủ Billy Portfolio"
+      }
     },
     "deadline-slayer": {
       "title": "Deadline Slayer",
@@ -125,7 +130,12 @@
         "GitHub README of ngtuananh1909/Vibe-Quest-Rpg (title, features, stack)",
         "GitHub API on 2026-11-25 (2 contributors, homepage field)",
         "Demo URL fetched on 2026-11-25 and responded; its status is not claimed because only a loading screen was returned"
-      ]
+      ],
+      "cover": "../assets/projects/deadline-slayer.png",
+      "coverAlt": {
+        "en": "Deadline Slayer web application interface",
+        "vi": "Giao diện ứng dụng web Deadline Slayer"
+      }
     },
     "finpilot": {
       "title": "FinPilot",
@@ -146,7 +156,8 @@
         "Playwright"
       ],
       "links": {
-        "repo": "https://github.com/ngtuananh1909/FinPilot"
+        "repo": "https://github.com/ngtuananh1909/FinPilot",
+        "demo": "https://finpilot-five-theta.vercel.app/"
       },
       "featured": {
         "order": 4,
@@ -172,7 +183,12 @@
       "sources": [
         "GitHub README of ngtuananh1909/FinPilot (title, contest, features, stack)",
         "GitHub API on 2026-11-25 (public repository, languages, 2 contributors)"
-      ]
+      ],
+      "cover": "../assets/projects/finpilot.png",
+      "coverAlt": {
+        "en": "FinPilot AI MVP web interface showing 45-day cash forecast",
+        "vi": "Giao diện web FinPilot AI MVP hiển thị dự báo dòng tiền 45 ngày"
+      }
     },
     "form-filled": {
       "title": "FormFilled",

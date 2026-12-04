@@ -188,7 +188,7 @@ test.describe('featured projects', () => {
   }) => {
     await page.goto('/');
     const placeholders = page.locator('[data-placeholder]');
-    expect(await placeholders.count()).toBe(3);
+    expect(await placeholders.count()).toBe(2);
     await expect(placeholders.first()).toContainText('Project screenshot coming soon');
     await expect(page.getByText('Sample content')).toHaveCount(0);
   });

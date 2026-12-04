@@ -63,6 +63,12 @@ test.describe('page anatomy', () => {
       'href',
       'https://github.com/ngtuananh1909/FinPilot',
     );
+    await expect(page.getByRole('link', { name: /Live demo/ })).toHaveAttribute(
+      'href',
+      'https://finpilot-five-theta.vercel.app/',
+    );
+
+    await page.goto('/projects/tool-check-tkb/');
     await expect(page.getByRole('link', { name: /Live demo/ })).toHaveCount(0);
 
     await page.goto('/projects/deadline-slayer/');
@@ -88,6 +94,8 @@ test.describe('page anatomy', () => {
 
   test('shows a labelled cover placeholder only when there is no screenshot', async ({ page }) => {
     await page.goto('/projects/finpilot/');
+    await expect(page.locator('[data-placeholder]')).toHaveCount(0);
+    await page.goto('/projects/tool-check-tkb/');
     await expect(page.locator('[data-placeholder]')).toHaveCount(1);
     await expect(page.locator('[data-placeholder]')).toContainText(
       'Project screenshot coming soon',

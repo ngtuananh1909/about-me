@@ -28,14 +28,13 @@ Items are grouped by what you need to provide. `[x]` marks items already settled
 - [x] **Featured Top 3 & Timelines** (VERIFIED). Homepage Featured Projects lists `Smart5` (`11/2026 – 05/2027 · Team (3)`), `Deadline Slayer` (`02/2026 – 04/2026 · Team (2)`), and `Tool-Check-TKB` (`07/2025 – Present`).
 - [ ] **Personal contribution for remaining projects** (PLACEHOLDER). `Smart5` has `contribution`; other projects only have `approach` from their READMEs.
   - Edit: add `contribution: { "en": "...", "vi": "..." }` under `projects.<slug>` in `src/content/portfolio.json`.
-- [ ] **Project screenshots** (PLACEHOLDER). Cards without covers show the structured preview frame (`"Project screenshot coming soon"`).
+- [ ] **Project screenshots** (PARTIAL). `finpilot`, `deadline-slayer`, and `billy-portfolio` have live screenshots (`src/assets/projects/*.png`). The remaining 5 (`smart5`, `tool-check-tkb`, `scrum`, `form-filled`, `my-hyprland`) stay as `"Project screenshot coming soon"` until you add images.
   - Expected assets: `src/assets/projects/<slug>.png` (see [docs/image-guide.md](docs/image-guide.md)).
   - Edit: add `cover: "../assets/projects/<slug>.png"` and `coverAlt: { "en": "...", "vi": "..." }` under `projects.<slug>`.
 - [x] **Scrum demo link** (INTENTIONALLY OMITTED). `https://scrum-kappa-eight.vercel.app` returned HTTP 404; owner confirmed not to worry about it, so only the GitHub repository link is shown.
-- [ ] **Deadline Slayer status** (EXISTING). The demo URL answered on 2026-11-25 with a loading screen, so no `live` status is claimed yet.
-  - Edit: `src/content/portfolio.json` -> `projects.deadline-slayer.status`: `"live"` if confirmed running.
-- [ ] **FinPilot outcome and demo** (PLACEHOLDER). The README names the MoMo Tech Contest 2026 (AI Assistant) but gives no result or public URL.
-  - Edit: `src/content/portfolio.json` -> `projects.finpilot`: add `links.demo` and, only if verified, `results`.
+- [ ] **Deadline Slayer status** (COMING SOON). Kept without `status: "live"` per owner (`"để là coming soon đi vì nó khá lâu rồi"`).
+  - Edit when ready: `src/content/portfolio.json` -> `projects.deadline-slayer.status`: `"live"`.
+- [x] **FinPilot demo** (VERIFIED). Added `https://finpilot-five-theta.vercel.app/` under `projects.finpilot.links.demo` in `src/content/portfolio.json` (`results` remains optional if you want to add contest outcomes later).
 - [x] **Vibecode ZooTeam, my-waybar, Late-Meet-Billy** (RESOLVED). `Vibecode ZooTeam` and `my-waybar` returned 404 (Waybar is represented by **My-Hyprland**); `Late-Meet-Billy` is an unmodified fork, so it stays unlisted.
 
 ## Experience, achievements, hobbies
