@@ -1,0 +1,40 @@
+---
+import { getDictionary, type Locale } from '../../i18n';
+import { isSafeExternalUrl } from '../../lib/url';
+import Icon from './Icon.astro';
+
+interface Props {
+  href: string;
+  label: string;
+  /** Screen-reader hint. Defaults to the dictionary text for the current page language. */
+  newTabLabel?: string;
+  icon?: boolean;
+  class?: string;
+}
+
+const locale = (Astro.currentLocale ?? 'en') as Locale;
+const {
+  href,
+  label,
+  newTabLabel = getDictionary(locale).common.opensInNewTab,
+  icon = true,
+  class: className,
+} = Astro.props;
+
+if (!isSafeExternalUrl(href)) {
+  throw new Error(`ExternalLink received an unsafe URL: ${href}`);
+}
+
+const isMail = href.startsWith('mailto:');
+---
+
+<a
+  href={href}
+  target={isMail ? undefined : '_blank'}
+  rel={isMail ? undefined : 'noopener noreferrer'}
+  class:list={['inline-flex items-center gap-gutter-xs transition-state', className]}
+>
+  <span>{label}</span>
+  {!isMail && <span class="sr-only"> {newTabLabel}</span>}
+  {icon && !isMail && <Icon name="arrow-up-right" size={14} />}
+</a>

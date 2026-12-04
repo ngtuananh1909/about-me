@@ -1,0 +1,69 @@
+---
+import { Image, getImage } from 'astro:assets';
+import { getDictionary, type Locale } from '../../i18n';
+import type { AchievementView } from '../../lib/content/types';
+import Icon from '../ui/Icon.astro';
+import SectionHeader from '../ui/SectionHeader.astro';
+
+interface Props {
+  achievements: AchievementView[];
+  locale: Locale;
+}
+
+const { achievements, locale } = Astro.props;
+const dict = getDictionary(locale);
+
+// The enlarged picture is optimized at build time, so the viewer never loads a raw 2048px original.
+const items = await Promise.all(
+  achievements.map(async (achievement) => ({
+    ...achievement,
+    large: await getImage({ src: achievement.image, width: 1280, format: 'webp' }),
+  })),
+);
+---
+
+<section
+  id="achievements"
+  aria-labelledby="achievements-heading"
+  class="flex flex-col gap-gutter-md"
+>
+  <SectionHeader
+    id="achievements-heading"
+    title={dict.achievements.title}
+    description={dict.achievements.description}
+  />
+  <ul class="grid grid-cols-1 gap-gutter-md sm:grid-cols-2 lg:grid-cols-4">
+    {items.map((item) => (
+      <li class="flex flex-col gap-gutter-sm rounded-lg border border-outline-variant bg-surface-container-lowest p-gutter-md dark:bg-surface-container">
+        <button
+          type="button"
+          data-viewer-open
+          data-src={item.large.src}
+          data-alt={item.alt}
+          data-title={item.title}
+          data-caption={item.caption}
+          aria-label={`${dict.achievements.viewLarger}: ${item.title}`}
+          class="group relative block aspect-[4/3] w-full overflow-hidden rounded-md border border-outline-variant bg-surface-container-low transition-state hover:border-primary dark:bg-surface-container-high"
+        >
+          <Image
+            src={item.image}
+            alt={item.alt}
+            width={480}
+            class="size-full object-contain"
+            sizes="(min-width: 1024px) 260px, (min-width: 640px) 45vw, 90vw"
+          />
+          <span
+            aria-hidden="true"
+            class="absolute bottom-gutter-sm right-gutter-sm inline-flex size-8 items-center justify-center rounded-full bg-surface-container-lowest/90 text-primary opacity-0 transition-state group-hover:opacity-100 group-focus-visible:opacity-100 max-md:opacity-100"
+          >
+            <Icon name="zoom-in" size={16} />
+          </span>
+        </button>
+        <div class="flex flex-col gap-gutter-xs">
+          <h3 class="font-display text-title-md text-on-surface">{item.title}</h3>
+          <p class="text-body-sm text-on-surface-variant">{item.caption}</p>
+        </div>
+      </li>
+    ))}
+  </ul>
+</section>

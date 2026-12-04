@@ -1,0 +1,168 @@
+---
+import { getDictionary, localizePath, type Locale } from '../../i18n';
+import type { ProjectView } from '../../lib/content/types';
+import { searchableText } from '../../lib/projects/filter';
+import Tag from '../ui/Tag.astro';
+import ExternalLink from '../ui/ExternalLink.astro';
+import Icon from '../ui/Icon.astro';
+import NeutralCover from './NeutralCover.astro';
+
+interface Props {
+  project: ProjectView;
+  locale: Locale;
+  /** "bento" is the homepage grid; "list" is the full /projects grid (text-only cards). */
+  variant?: 'bento' | 'list';
+  /** Add the data attributes the listing's search and filters read. */
+  filterable?: boolean;
+  /** The title's heading level. Cards sit under an h2 section on the homepage and under the h1 on the listing. */
+  headingLevel?: 2 | 3;
+  /** Optional stagger index for scroll-reveal animation. */
+  revealIndex?: number;
+}
+
+const {
+  project,
+  locale,
+  variant = 'bento',
+  filterable = false,
+  headingLevel = 3,
+  revealIndex,
+} = Astro.props;
+const Heading = `h${headingLevel}` as const;
+const dict = getDictionary(locale);
+const size = project.featured?.size ?? 'compact';
+
+// Stitch card anatomy: on the homepage the dominant card carries a large cover, the medium card a
+// smaller one, and the compact cards stay text-only so the grid reads as a Bento, not a wall of
+// images. The full listing is text-only; covers appear on the case study pages.
+const bento = {
+  feature: {
+    cover: 'h-52',
+    title: 'text-headline-md',
+    maxStack: 8,
+    span: 'md:col-span-2 lg:col-span-8',
+  },
+  medium: {
+    cover: 'h-32',
+    title: 'text-headline-sm',
+    maxStack: 6,
+    span: 'md:col-span-2 lg:col-span-4',
+  },
+  compact: { cover: undefined, title: 'text-title-md', maxStack: 4, span: 'lg:col-span-3' },
+}[size];
+const list = {
+  cover: undefined,
+  title: size === 'feature' ? 'text-headline-sm' : 'text-title-md',
+  maxStack: 6,
+  // Eight cards pair up at two columns, so only the featured one widens, and only at three columns.
+  span: size === 'feature' ? 'lg:col-span-2' : '',
+};
+const layout = variant === 'list' ? list : bento;
+
+const stack = project.stack.slice(0, layout.maxStack);
+const hiddenStack = project.stack.length - stack.length;
+const caseStudyHref = localizePath(`/projects/${project.slug}/`, locale);
+
+const linkClass =
+  'inline-flex min-h-11 items-center rounded-control px-gutter-sm text-label-md transition-state md:min-h-9';
+---
+
+<article
+  data-testid="project-card"
+  data-slug={project.slug}
+  data-size={size}
+  data-kind={filterable ? project.kind : undefined}
+  data-search={filterable ? searchableText(project) : undefined}
+  data-reveal={revealIndex !== undefined ? 'true' : undefined}
+  data-reveal-delay={
+    revealIndex !== undefined ? String(Math.min(revealIndex * 60, 240)) : undefined
+  }
+  class:list={[
+    'card-interactive flex flex-col justify-between gap-gutter-md rounded-lg border border-outline-variant bg-surface-container-lowest p-gutter-lg focus-within:border-primary dark:bg-surface-container',
+    variant === 'list' && size === 'feature' && 'border-primary',
+    layout.span,
+  ]}
+>
+  <div class="flex flex-col gap-gutter-sm">
+    {layout.cover && <NeutralCover project={project} locale={locale} heightClass={layout.cover} />}
+    <!-- Reserve one tag row (16px line + 8px padding + 2px border = 26px) so cards without tags stay aligned. -->
+    <div class="flex min-h-6.5 flex-wrap items-center gap-gutter-xs">
+      {project.context && (
+        <Tag tone="primary" shape="pill">
+          {dict.projects.context[project.context]}
+        </Tag>
+      )}
+      {project.status && (
+        <Tag tone={project.status === 'live' ? 'success' : 'muted'} shape="pill">
+          {dict.projects.status[project.status]}
+        </Tag>
+      )}
+      {project.sample && (
+        <Tag tone="warning" shape="pill">
+          {dict.common.sampleContent}
+        </Tag>
+      )}
+    </div>
+    <Heading class:list={['font-display text-on-surface', layout.title]}>{project.title}</Heading>
+    <p class="text-body-md text-on-surface-variant">{project.summary}</p>
+    {stack.length > 0 && (
+      <ul class="flex flex-wrap gap-gutter-xs" aria-label={dict.projects.stackLabel}>
+        {stack.map((item) => (
+          <li>
+            <Tag>{item}</Tag>
+          </li>
+        ))}
+        {hiddenStack > 0 && (
+          <li>
+            <Tag tone="muted">+{hiddenStack}</Tag>
+          </li>
+        )}
+      </ul>
+    )}
+  </div>
+  <footer
+    class:list={[
+      'flex flex-wrap items-center gap-x-gutter-xs gap-y-gutter-xs border-t border-outline-variant/60 pt-gutter-sm',
+      // Four compact cards share a row at lg, too narrow for three links, so they stack there and
+      // every compact card keeps the same two-row footer height.
+      variant === 'bento' && size === 'compact' && 'lg:flex-col lg:items-start',
+    ]}
+  >
+    <div class="flex flex-wrap items-center gap-x-gutter-xs">
+      {project.links.repo && (
+        <ExternalLink
+          href={project.links.repo}
+          label={dict.projects.repository}
+          icon={false}
+          class:list={[linkClass, 'text-on-surface-variant hover:text-primary']}
+        />
+      )}
+      {project.links.demo && (
+        <ExternalLink
+          href={project.links.demo}
+          label={dict.projects.demo}
+          icon={false}
+          class:list={[linkClass, 'text-on-surface-variant hover:text-primary']}
+        />
+      )}
+    </div>
+    <a
+      href={caseStudyHref}
+      class:list={[
+        linkClass,
+        'group/link gap-1 active:scale-[0.98]',
+        variant === 'bento' && size === 'compact' ? 'ml-auto lg:ml-0' : 'ml-auto',
+        size === 'feature'
+          ? 'bg-primary font-medium text-on-primary hover:opacity-90'
+          : 'text-primary hover:underline',
+      ]}
+    >
+      <span>{dict.projects.caseStudy}</span>
+      <Icon
+        name="arrow-right"
+        size={14}
+        class="transition-transform duration-150 group-hover/link:translate-x-0.5"
+      />
+    </a>
+  </footer>
+</article>

@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "generatedAt": "2026-11-25T12:00:00.000Z",
+  "origin": "fixture",
+  "github": {
+    "login": "ngtuananh1909",
+    "publicRepos": 8,
+    "followers": 12,
+    "topLanguages": [
+      { "name": "TypeScript", "repoCount": 4 },
+      { "name": "Python", "repoCount": 2 },
+      { "name": "Shell", "repoCount": 1 }
+    ],
+    "recentRepos": [
+      {
+        "name": "FinPilot",
+        "description": "Personal-finance decision assistant for students.",
+        "language": "TypeScript",
+        "stars": 0,
+        "url": "https://github.com/ngtuananh1909/FinPilot",
+        "updatedAt": "2026-11-25T00:00:00Z"
+      },
+      {
+        "name": "about-me",
+        "description": "Billy Portfolio V2",
+        "language": "Astro",
+        "stars": 0,
+        "url": "https://github.com/ngtuananh1909/about-me",
+        "updatedAt": "2026-11-25T00:00:00Z"
+      }
+    ]
+  },
+  "codeforces": "not-configured"
+}

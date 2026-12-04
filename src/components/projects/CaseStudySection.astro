@@ -1,0 +1,25 @@
+---
+interface Props {
+  /** Becomes the section anchor, for example "approach" gives #approach. */
+  id: string;
+  title: string;
+  class?: string;
+}
+
+const { id, title, class: className } = Astro.props;
+---
+
+<!-- Callers render this only when they have content, so there is never an empty card. -->
+<section
+  id={id}
+  aria-labelledby={`${id}-heading`}
+  class:list={[
+    'flex flex-col gap-gutter-sm rounded-lg border border-outline-variant bg-surface-container-lowest p-gutter-lg dark:bg-surface-container',
+    className,
+  ]}
+>
+  <h2 id={`${id}-heading`} class="font-display text-title-md text-on-surface md:text-headline-sm">
+    {title}
+  </h2>
+  <slot />
+</section>

@@ -1,0 +1,101 @@
+---
+import { Image } from 'astro:assets';
+import { getDictionary, type Locale } from '../../i18n';
+import type { ProfileView } from '../../lib/content/types';
+import Button from '../ui/Button.astro';
+import Icon from '../ui/Icon.astro';
+import Tag from '../ui/Tag.astro';
+
+interface Props {
+  profile: ProfileView;
+  locale: Locale;
+}
+
+const { profile, locale } = Astro.props;
+const dict = getDictionary(locale);
+const [primaryRole, ...otherRoles] = profile.roles;
+---
+
+<section
+  id="about"
+  aria-labelledby="hero-heading"
+  class="mx-auto w-full max-w-4xl px-gutter-md py-gutter-xl md:px-page-margin md:py-16"
+>
+  <div class="flex flex-col-reverse items-center gap-gutter-xl md:flex-row md:items-center md:justify-between">
+    <div class="flex min-w-0 flex-1 flex-col items-center gap-gutter-md text-center md:items-start md:text-left">
+      <div class="flex flex-wrap items-center justify-center gap-gutter-sm md:justify-start">
+        <h1
+          id="hero-heading"
+          class="font-display text-balance text-display-lg-mobile font-bold text-on-surface md:text-display-lg"
+        >
+          {profile.name}
+        </h1>
+        <Tag tone="primary" shape="pill" class="text-mono-md">
+          @{profile.nickname}
+        </Tag>
+      </div>
+
+      <p class="flex flex-wrap items-center justify-center gap-x-gutter-sm text-title-md text-on-surface-variant md:justify-start">
+        <span class="font-medium text-on-surface">{primaryRole}</span>
+        {otherRoles.map((role) => (
+          <>
+            <span aria-hidden="true">·</span>
+            <span>{role}</span>
+          </>
+        ))}
+      </p>
+
+      <p class="max-w-prose text-pretty text-body-md text-on-surface-variant">{profile.intro}</p>
+      <p class="text-body-sm text-on-surface-variant">{profile.education}</p>
+
+      <div class="flex flex-wrap items-center justify-center gap-gutter-sm pt-gutter-xs md:justify-start">
+        <Button
+          variant="primary"
+          href="#projects"
+          class="rounded-sm px-6 py-3 transition-transform duration-150 active:scale-[0.98]"
+        >
+          {dict.hero.exploreProjects}
+        </Button>
+        <Button
+          variant="secondary"
+          href={profile.links.github}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="rounded-sm transition-transform duration-150 active:scale-[0.98]"
+        >
+          <Icon name="github" size={18} />
+          <span>{dict.hero.github}</span>
+          <span class="sr-only"> {dict.common.opensInNewTab}</span>
+        </Button>
+        {profile.links.resume && (
+          <Button
+            variant="secondary"
+            href={profile.links.resume}
+            download
+            class="rounded-sm transition-transform duration-150 active:scale-[0.98]"
+          >
+            <Icon name="download" size={18} />
+            <span>{dict.hero.resume}</span>
+          </Button>
+        )}
+      </div>
+    </div>
+
+    <div class="relative shrink-0">
+      <span
+        aria-hidden="true"
+        class="absolute -bottom-2 -left-2 size-44 rounded-full bg-surface-container-low md:size-60"
+      ></span>
+      <Image
+        src={profile.portrait}
+        alt={profile.portraitAlt}
+        width={240}
+        height={240}
+        densities={[1, 2]}
+        loading="eager"
+        fetchpriority="high"
+        class="relative size-44 rounded-full border-2 border-surface object-cover shadow-sm md:size-60"
+      />
+    </div>
+  </div>
+</section>

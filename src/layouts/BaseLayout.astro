@@ -1,0 +1,126 @@
+---
+import { Font, getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import ImageViewer from '../components/site/ImageViewer.astro';
+import QuickContact from '../components/site/QuickContact.astro';
+import SeoHead from '../components/site/SeoHead.astro';
+import SiteFooter from '../components/site/SiteFooter.astro';
+import SiteHeader from '../components/site/SiteHeader.astro';
+import { getDictionary, getLocaleFromPath } from '../i18n';
+import { getProfile } from '../lib/content/queries';
+import type { PaletteApp } from '../features/command-palette/commands';
+import PaletteData from '../components/site/PaletteData.astro';
+import { THEME_INIT_SCRIPT } from '../lib/preferences/theme';
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description: string;
+  /** Social preview image. Defaults to the portrait from the profile. */
+  ogImage?: ImageMetadata;
+  ogImageAlt?: string;
+  alternates?: boolean;
+  noindex?: boolean;
+  /** Add the subtle 32px grid behind the page (Professional Mode). */
+  grid?: boolean;
+  /** Allow full-bleed sections inside <main> (editorial homepage). */
+  bleed?: boolean;
+  /**
+   * "site" is the normal page: header, main and footer around the slot. "desktop" is the full
+   * screen Developer Mode, whose own component supplies the status bar and the main landmark.
+   */
+  variant?: 'site' | 'desktop';
+  /** Desktop apps the command palette can open in place (desktop variant only). */
+  paletteApps?: readonly PaletteApp[];
+  languageHref?: string;
+}
+
+const {
+  title,
+  description,
+  ogImage,
+  ogImageAlt,
+  alternates,
+  noindex,
+  grid = false,
+  bleed = false,
+  variant = 'site',
+  paletteApps = [],
+  languageHref,
+} = Astro.props;
+// The language comes from the URL: "/vi/..." is Vietnamese, everything else is English.
+const locale = getLocaleFromPath(Astro.url.pathname);
+const dict = getDictionary(locale);
+
+// The portrait doubles as the default social preview image; the anime avatar powers the tab icon.
+const profile = await getProfile(locale);
+const favicon = profile.animeAvatar
+  ? await getImage({ src: profile.animeAvatar, width: 64, height: 64, format: 'png' })
+  : undefined;
+---
+
+<!doctype html>
+<html lang={locale} data-variant={variant}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- Applies the saved theme before first paint so there is no flash of the wrong theme. -->
+    <script is:inline set:html={THEME_INIT_SCRIPT} />
+    <SeoHead
+      title={title}
+      description={description}
+      locale={locale}
+      ogImage={ogImage ?? profile.portrait}
+      ogImageAlt={ogImageAlt ?? profile.portraitAlt}
+      alternates={alternates}
+      noindex={noindex}
+    />
+    <link
+      rel="icon"
+      href={favicon ? favicon.src : '/favicon.svg'}
+      type={favicon ? 'image/png' : 'image/svg+xml'}
+    />
+    <Font cssVariable="--font-inter" preload />
+    <Font cssVariable="--font-space-grotesk" preload />
+    <Font cssVariable="--font-jetbrains-mono" />
+  </head>
+  <body
+    class:list={[
+      'font-sans',
+      variant === 'site' && 'flex min-h-screen flex-col',
+      variant === 'site' && grid && 'bg-grid',
+      variant === 'desktop' && 'overflow-hidden',
+    ]}
+  >
+    <a
+      href="#main"
+      class="sr-only-focusable fixed left-gutter-md top-gutter-md z-50 rounded-control bg-primary px-gutter-md py-gutter-sm text-label-lg text-on-primary"
+    >
+      {dict.common.skipToContent}
+    </a>
+    {variant === 'desktop' ? (
+      <slot />
+    ) : (
+      <>
+        <SiteHeader locale={locale} languageHref={languageHref} />
+        <main
+          id="main"
+          tabindex="-1"
+          class:list={[
+            'flex w-full flex-1 flex-col outline-none',
+            !bleed && 'mx-auto max-w-4xl gap-section px-gutter-md py-gutter-xl md:px-page-margin',
+          ]}
+        >
+          <slot />
+        </main>
+        <SiteFooter locale={locale} />
+        <QuickContact locale={locale} />
+      </>
+    )}
+    <ImageViewer locale={locale} />
+    <PaletteData locale={locale} currentPath={Astro.url.pathname} apps={paletteApps} />
+    <script>
+      import '../scripts/shell';
+    </script>
+  </body>
+</html>

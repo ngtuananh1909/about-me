@@ -1,0 +1,23 @@
+---
+import Icon from './Icon.astro';
+
+interface Props {
+  /** Visible, honest label such as "Project screenshot coming soon". */
+  label: string;
+  icon?: 'image' | 'person' | 'chart';
+  class?: string;
+}
+
+const { label, icon = 'image', class: className } = Astro.props;
+---
+
+<div
+  data-placeholder
+  class:list={[
+    'flex flex-col items-center justify-center gap-gutter-xs rounded-md border border-dashed border-outline-variant bg-surface-container-low p-gutter-sm text-center text-on-surface-variant',
+    className,
+  ]}
+>
+  <Icon name={icon} size={24} />
+  <span class="font-mono text-mono-sm">{label}</span>
+</div>

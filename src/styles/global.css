@@ -1,0 +1,365 @@
+@import 'tailwindcss' source('../');
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * Design tokens from stitch_billy_portfolio_v2/billy_portfolio_v2_design_system.md.
+ * Stitch ships separate light-* and dark-* class names; here each role is one variable
+ * that changes under .dark, so a utility such as bg-surface-container-lowest works in both themes.
+ * Keep these two blocks free of nested braces: tests/unit/tokens-contrast.test.ts parses them.
+ */
+:root {
+  color-scheme: light;
+  --arch-blue: #1793d1;
+  --cyan-accent: #06b6d4;
+  --success: #22c55e;
+  --warning: #f59e0b;
+
+  --primary: #b52b2b;
+  --on-primary: #ffffff;
+  --primary-container: #142850;
+  --on-primary-container: #ffffff;
+  --secondary: #007a99;
+  --on-secondary: #ffffff;
+  --secondary-container: #edf7fa;
+  --on-secondary-container: #142850;
+  --tertiary: #8a4b00;
+  --on-tertiary: #ffffff;
+  --error: #ba1a1a;
+  --on-error: #ffffff;
+  --error-container: #ffdad6;
+  --on-error-container: #93000a;
+  --background: #ffffff;
+  --on-background: #21243d;
+  --surface: #ffffff;
+  --surface-dim: #e2e8f0;
+  --surface-container-lowest: #ffffff;
+  --surface-container-low: #edf7fa;
+  --surface-container: #edf7fa;
+  --surface-container-high: #e2eef3;
+  --surface-container-highest: #d6e6ed;
+  --on-surface: #21243d;
+  --surface-variant: #e0e0e0;
+  --on-surface-variant: #3d4359;
+  --outline: #64748b;
+  --outline-variant: #e0e0e0;
+  --inverse-surface: #21243d;
+  --inverse-on-surface: #ffffff;
+}
+
+.dark {
+  color-scheme: dark;
+  --arch-blue: #1793d1;
+  --cyan-accent: #06b6d4;
+  --success: #22c55e;
+  --warning: #f59e0b;
+
+  --primary: #ff7b7b;
+  --on-primary: #2b0909;
+  --primary-container: #1e3a6e;
+  --on-primary-container: #e2e8f0;
+  --secondary: #38bdf8;
+  --on-secondary: #082f49;
+  --secondary-container: #162032;
+  --on-secondary-container: #bae6fd;
+  --tertiary: #fbbf24;
+  --on-tertiary: #451a03;
+  --error: #fca5a5;
+  --on-error: #7f1d1d;
+  --error-container: #7f1d1d;
+  --on-error-container: #fecaca;
+  --background: #0f172a;
+  --on-background: #e2e8f0;
+  --surface: #0f172a;
+  --surface-dim: #0b1120;
+  --surface-container-lowest: #0b1120;
+  --surface-container-low: #162032;
+  --surface-container: #162032;
+  --surface-container-high: #1e293b;
+  --surface-container-highest: #273549;
+  --on-surface: #e2e8f0;
+  --surface-variant: #334155;
+  --on-surface-variant: #cbd5e1;
+  --outline: #94a3b8;
+  --outline-variant: #334155;
+  --inverse-surface: #e2e8f0;
+  --inverse-on-surface: #0f172a;
+}
+
+@theme inline {
+  --color-*: initial;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+  --color-white: #ffffff;
+  --color-black: #000000;
+  --color-arch-blue: var(--arch-blue);
+  --color-cyan-accent: var(--cyan-accent);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-primary: var(--primary);
+  --color-on-primary: var(--on-primary);
+  --color-primary-container: var(--primary-container);
+  --color-on-primary-container: var(--on-primary-container);
+  --color-secondary: var(--secondary);
+  --color-on-secondary: var(--on-secondary);
+  --color-secondary-container: var(--secondary-container);
+  --color-on-secondary-container: var(--on-secondary-container);
+  --color-tertiary: var(--tertiary);
+  --color-on-tertiary: var(--on-tertiary);
+  --color-error: var(--error);
+  --color-on-error: var(--on-error);
+  --color-error-container: var(--error-container);
+  --color-on-error-container: var(--on-error-container);
+  --color-background: var(--background);
+  --color-on-background: var(--on-background);
+  --color-surface: var(--surface);
+  --color-surface-dim: var(--surface-dim);
+  --color-surface-container-lowest: var(--surface-container-lowest);
+  --color-surface-container-low: var(--surface-container-low);
+  --color-surface-container: var(--surface-container);
+  --color-surface-container-high: var(--surface-container-high);
+  --color-surface-container-highest: var(--surface-container-highest);
+  --color-on-surface: var(--on-surface);
+  --color-surface-variant: var(--surface-variant);
+  --color-on-surface-variant: var(--on-surface-variant);
+  --color-outline: var(--outline);
+  --color-outline-variant: var(--outline-variant);
+  --color-inverse-surface: var(--inverse-surface);
+  --color-inverse-on-surface: var(--inverse-on-surface);
+
+  /* Fonts: Space Grotesk headlines, Inter body, JetBrains Mono for code and status. */
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-term:
+    'Fantasque Sans Mono', var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo,
+    monospace;
+
+  /* Type scale (Stitch: display-lg 48/56 down to mono-sm 12/16). */
+  --text-display-lg: 48px;
+  --text-display-lg--line-height: 56px;
+  --text-display-lg--letter-spacing: -0.75px;
+  --text-display-lg--font-weight: 700;
+  --text-display-lg-mobile: 32px;
+  --text-display-lg-mobile--line-height: 38px;
+  --text-display-lg-mobile--letter-spacing: -0.5px;
+  --text-display-lg-mobile--font-weight: 700;
+  --text-headline-lg: 36px;
+  --text-headline-lg--line-height: 44px;
+  --text-headline-lg--letter-spacing: -0.5px;
+  --text-headline-lg--font-weight: 700;
+  --text-headline-lg-mobile: 28px;
+  --text-headline-lg-mobile--line-height: 34px;
+  --text-headline-lg-mobile--letter-spacing: -0.25px;
+  --text-headline-lg-mobile--font-weight: 700;
+  --text-headline-md: 24px;
+  --text-headline-md--line-height: 32px;
+  --text-headline-md--letter-spacing: -0.25px;
+  --text-headline-md--font-weight: 600;
+  --text-headline-sm: 20px;
+  --text-headline-sm--line-height: 28px;
+  --text-headline-sm--font-weight: 600;
+  --text-title-md: 16px;
+  --text-title-md--line-height: 24px;
+  --text-title-md--font-weight: 600;
+  --text-body-lg: 16px;
+  --text-body-lg--line-height: 26px;
+  --text-body-lg--font-weight: 400;
+  --text-body-md: 14px;
+  --text-body-md--line-height: 22px;
+  --text-body-md--font-weight: 400;
+  --text-body-sm: 13px;
+  --text-body-sm--line-height: 20px;
+  --text-body-sm--font-weight: 400;
+  --text-label-lg: 14px;
+  --text-label-lg--line-height: 20px;
+  --text-label-lg--font-weight: 500;
+  --text-label-md: 12px;
+  --text-label-md--line-height: 16px;
+  --text-label-md--letter-spacing: 0.25px;
+  --text-label-md--font-weight: 500;
+  --text-mono-md: 13px;
+  --text-mono-md--line-height: 20px;
+  --text-mono-md--font-weight: 500;
+  --text-mono-sm: 12px;
+  --text-mono-sm--line-height: 16px;
+  --text-mono-sm--font-weight: 500;
+
+  /* Corners: sm 6, control 8, md 12, lg 16, xl 20. */
+  --radius-sm: 6px;
+  --radius-control: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+
+  /* Spacing: gutters 4/8/16/24/32, section 48, page margin 24. */
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 16px;
+  --spacing-gutter-lg: 24px;
+  --spacing-gutter-xl: 32px;
+  --spacing-section: 48px;
+  --spacing-page-margin: 24px;
+
+  /* Motion: state change 100ms ease-out, surface enter 200ms, surface exit 150ms. */
+  --ease-state-change: ease-out;
+  --ease-surface-enter: cubic-bezier(0.2, 0, 0, 1);
+  --ease-surface-exit: cubic-bezier(0.3, 0, 1, 1);
+}
+
+@layer base {
+  html {
+    background-color: var(--surface);
+    color: var(--on-surface);
+    scroll-behavior: smooth;
+    /* Keep the scrollbar's width reserved, so locking page scroll (palette, image viewer) does not
+       shift the page sideways by the width of the scrollbar. */
+    scrollbar-gutter: stable;
+    scroll-padding-top: 6rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    min-height: 100vh;
+    background-color: var(--surface);
+    color: var(--on-surface);
+    font-family: var(--font-sans);
+    overflow-x: clip;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  ::selection {
+    background-color: color-mix(in srgb, var(--arch-blue) 30%, transparent);
+  }
+}
+
+@layer components {
+  /* Subtle 32px grid behind Professional Mode content (Stitch .bento-grid-bg). */
+  .bg-grid {
+    background-image:
+      linear-gradient(
+        to right,
+        color-mix(in srgb, var(--primary) 6%, transparent) 1px,
+        transparent 1px
+      ),
+      linear-gradient(
+        to bottom,
+        color-mix(in srgb, var(--primary) 6%, transparent) 1px,
+        transparent 1px
+      );
+    background-size: 32px 32px;
+  }
+
+  /* Frosted surface used by Developer Mode: Waybar, dock, windows. */
+  .glass {
+    background-color: color-mix(in srgb, var(--surface-container-lowest) 85%, transparent);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--outline-variant);
+  }
+
+  /* Subtle elevation + crisp hover border for Bento and content cards. */
+  .card-interactive {
+    transition-property: transform, border-color, box-shadow, background-color;
+    transition-duration: 180ms;
+    transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+  }
+  .card-interactive:hover {
+    transform: translateY(-2px);
+    border-color: color-mix(in srgb, var(--primary) 45%, var(--outline-variant));
+    box-shadow: 0 10px 24px -16px color-mix(in srgb, var(--on-surface) 18%, transparent);
+  }
+  .card-interactive:active {
+    transform: translateY(0);
+  }
+  .dark .card-interactive:hover {
+    border-color: color-mix(in srgb, var(--primary) 60%, var(--outline-variant));
+    box-shadow: 0 12px 28px -18px rgba(0, 0, 0, 0.55);
+  }
+}
+
+@view-transition {
+  navigation: auto;
+}
+
+@keyframes window-enter {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Scroll-reveal blocks: subtle vertical settle on intersect without hiding opacity from a11y scanners. */
+.reveal {
+  transform: translateY(10px);
+  transition: transform 280ms cubic-bezier(0.2, 0, 0, 1) var(--reveal-delay, 0ms);
+}
+.reveal[data-visible='true'] {
+  transform: translateY(0);
+}
+
+/* The desktop is one fixed screen that never scrolls, so it has no scrollbar to make room for.
+   Reserving the gutter there only left an empty strip beside the wallpaper. */
+html[data-variant='desktop'] {
+  scrollbar-gutter: auto;
+}
+
+/* The Developer Mode background: an abstract wallpaper of my own design (public/wallpapers). */
+.desktop-wallpaper {
+  background-color: var(--surface);
+  background-image: url('/wallpapers/wallpaper-light.png');
+  background-size: cover;
+  background-position: center;
+}
+.dark .desktop-wallpaper {
+  background-image: url('/wallpapers/wallpaper-dark.png');
+}
+
+@utility transition-state {
+  transition-property: color, background-color, border-color, opacity, box-shadow, transform;
+  transition-duration: 100ms;
+  transition-timing-function: ease-out;
+}
+
+@utility transition-surface-enter {
+  transition-property: opacity, transform;
+  transition-duration: 200ms;
+  transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
+
+@utility sr-only-focusable {
+  &:not(:focus):not(:focus-within) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border-width: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

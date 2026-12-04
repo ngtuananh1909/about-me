@@ -1,0 +1,21 @@
+---
+interface Props {
+  as?: 'div' | 'article' | 'section' | 'li' | 'aside';
+  interactive?: boolean;
+  class?: string;
+  [attribute: string]: unknown;
+}
+
+const { as: Element = 'div', interactive = false, class: className, ...rest } = Astro.props;
+---
+
+<Element
+  class:list={[
+    'rounded-lg border border-outline-variant bg-surface-container-lowest dark:bg-surface-container',
+    interactive && 'transition-state hover:border-primary focus-within:border-primary',
+    className,
+  ]}
+  {...rest}
+>
+  <slot />
+</Element>

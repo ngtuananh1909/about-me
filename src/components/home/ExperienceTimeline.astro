@@ -1,0 +1,62 @@
+---
+import { getDictionary, type Locale } from '../../i18n';
+import type { ExperienceView } from '../../lib/content/types';
+import SectionHeader from '../ui/SectionHeader.astro';
+import Tag from '../ui/Tag.astro';
+
+interface Props {
+  entries: ExperienceView[];
+  locale: Locale;
+}
+
+const { entries, locale } = Astro.props;
+const dict = getDictionary(locale);
+---
+
+<section id="experience" aria-labelledby="experience-heading" class="flex flex-col gap-gutter-md">
+  <SectionHeader
+    id="experience-heading"
+    title={dict.experience.title}
+    description={dict.experience.description}
+  />
+  <ol class="ml-gutter-xs flex flex-col gap-gutter-md border-l border-outline-variant pl-gutter-md md:pl-gutter-lg">
+    {entries.map((entry, index) => (
+      <li
+        data-reveal="true"
+        data-reveal-delay={String(Math.min(index * 60, 180))}
+        class="card-interactive relative flex flex-col gap-gutter-sm rounded-lg border border-outline-variant bg-surface-container-lowest p-gutter-md dark:bg-surface-container"
+      >
+        <span
+          aria-hidden="true"
+          class="absolute -left-[22px] top-gutter-lg size-2.5 rounded-full bg-primary md:-left-[30px]"
+        />
+        <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+          <h3 class="font-display text-title-md text-on-surface">{entry.name}</h3>
+          <div class="flex flex-wrap items-center gap-gutter-xs">
+            <Tag tone="muted" shape="pill">
+              {dict.experience.teamProject}
+            </Tag>
+            <Tag tone="primary" shape="pill">
+              {entry.period}
+            </Tag>
+          </div>
+        </div>
+        <p class="text-label-lg text-on-surface">{entry.role}</p>
+        <p class="text-body-sm text-on-surface-variant">{entry.summary}</p>
+        <ul class="flex flex-wrap gap-gutter-xs">
+          {entry.stack.map((item) => (
+            <li>
+              <Tag>{item}</Tag>
+            </li>
+          ))}
+        </ul>
+        {entry.repos.length > 0 && (
+          <p class="border-t border-outline-variant/60 pt-gutter-sm font-mono text-mono-sm text-on-surface-variant">
+            <span class="font-sans text-label-md">{dict.experience.repositories}:</span>{' '}
+            {entry.repos.join(' · ')}
+          </p>
+        )}
+      </li>
+    ))}
+  </ol>
+</section>

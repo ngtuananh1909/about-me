@@ -1,0 +1,38 @@
+---
+interface Props {
+  title: string;
+  description?: string;
+  id?: string;
+  level?: 1 | 2;
+  class?: string;
+}
+
+const { title, description, id, level = 2, class: className } = Astro.props;
+const Heading = level === 1 ? 'h1' : 'h2';
+const hasAction = Astro.slots.has('action');
+---
+
+<div
+  class:list={[
+    'flex flex-col items-start gap-gutter-sm sm:flex-row sm:items-end sm:justify-between sm:gap-gutter-md',
+    className,
+  ]}
+>
+  <div class="min-w-0">
+    <Heading
+      id={id}
+      class:list={[
+        'font-display text-balance text-on-surface',
+        level === 1 ? 'text-headline-lg-mobile md:text-headline-lg' : 'text-headline-md',
+      ]}
+    >
+      {title}
+    </Heading>
+    {description && <p class="mt-gutter-xs text-body-md text-on-surface-variant">{description}</p>}
+  </div>
+  {hasAction && (
+    <div class="shrink-0">
+      <slot name="action" />
+    </div>
+  )}
+</div>

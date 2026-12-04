@@ -1,0 +1,29 @@
+# dependencies and build output
+node_modules/
+dist/
+.astro/
+.vercel/
+
+# test and tooling output
+test-results/
+playwright-report/
+coverage/
+.superpowers/
+
+# local environment (keep the example file)
+.env
+.env.*
+!.env.example
+
+# agent and editor scratch
+.remember/
+.claude/
+.DS_Store
+
+# local design drafts and raw asset exports
+Blog.png
+Portfolio UI - Web & Mobile (Community).zip
+public/assets/desktop/
+stitch_billy_portfolio_v2.zip
+stitch_billy_portfolio_v2/
+uxui/

@@ -1,0 +1,741 @@
+{
+  "profile": {
+    "main": {
+      "name": "Nguyen Tuan Anh",
+      "nickname": "Billy",
+      "roles": {
+        "en": ["Software Engineer", "Linux Enthusiast", "Competitive Programmer"],
+        "vi": ["Kỹ sư phần mềm", "Người dùng Linux", "Lập trình thi đấu"]
+      },
+      "intro": {
+        "en": "Becoming yourself who you want.",
+        "vi": "Trở thành phiên bản mà bạn mong muốn."
+      },
+      "education": {
+        "en": "Software engineering student at Ton Duc Thang University",
+        "vi": "Sinh viên kỹ thuật phần mềm tại Đại học Tôn Đức Thắng"
+      },
+      "portrait": "../assets/profile/portrait-headshot.jpg",
+      "portraitAlt": {
+        "en": "Portrait of Nguyen Tuan Anh in a white shirt and dark tie",
+        "vi": "Ảnh chân dung Nguyen Tuan Anh mặc áo sơ mi trắng, đeo cà vạt tối màu"
+      },
+      "githubLogin": "ngtuananh1909",
+      "links": {
+        "github": "https://github.com/ngtuananh1909",
+        "email": "mailto:nta1909k7@gmail.com",
+        "linkedin": "https://www.linkedin.com/in/billytuanh/",
+        "leetcode": "https://leetcode.com/u/nta1909k7/",
+        "discord": "https://discord.com/users/1212307451991433218",
+        "facebook": "https://www.facebook.com/tuan.anh.19092007",
+        "gravatar": "https://gravatar.com/nta1909k7",
+        "kofi": "https://ko-fi.com/ngtuananh1909"
+      },
+      "setup": {
+        "os": "Arch Linux",
+        "desktop": "Hyprland",
+        "terminal": "Kitty",
+        "shell": "zsh / fish",
+        "editor": "VS Code",
+        "dotfilesRepo": "https://github.com/ngtuananh1909/My-Hyprland",
+        "dotfilesProject": "my-hyprland",
+        "screenshot": "../assets/setup/desktop.png",
+        "screenshotAlt": {
+          "en": "Arch Linux and Hyprland desktop screenshot",
+          "vi": "Ảnh chụp màn hình Arch Linux và Hyprland"
+        }
+      },
+      "sources": [
+        "GitHub profile README (ngtuananh1909/ngtuananh1909) for roles, education, setup, LeetCode and email",
+        "legacy/index.html for Discord, Facebook, Gravatar and Ko-fi links",
+        "Stitch professional_homepage_desktop for the intro sentence (owner to review, see CONTENT-TODO.md)"
+      ],
+      "animeAvatar": "../assets/profile/anime-avatar.jpg",
+      "animeAvatarAlt": {
+        "en": "Anime avatar of Billy",
+        "vi": "Ảnh đại diện anime của Billy"
+      }
+    }
+  },
+  "projects": {
+    "billy-portfolio": {
+      "title": "Billy Portfolio",
+      "summary": {
+        "en": "This site. A static, bilingual portfolio that puts projects first, with a Hyprland-style Developer Mode that runs in the browser, built with Astro, React and Tailwind CSS.",
+        "vi": "Chính trang web này. Portfolio tĩnh song ngữ, đặt dự án lên hàng đầu, kèm Chế độ Developer kiểu Hyprland chạy trong trình duyệt, xây dựng bằng Astro, React và Tailwind CSS."
+      },
+      "kind": "web-app",
+      "context": "personal",
+      "stack": ["Astro", "React", "TypeScript", "Tailwind CSS", "Vercel"],
+      "links": {
+        "repo": "https://github.com/ngtuananh1909/about-me"
+      },
+      "approach": {
+        "en": [
+          "Static output served from Vercel, with no backend, database or tracking.",
+          "React loads only for the command palette (when it is first opened), the QR tool and the Developer Mode desktop (with its window manager and read-only terminal). Every other page ships plain HTML.",
+          "The desktop's window manager is a pure reducer with no DOM code. Its rules (one window per app, a reachable titlebar even after the browser window shrinks, focus on the topmost visible window) are checked by unit tests and by a seeded test that applies hundreds of random actions.",
+          "The terminal parses commands into plain data over a read-only virtual file system built from the site's own content, renders output as text nodes only, and supports Tab completion, history and portfolio navigation.",
+          "The QR tool encodes in the browser, counts the size in UTF-8 bytes against the largest QR code, and downloads a PNG; nothing is sent to a server.",
+          "English and Vietnamese share one typed content layer validated at build time.",
+          "Search on the project list and in the command palette ignores Vietnamese accents and matches the start of words."
+        ],
+        "vi": [
+          "Xuất bản tĩnh trên Vercel, không có backend, cơ sở dữ liệu hay theo dõi người dùng.",
+          "React chỉ được tải cho command palette (khi mở lần đầu), công cụ QR và desktop của Chế độ Developer (cùng trình quản lý cửa sổ và terminal chỉ đọc). Mọi trang còn lại là HTML thuần.",
+          "Trình quản lý cửa sổ của desktop là một reducer thuần, không chứa mã DOM. Các quy tắc của nó (mỗi ứng dụng một cửa sổ, thanh tiêu đề luôn với tới được kể cả khi cửa sổ trình duyệt thu nhỏ, tiêu điểm thuộc cửa sổ trên cùng đang hiển thị) được kiểm tra bằng unit test và một bài test dùng hạt giống ngẫu nhiên áp dụng hàng trăm thao tác.",
+          "Terminal phân tích lệnh thành dữ liệu thuần trên hệ thống tệp ảo chỉ đọc được dựng từ chính nội dung của trang, chỉ hiển thị bằng text node, hỗ trợ hoàn thành bằng Tab, lịch sử lệnh và điều hướng trong portfolio.",
+          "Công cụ QR mã hóa ngay trong trình duyệt, tính kích thước theo byte UTF-8 so với mã QR lớn nhất và tải về ảnh PNG; không có gì được gửi tới máy chủ.",
+          "Tiếng Anh và tiếng Việt dùng chung một lớp nội dung có kiểu, được kiểm tra khi build.",
+          "Tìm kiếm ở danh sách dự án và trong command palette bỏ qua dấu tiếng Việt và khớp theo đầu từ."
+        ]
+      },
+      "updatedAt": "2026-11-25",
+      "sources": [
+        "Owner's brief for Billy Portfolio V2 (architecture decisions)",
+        "GitHub API on 2026-11-25 (repository ngtuananh1909/about-me)",
+        "The approach claims are verified against the finished build in Task 24 (final audit)"
+      ],
+      "cover": "../assets/projects/billy-portfolio.png",
+      "coverAlt": {
+        "en": "Billy Portfolio homepage interface",
+        "vi": "Giao diện trang chủ Billy Portfolio"
+      }
+    },
+    "deadline-slayer": {
+      "title": "Deadline Slayer",
+      "summary": {
+        "en": "Deadline Slayer (TDTU Vibe Quest) is a gamified learning app that mixes an RPG with an AI study copilot.",
+        "vi": "Deadline Slayer (TDTU Vibe Quest) là ứng dụng học tập game hóa, kết hợp RPG với trợ lý học tập AI."
+      },
+      "kind": "web-app",
+      "context": "team",
+      "stack": ["Next.js", "React", "TypeScript", "Tailwind CSS", "Supabase"],
+      "links": {
+        "repo": "https://github.com/ngtuananh1909/Vibe-Quest-Rpg",
+        "demo": "https://deadlineslayer.vercel.app/"
+      },
+      "featured": {
+        "order": 2,
+        "size": "medium"
+      },
+      "period": {
+        "en": "02/2026 – 04/2026 · Team (2)",
+        "vi": "02/2026 – 04/2026 · Nhóm (2)"
+      },
+      "approach": {
+        "en": [
+          "A RAG-based quiz, boss combat, Study Syndicate bingo rooms and a leaderboard.",
+          "AI providers include Groq, Cohere, OpenRouter (Qwen) and the Google Generative AI SDK.",
+          "Built with Next.js 15, React 19, Tailwind CSS 4 and Supabase."
+        ],
+        "vi": [
+          "Bài quiz dựa trên RAG, chiến đấu với boss, phòng bingo Study Syndicate và bảng xếp hạng.",
+          "Các nhà cung cấp AI gồm Groq, Cohere, OpenRouter (Qwen) và Google Generative AI SDK.",
+          "Xây dựng bằng Next.js 15, React 19, Tailwind CSS 4 và Supabase."
+        ]
+      },
+      "updatedAt": "2026-06-14",
+      "sources": [
+        "GitHub README of ngtuananh1909/Vibe-Quest-Rpg (title, features, stack)",
+        "GitHub API on 2026-11-25 (2 contributors, homepage field)",
+        "Demo URL fetched on 2026-11-25 and responded; its status is not claimed because only a loading screen was returned"
+      ],
+      "cover": "../assets/projects/deadline-slayer.png",
+      "coverAlt": {
+        "en": "Deadline Slayer web application interface",
+        "vi": "Giao diện ứng dụng web Deadline Slayer"
+      }
+    },
+    "finpilot": {
+      "title": "FinPilot",
+      "summary": {
+        "en": "FinPilot AI is a mobile-first personal-finance decision assistant for students and new workers, built for the MoMo Tech Contest 2026 (AI Assistant category).",
+        "vi": "FinPilot AI là trợ lý ra quyết định tài chính cá nhân ưu tiên di động dành cho sinh viên và người mới đi làm, xây dựng cho cuộc thi MoMo Tech Contest 2026 (hạng mục AI Assistant)."
+      },
+      "kind": "web-app",
+      "context": "competition",
+      "stack": [
+        "Next.js",
+        "React",
+        "TypeScript",
+        "Tailwind CSS",
+        "Supabase",
+        "Zod",
+        "Vitest",
+        "Playwright"
+      ],
+      "links": {
+        "repo": "https://github.com/ngtuananh1909/FinPilot",
+        "demo": "https://finpilot-five-theta.vercel.app/"
+      },
+      "featured": {
+        "order": 4,
+        "size": "compact"
+      },
+      "approach": {
+        "en": [
+          "Guest demo with three synthetic personas, so the app can be explored without real financial data.",
+          "CSV import and AI receipt scanning for entering transactions.",
+          "A deterministic 45-day cash forecast and a buy-now-or-later simulator.",
+          "An assistant that answers through tool calling over six read-only finance tools, using an OpenAI-compatible adapter that works with Gemini or OpenRouter.",
+          "TypeScript in strict mode, Zod 4 validation, and tests with Vitest, fast-check and Playwright."
+        ],
+        "vi": [
+          "Chế độ khách với ba persona giả lập, để dùng thử mà không cần dữ liệu tài chính thật.",
+          "Nhập CSV và quét hóa đơn bằng AI để thêm giao dịch.",
+          "Dự báo dòng tiền 45 ngày mang tính xác định và công cụ mô phỏng nên mua ngay hay mua sau.",
+          "Trợ lý trả lời thông qua tool calling trên sáu công cụ tài chính chỉ đọc, dùng adapter tương thích OpenAI chạy được với Gemini hoặc OpenRouter.",
+          "TypeScript chế độ strict, kiểm tra dữ liệu bằng Zod 4 và kiểm thử bằng Vitest, fast-check và Playwright."
+        ]
+      },
+      "updatedAt": "2026-11-24",
+      "sources": [
+        "GitHub README of ngtuananh1909/FinPilot (title, contest, features, stack)",
+        "GitHub API on 2026-11-25 (public repository, languages, 2 contributors)"
+      ],
+      "cover": "../assets/projects/finpilot.png",
+      "coverAlt": {
+        "en": "FinPilot AI MVP web interface showing 45-day cash forecast",
+        "vi": "Giao diện web FinPilot AI MVP hiển thị dự báo dòng tiền 45 ngày"
+      }
+    },
+    "form-filled": {
+      "title": "FormFilled",
+      "summary": {
+        "en": "A Python tool that fills Google Forms from a list of links with Playwright and an AI provider, and leaves the final Submit click to the user.",
+        "vi": "Công cụ Python điền Google Forms từ danh sách liên kết bằng Playwright và nhà cung cấp AI, để người dùng tự bấm Gửi ở bước cuối."
+      },
+      "kind": "automation",
+      "context": "personal",
+      "stack": ["Python", "Playwright", "OpenAI-compatible APIs"],
+      "links": {
+        "repo": "https://github.com/ngtuananh1909/form-filled"
+      },
+      "featured": {
+        "order": 6,
+        "size": "compact"
+      },
+      "approach": {
+        "en": [
+          "Moves on to the next form only after it sees the confirmation page.",
+          "Tracks answer state, which can be inspected with --list-status and changed with --resolve-url.",
+          "Works with OpenRouter, Gemini or any OpenAI-compatible endpoint.",
+          "Documents how to run Chromium on Arch Linux."
+        ],
+        "vi": [
+          "Chỉ chuyển sang biểu mẫu tiếp theo sau khi thấy trang xác nhận.",
+          "Theo dõi trạng thái câu trả lời, xem bằng --list-status và chỉnh bằng --resolve-url.",
+          "Hoạt động với OpenRouter, Gemini hoặc bất kỳ endpoint tương thích OpenAI.",
+          "Có hướng dẫn chạy Chromium trên Arch Linux."
+        ]
+      },
+      "updatedAt": "2026-10-25",
+      "sources": [
+        "GitHub README of ngtuananh1909/form-filled (behaviour, flags, providers)",
+        "GitHub API on 2026-11-25 (Python; 2 stars)"
+      ]
+    },
+    "my-hyprland": {
+      "title": "My-Hyprland",
+      "summary": {
+        "en": "Personal Hyprland dotfiles for Arch Linux, covering the window manager, Waybar, Rofi, Kitty and more, with an install script.",
+        "vi": "Dotfiles Hyprland cá nhân cho Arch Linux, gồm window manager, Waybar, Rofi, Kitty và nhiều thành phần khác, kèm script cài đặt."
+      },
+      "kind": "linux",
+      "context": "personal",
+      "stack": ["Shell", "Hyprland", "Waybar", "Rofi", "Kitty"],
+      "links": {
+        "repo": "https://github.com/ngtuananh1909/My-Hyprland"
+      },
+      "featured": {
+        "order": 7,
+        "size": "compact"
+      },
+      "approach": {
+        "en": [
+          "Configuration for hypr, waybar, rofi, wlogout, swaync, kitty, ghostty, cava, wallust, GTK and Qt themes, fastfetch and btop.",
+          "install.sh installs dependencies with pacman on Arch or Manjaro.",
+          "An optional Google Calendar popup for Waybar."
+        ],
+        "vi": [
+          "Cấu hình cho hypr, waybar, rofi, wlogout, swaync, kitty, ghostty, cava, wallust, giao diện GTK và Qt, fastfetch và btop.",
+          "install.sh cài các gói phụ thuộc bằng pacman trên Arch hoặc Manjaro.",
+          "Có popup Google Calendar tùy chọn cho Waybar."
+        ]
+      },
+      "updatedAt": "2026-05-20",
+      "sources": [
+        "GitHub README of ngtuananh1909/My-Hyprland (contents, install, Waybar calendar)",
+        "GitHub API on 2026-11-25 (Shell, Python, CSS, GLSL)"
+      ]
+    },
+    "scrum": {
+      "title": "Scrum",
+      "summary": {
+        "en": "Say Agile One More Time is a real-time social-deduction game for 5 to 10 players about Scrum teams, with a Vietnamese-first interface.",
+        "vi": "Say Agile One More Time là game suy luận xã hội thời gian thực cho 5 đến 10 người chơi về các nhóm Scrum, giao diện ưu tiên tiếng Việt."
+      },
+      "kind": "web-app",
+      "stack": ["Next.js", "TypeScript", "Supabase", "Zustand"],
+      "links": {
+        "repo": "https://github.com/ngtuananh1909/scrum"
+      },
+      "featured": {
+        "order": 5,
+        "size": "compact"
+      },
+      "approach": {
+        "en": [
+          "Rooms are joined with a six-character code, a link or a QR code.",
+          "Supabase provides Postgres, anonymous auth, realtime channels and row-level security.",
+          "Role presets (Beginner, Classic, Advanced, Chaos, Custom), four Sprints and a tiebreaker.",
+          "In-game chat, reactions, rematch and a post-game recap."
+        ],
+        "vi": [
+          "Vào phòng bằng mã sáu ký tự, đường dẫn hoặc mã QR.",
+          "Supabase cung cấp Postgres, xác thực ẩn danh, kênh realtime và bảo mật theo hàng.",
+          "Các bộ vai trò (Beginner, Classic, Advanced, Chaos, Custom), bốn Sprint và một lượt phân định.",
+          "Chat trong game, biểu cảm, chơi lại và tổng kết sau ván."
+        ]
+      },
+      "updatedAt": "2026-10-01",
+      "sources": [
+        "GitHub README of ngtuananh1909/scrum (title, rules, stack)",
+        "GitHub API on 2026-11-25 (TypeScript, PLpgSQL; 2 contributors)",
+        "Demo URL checked on 2026-11-25 and returned HTTP 404, so it is omitted"
+      ]
+    },
+    "smart5": {
+      "title": "Smart5",
+      "summary": {
+        "en": "AI-Powered Five-Good Student Evaluation System — a university-level scientific research project (NCKH) built by a 3-member team under NCKH-Ethostech.",
+        "vi": "Hệ thống đánh giá Sinh viên 5 Tốt ứng dụng AI — đề tài nghiên cứu khoa học (NCKH) cấp trường do nhóm 3 thành viên phát triển tại NCKH-Ethostech."
+      },
+      "kind": "research",
+      "context": "academic",
+      "status": "in-development",
+      "sample": false,
+      "stack": ["TypeScript", "Python", "FastAPI", "Traefik", "AI Services"],
+      "links": {
+        "repo": "https://github.com/NCKH-Ethostech"
+      },
+      "featured": {
+        "order": 1,
+        "size": "feature"
+      },
+      "period": {
+        "en": "11/2026 – 05/2027 · Team (3)",
+        "vi": "11/2026 – 05/2027 · Nhóm (3)"
+      },
+      "problem": {
+        "en": "Evaluating Five-Good Student criteria involves heterogeneous evidence, manual cross-checking, and inconsistent scoring across student cohorts.",
+        "vi": "Đánh giá tiêu chí Sinh viên 5 Tốt đòi hỏi xử lý nhiều loại minh chứng rời rạc, đối chiếu thủ công và dễ thiếu nhất quán giữa các đợt xét duyệt."
+      },
+      "contribution": {
+        "en": "Co-architected the multi-repository organization (NCKH-Ethostech), frontend SPA, FastAPI backend services, Traefik local gateway, and AI-assisted evaluation workflows across a 3-person research team.",
+        "vi": "Tham gia thiết kế kiến trúc đa repository (NCKH-Ethostech), giao diện SPA TypeScript, dịch vụ backend FastAPI, gateway điều phối bằng Traefik và luồng đánh giá có hỗ trợ AI trong nhóm nghiên cứu 3 thành viên."
+      },
+      "approach": {
+        "en": [
+          "Split into 7 dedicated repositories under NCKH-Ethostech for frontend, backend, AI, gateway, knowledge base, docs, and skills.",
+          "TypeScript SPA frontend paired with Python FastAPI backend and AI evaluation services.",
+          "Traefik gateway and local orchestration for unified service routing."
+        ],
+        "vi": [
+          "Tổ chức thành 7 repository chuyên biệt thuộc NCKH-Ethostech cho frontend, backend, AI, gateway, knowledge base, tài liệu và skills.",
+          "Giao diện SPA bằng TypeScript kết hợp backend Python FastAPI và dịch vụ đánh giá AI.",
+          "Sử dụng Traefik gateway và công cụ điều phối cục bộ để định tuyến thống nhất các dịch vụ."
+        ]
+      },
+      "architecture": {
+        "en": "Private sub-repositories under NCKH-Ethostech: smart5-frontend (TypeScript SPA), smart5-backend (FastAPI), smart5-ai, smart5-gateway (Traefik & local orchestration), smart5-kb, smart5-docs, and Smart5-Skill.",
+        "vi": "Các sub-repository riêng tư thuộc NCKH-Ethostech: smart5-frontend (SPA TypeScript), smart5-backend (FastAPI), smart5-ai, smart5-gateway (Traefik & điều phối cục bộ), smart5-kb, smart5-docs và Smart5-Skill."
+      },
+      "updatedAt": "2026-12-04",
+      "sources": [
+        "Owner confirmation on 2026-12-04 (NCKH cấp trường, 11/2026 – 05/2027, team 3 người, github.com/NCKH-Ethostech)",
+        "GitHub CLI repo list of NCKH-Ethostech on 2026-12-04 (7 private sub-repositories)"
+      ]
+    },
+    "tool-check-tkb": {
+      "title": "Tool-Check-TKB",
+      "summary": {
+        "en": "A TDTU calendar and Telegram bot that reads a student's class schedule, exam schedule and eLearning deadlines and syncs them to Google Calendar.",
+        "vi": "Bot lịch TDTU và Telegram đọc thời khóa biểu, lịch thi và hạn nộp bài eLearning của sinh viên rồi đồng bộ vào Google Calendar."
+      },
+      "kind": "automation",
+      "context": "personal",
+      "stack": [
+        "Python",
+        "Google Calendar API",
+        "Telegram Bot API",
+        "GitHub Actions",
+        "pytest",
+        "Docker"
+      ],
+      "links": {
+        "repo": "https://github.com/ngtuananh1909/tool-check-tkb"
+      },
+      "featured": {
+        "order": 3,
+        "size": "compact"
+      },
+      "period": {
+        "en": "07/2025 – Present",
+        "vi": "07/2025 – Hiện tại"
+      },
+      "approach": {
+        "en": [
+          "Google Calendar is the only storage, so there is no separate database to maintain.",
+          "Telegram commands /today, /schedule, /deadline, /exam and /add, served through a webhook.",
+          "Smart Paste turns pasted free text into a preview, and events are written only after the user adds them.",
+          "GitHub Actions workflows run an hourly schedule sync and a daily morning notification."
+        ],
+        "vi": [
+          "Google Calendar là nơi lưu trữ duy nhất nên không cần duy trì thêm cơ sở dữ liệu riêng.",
+          "Các lệnh Telegram /today, /schedule, /deadline, /exam và /add, phục vụ qua webhook.",
+          "Smart Paste biến văn bản dán vào thành bản xem trước, và sự kiện chỉ được ghi sau khi người dùng chọn thêm.",
+          "Workflow GitHub Actions chạy đồng bộ lịch mỗi giờ và gửi thông báo buổi sáng mỗi ngày."
+        ]
+      },
+      "updatedAt": "2026-11-24",
+      "sources": [
+        "GitHub README of ngtuananh1909/tool-check-tkb (title \"TDTU Calendar & Telegram Bot\", commands, workflows)",
+        "GitHub API on 2026-11-25 (Python, Dockerfile, Shell; 5 stars)"
+      ]
+    }
+  },
+  "experience": {
+    "smart5": {
+      "order": 1,
+      "name": "Smart5",
+      "role": {
+        "en": "Research & Full-Stack Developer (Team of 3)",
+        "vi": "Nghiên cứu & Lập trình viên Full-Stack (Nhóm 3 thành viên)"
+      },
+      "period": "11/2026 – 05/2027",
+      "type": "university-team-project",
+      "summary": {
+        "en": "University-level scientific research project (NCKH cấp trường) under NCKH-Ethostech: AI-Powered Five-Good Student Evaluation System with TypeScript SPA, FastAPI backend, AI services, and Traefik gateway.",
+        "vi": "Đề tài nghiên cứu khoa học cấp trường (NCKH-Ethostech): Hệ thống đánh giá Sinh viên 5 Tốt ứng dụng AI gồm SPA TypeScript, backend FastAPI, dịch vụ AI và gateway Traefik."
+      },
+      "stack": ["TypeScript", "Python", "FastAPI", "Traefik", "AI Services"],
+      "repos": [
+        "smart5-frontend",
+        "smart5-backend",
+        "smart5-ai",
+        "smart5-gateway",
+        "smart5-kb",
+        "smart5-docs",
+        "Smart5-Skill"
+      ],
+      "verification": "verified",
+      "sources": [
+        "Owner confirmation on 2026-12-04 (NCKH cấp trường, 11/2026 – 05/2027, team 3 người, github.com/NCKH-Ethostech)",
+        "GitHub CLI repo list of NCKH-Ethostech on 2026-12-04 (7 private sub-repositories)"
+      ]
+    },
+    "swt-tb": {
+      "order": 2,
+      "name": "SWT-TB",
+      "role": {
+        "en": "Full-Stack Developer",
+        "vi": "Lập trình viên Full-Stack"
+      },
+      "period": "05/2026 – 09/2026",
+      "type": "university-team-project",
+      "summary": {
+        "en": "Built a microservices platform with separate Squad, Journey and Administration APIs. Contributed to the TypeScript Next.js web app, the admin dashboard and the API gateway. Integrated automated code review tooling and end-to-end testing workflows with Playwright.",
+        "vi": "Xây dựng nền tảng microservices gồm các API Squad, Journey và Administration riêng biệt. Tham gia ứng dụng web Next.js bằng TypeScript, trang quản trị và API gateway. Tích hợp công cụ review code tự động và quy trình kiểm thử end-to-end bằng Playwright."
+      },
+      "stack": ["TypeScript", "Next.js", "Microservices", "API gateway", "Playwright"],
+      "repos": [
+        "swt-tb-web-app",
+        "swt-tb-squad-api",
+        "swt-tb-journey-api",
+        "swt-tb-administration-api",
+        "swt-tb-web-gateway"
+      ],
+      "verification": "existing",
+      "sources": ["legacy/index.html experience section"]
+    },
+    "swt-cmn": {
+      "order": 3,
+      "name": "SWT-CMN",
+      "role": {
+        "en": "Backend and Mobile Developer",
+        "vi": "Lập trình viên Backend và Mobile"
+      },
+      "period": "09/2026 – 03/2027",
+      "type": "university-team-project",
+      "summary": {
+        "en": "Developed a multi-service platform with Administration, Sales and Customer APIs in C# ASP.NET. Contributed to a Flutter/Dart mobile app and a TypeScript admin web app. Built API gateway layers for the web and mobile clients and wrote end-to-end test suites with Playwright.",
+        "vi": "Phát triển nền tảng nhiều dịch vụ gồm các API Administration, Sales và Customer bằng C# ASP.NET. Tham gia ứng dụng di động Flutter/Dart và ứng dụng web quản trị bằng TypeScript. Xây dựng lớp API gateway cho web và di động, viết bộ kiểm thử end-to-end bằng Playwright."
+      },
+      "stack": ["C# / ASP.NET", "TypeScript", "Flutter / Dart", "API gateway", "Playwright"],
+      "repos": [
+        "swt-cmn-administration-api",
+        "swt-cmn-sales-api",
+        "swt-cmn-customer-api",
+        "swt-cmn-mobile-app",
+        "swt-cmn-web-app"
+      ],
+      "verification": "existing",
+      "sources": ["legacy/index.html experience section"]
+    }
+  },
+  "achievements": {
+    "olympic-2024-bronze": {
+      "order": 1,
+      "title": {
+        "en": "Bronze medal, Informatics",
+        "vi": "Huy chương đồng môn Tin học"
+      },
+      "caption": {
+        "en": "Ho Chi Minh City April Olympic Festival, school year 2023–2024 (Tri Duc High School announcement)",
+        "vi": "Ngày hội Olympic tháng 4 TP. Hồ Chí Minh, năm học 2023–2024 (thông báo của trường THPT Trí Đức)"
+      },
+      "year": "2023–2024",
+      "image": "../assets/achievements/olympic-2024-bronze.png",
+      "alt": {
+        "en": "Congratulation poster from Tri Duc High School for Nguyen Tuan Anh, class 11C6, bronze medal in Informatics at the Ho Chi Minh City April Olympic Festival 2023–2024",
+        "vi": "Poster chúc mừng của trường THPT Trí Đức dành cho Nguyễn Tuấn Anh, lớp 11C6, huy chương đồng môn Tin học tại Ngày hội Olympic tháng 4 TP. Hồ Chí Minh năm học 2023–2024"
+      },
+      "verification": "verified",
+      "sources": [
+        "public/assets/thanh-tich-1.png (poster text)",
+        "GitHub profile README (Olympic 6/4, bronze)"
+      ]
+    },
+    "tin-hoc-tre-2025-qualifier": {
+      "order": 2,
+      "title": {
+        "en": "Young Informatics Contest, qualified for the city final",
+        "vi": "Hội thi Tin học trẻ, đủ điều kiện vào chung kết cấp Thành phố"
+      },
+      "caption": {
+        "en": "34th Young Informatics Contest (Tin học trẻ), Ho Chi Minh City, 2025. Qualifying round score 48, Table C2 for non-specialised high school students.",
+        "vi": "Hội thi Tin học trẻ lần thứ 34, TP. Hồ Chí Minh, năm 2025. Điểm vòng loại 48, bảng C2 dành cho học sinh THPT không chuyên."
+      },
+      "year": "2025",
+      "image": "../assets/achievements/tin-hoc-tre-2025-qualifier.png",
+      "alt": {
+        "en": "Official qualifying-round result for the 34th Young Informatics Contest, 2025, showing a total of 48 points and eligibility for the city final",
+        "vi": "Thông báo kết quả vòng loại Hội thi Tin học trẻ lần thứ 34, năm 2025, tổng điểm 48 và đủ điều kiện vào chung kết cấp Thành phố"
+      },
+      "verification": "verified",
+      "sources": ["public/assets/thanh-tich-2.png (result notice text)"]
+    },
+    "software-competition-gold": {
+      "order": 3,
+      "title": {
+        "en": "Gold medal, software development competition",
+        "vi": "Huy chương vàng cuộc thi phát triển phần mềm"
+      },
+      "caption": {
+        "en": "Team photo with medals after the competition",
+        "vi": "Ảnh nhóm cùng huy chương sau cuộc thi"
+      },
+      "image": "../assets/achievements/software-competition-gold.jpg",
+      "alt": {
+        "en": "Four people standing in a hallway, three of them wearing medals on blue ribbons",
+        "vi": "Bốn người đứng trong hành lang, ba người đeo huy chương trên dây đeo màu xanh"
+      },
+      "verification": "existing",
+      "sources": [
+        "GitHub profile README (Gold Medal in software development competition)",
+        "public/assets/thanh-tich-3.png shows a medal photo only; the contest name and year are not visible"
+      ]
+    },
+    "trae-solo-hackathon": {
+      "order": 4,
+      "title": {
+        "en": "TRAE SOLO hackathon, Vietnam",
+        "vi": "Hackathon TRAE SOLO, Việt Nam"
+      },
+      "caption": {
+        "en": "Unbound Creativity With TRAE SOLO, Video Generation Track. Second place; certificate prize of USD 300 in MiniMax credits.",
+        "vi": "Unbound Creativity With TRAE SOLO, Video Generation Track. Giải nhì; phần thưởng trong chứng nhận là 300 USD tín dụng MiniMax."
+      },
+      "image": "../assets/achievements/trae-solo-hackathon.jpg",
+      "alt": {
+        "en": "Three people in front of a presentation slide titled Unbound Creativity With TRAE SOLO at Vietnam, one holding a certificate of achievement",
+        "vi": "Ba người đứng trước slide Unbound Creativity With TRAE SOLO tại Việt Nam, một người cầm chứng nhận thành tựu"
+      },
+      "verification": "existing",
+      "sources": [
+        "public/assets/thanh-tich-4.png (slide title and certificate prize are readable)",
+        "GitHub profile README (Trae Hackathon, Second Place); the placing is not visible in the photo"
+      ]
+    }
+  },
+  "skills": {
+    "languages": {
+      "order": 1,
+      "title": {
+        "en": "Programming languages",
+        "vi": "Ngôn ngữ lập trình"
+      },
+      "description": {
+        "en": "Used across web apps, automation scripts, shell tooling and competitive programming.",
+        "vi": "Dùng cho ứng dụng web, script tự động hóa, công cụ shell và lập trình thi đấu."
+      },
+      "skills": ["TypeScript", "JavaScript", "Python", "C++", "Java", "C", "Bash", "C#"],
+      "evidence": ["finpilot", "tool-check-tkb", "my-hyprland"],
+      "sources": [
+        "GitHub languages API for FinPilot, tool-check-tkb and My-Hyprland",
+        "GitHub profile README skill icons (C, C++, Java, Python, JavaScript, TypeScript)",
+        "legacy/index.html (C# in the SWT-CMN team project)"
+      ]
+    },
+    "frontend": {
+      "order": 2,
+      "title": {
+        "en": "Frontend engineering",
+        "vi": "Phát triển Frontend"
+      },
+      "description": {
+        "en": "React and Next.js applications, utility-first styling, and static-first sites.",
+        "vi": "Ứng dụng React và Next.js, tạo giao diện bằng Tailwind CSS và các trang web tĩnh."
+      },
+      "skills": ["React", "Next.js", "Tailwind CSS", "Astro", "Zustand"],
+      "evidence": ["finpilot", "scrum", "deadline-slayer", "billy-portfolio"],
+      "sources": [
+        "READMEs of FinPilot, scrum and Vibe-Quest-Rpg",
+        "This portfolio (billy-portfolio)"
+      ]
+    },
+    "backend": {
+      "order": 3,
+      "title": {
+        "en": "Backend engineering",
+        "vi": "Phát triển Backend"
+      },
+      "description": {
+        "en": "Hosted Postgres backends, API integrations, and service-based team projects.",
+        "vi": "Backend dùng Postgres có sẵn, tích hợp API và các dự án nhóm theo mô hình nhiều dịch vụ."
+      },
+      "skills": ["Supabase", "ASP.NET", "API gateways", "Telegram Bot API", "Google Calendar API"],
+      "evidence": ["finpilot", "scrum", "deadline-slayer", "tool-check-tkb"],
+      "sources": [
+        "READMEs of FinPilot, scrum, Vibe-Quest-Rpg and tool-check-tkb",
+        "legacy/index.html (ASP.NET and API gateways in SWT team projects, not independently verified)"
+      ]
+    },
+    "databases": {
+      "order": 4,
+      "title": {
+        "en": "Databases",
+        "vi": "Cơ sở dữ liệu"
+      },
+      "description": {
+        "en": "Relational modelling in PostgreSQL, including row-level security policies.",
+        "vi": "Mô hình dữ liệu quan hệ trên PostgreSQL, bao gồm chính sách bảo mật theo hàng (RLS)."
+      },
+      "skills": ["PostgreSQL", "Row-level security"],
+      "evidence": ["finpilot", "scrum"],
+      "sources": [
+        "README of FinPilot (PostgreSQL 17 on Supabase)",
+        "README of scrum (Postgres, Anonymous Auth, Realtime, RLS)"
+      ]
+    },
+    "systems-devops": {
+      "order": 5,
+      "title": {
+        "en": "Systems and DevOps",
+        "vi": "Hệ thống và DevOps"
+      },
+      "description": {
+        "en": "Daily Arch Linux workstation, dotfiles, containers, scheduled automation and static deployment.",
+        "vi": "Dùng Arch Linux hằng ngày, quản lý dotfiles, container, tự động hóa theo lịch và triển khai web tĩnh."
+      },
+      "skills": ["Arch Linux", "Hyprland", "Docker", "GitHub Actions", "Vercel", "Git"],
+      "evidence": ["my-hyprland", "tool-check-tkb"],
+      "sources": [
+        "GitHub profile README (Arch Linux, Hyprland, Docker, Git)",
+        "README of My-Hyprland and tool-check-tkb (GitHub Actions workflows)",
+        "Existing Vercel deployment of this portfolio"
+      ]
+    },
+    "testing-practices": {
+      "order": 6,
+      "title": {
+        "en": "Testing and practices",
+        "vi": "Kiểm thử và quy trình"
+      },
+      "description": {
+        "en": "Automated tests across languages, and Scrum-style team workflows.",
+        "vi": "Kiểm thử tự động trên nhiều ngôn ngữ và quy trình làm việc nhóm theo Scrum."
+      },
+      "skills": ["Playwright", "Vitest", "pytest", "fast-check", "Scrum"],
+      "evidence": ["finpilot", "tool-check-tkb", "form-filled", "scrum"],
+      "sources": [
+        "READMEs of FinPilot (Vitest, fast-check, Playwright), tool-check-tkb (pytest), form-filled (Playwright)",
+        "README of scrum (a game about Scrum teams)"
+      ]
+    },
+    "algorithms": {
+      "order": 7,
+      "title": {
+        "en": "Algorithms and data structures",
+        "vi": "Thuật toán và cấu trúc dữ liệu"
+      },
+      "description": {
+        "en": "Competitive programming practice and problem solving in C++ and Java.",
+        "vi": "Luyện lập trình thi đấu và giải thuật bằng C++ và Java."
+      },
+      "skills": ["C++", "Data structures and algorithms", "LeetCode"],
+      "evidence": [],
+      "sources": [
+        "GitHub profile README (Competitive Programmer, LeetCode nta1909k7)",
+        "Public repositories code-c- (C++) and LeetCode (Java)"
+      ]
+    }
+  },
+  "hobbies": {
+    "genshin-impact": {
+      "order": 1,
+      "kind": "game",
+      "title": "Genshin Impact",
+      "description": {
+        "en": "Open-world action RPG that I spend most of my free time in.",
+        "vi": "Game nhập vai hành động thế giới mở mà mình dành nhiều thời gian rảnh nhất."
+      },
+      "image": "../assets/hobbies/genshin-impact.jpg",
+      "alt": {
+        "en": "Genshin Impact player profile with a team of twelve characters",
+        "vi": "Hồ sơ người chơi Genshin Impact với đội hình mười hai nhân vật"
+      },
+      "verification": "existing",
+      "sources": ["legacy/game.html"]
+    },
+    "lien-quan-mobile": {
+      "order": 2,
+      "kind": "game",
+      "title": "Liên Quân Mobile",
+      "description": {
+        "en": "Fast-paced MOBA battles for competitive gaming sessions.",
+        "vi": "Game MOBA nhịp độ nhanh cho những buổi chơi mang tính thi đấu."
+      },
+      "image": "../assets/hobbies/lien-quan-mobile.jpg",
+      "alt": {
+        "en": "Liên Quân Mobile player profile showing match count and win rate",
+        "vi": "Hồ sơ người chơi Liên Quân Mobile hiển thị số trận và tỷ lệ thắng"
+      },
+      "verification": "existing",
+      "sources": ["legacy/game.html"]
+    },
+    "wuthering-waves": {
+      "order": 3,
+      "kind": "game",
+      "title": "Wuthering Waves",
+      "description": {
+        "en": "Also on my list of games.",
+        "vi": "Cũng nằm trong danh sách game của mình."
+      },
+      "verification": "existing",
+      "sources": ["note.txt (listed under \"Game cụ thể\"; no image or description exists yet)"]
+    }
+  }
+}

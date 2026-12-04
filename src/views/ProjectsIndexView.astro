@@ -1,0 +1,67 @@
+---
+import ProjectRow from '../components/projects/ProjectRow.astro';
+import ProjectFilters from '../components/projects/ProjectFilters.astro';
+import Button from '../components/ui/Button.astro';
+import Icon from '../components/ui/Icon.astro';
+import SectionHeader from '../components/ui/SectionHeader.astro';
+import { getDictionary, type Locale } from '../i18n';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getProjects } from '../lib/content/queries';
+import { PROJECT_KINDS } from '../lib/content/schemas';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const dict = getDictionary(locale);
+const projects = await getProjects(locale);
+
+// Offer a filter only for kinds that have projects, so no chip leads to an empty page.
+const present = new Set(projects.map((project) => project.kind));
+const kinds = PROJECT_KINDS.filter((kind) => present.has(kind));
+---
+
+<BaseLayout title={dict.seo.projectsTitle} description={dict.seo.projectsDescription}>
+  <div class="flex flex-col gap-gutter-lg">
+    <SectionHeader
+      level={1}
+      id="projects-title"
+      title={dict.projects.listTitle}
+      description={dict.projects.listDescription}
+    />
+    <ProjectFilters kinds={kinds} total={projects.length} locale={locale} />
+  </div>
+
+  <!-- A plain block, not a flex column: a flex gap would still reserve space for the hidden grid. -->
+  <div>
+    <div data-project-grid class="flex flex-col">
+      {projects.map((project, index) => (
+        <ProjectRow
+          project={project}
+          locale={locale}
+          filterable
+          headingLevel={2}
+          revealIndex={index}
+        />
+      ))}
+    </div>
+
+    <div
+      data-empty-state
+      hidden
+      class="flex flex-col items-center gap-gutter-sm rounded-lg border border-dashed border-outline-variant bg-surface-container-lowest p-gutter-xl text-center dark:bg-surface-container"
+    >
+      <Icon name="search-x" size={32} class="text-on-surface-variant" />
+      <h2 class="font-display text-headline-sm text-on-surface">{dict.projects.emptyTitle}</h2>
+      <p class="max-w-md text-body-md text-on-surface-variant">{dict.projects.emptyDescription}</p>
+      <Button variant="primary" data-reset-filters>
+        {dict.projects.reset}
+      </Button>
+    </div>
+  </div>
+
+  <script>
+    import '../scripts/project-filters';
+  </script>
+</BaseLayout>

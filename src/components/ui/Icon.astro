@@ -1,0 +1,14 @@
+---
+import { iconRegistry, type IconName } from './icons';
+
+interface Props {
+  name: IconName;
+  size?: number;
+  class?: string;
+}
+
+const { name, size = 16, class: className } = Astro.props;
+const Component = iconRegistry[name];
+---
+
+<Component size={size} className={className} />

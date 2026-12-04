@@ -1,0 +1,38 @@
+---
+import { getDictionary, localizePath, type Locale } from '../../i18n';
+import Button from '../ui/Button.astro';
+import Icon from '../ui/Icon.astro';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const dict = getDictionary(locale);
+---
+
+<section
+  id="developer-mode"
+  aria-labelledby="devmode-heading"
+  data-reveal="true"
+  class="card-interactive flex flex-col gap-gutter-md rounded-lg border border-primary bg-surface-container-low p-gutter-lg dark:bg-surface-container-high"
+>
+  <div class="flex items-center justify-between gap-gutter-sm">
+    <span class="font-mono text-mono-sm text-primary">{dict.devMode.prompt}</span>
+    <Icon name="monitor" size={22} class="text-primary" />
+  </div>
+  <div class="flex flex-col gap-gutter-xs">
+    <h2 id="devmode-heading" class="font-display text-headline-sm text-on-surface">
+      {dict.devMode.title}
+    </h2>
+    <p class="text-body-sm text-on-surface-variant">{dict.devMode.description}</p>
+  </div>
+  <Button
+    variant="primary"
+    href={localizePath('/desktop/', locale)}
+    class="transition-transform duration-150 active:scale-[0.98]"
+  >
+    <Icon name="terminal" size={18} />
+    <span>{dict.devMode.launch}</span>
+  </Button>
+</section>

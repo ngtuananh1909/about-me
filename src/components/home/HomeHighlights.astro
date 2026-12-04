@@ -1,0 +1,168 @@
+---
+import { formatMessage } from '../../i18n/format';
+import { getDictionary, localizePath, type Locale } from '../../i18n';
+import type { StatsSnapshot } from '../../features/developer-stats/types';
+import type { ExperienceView } from '../../lib/content/types';
+import Tag from '../ui/Tag.astro';
+
+interface Props {
+  experience: ExperienceView[];
+  snapshot: StatsSnapshot;
+  githubLogin: string;
+  githubUrl: string;
+  leetcodeUrl?: string;
+  locale: Locale;
+}
+
+const { experience, snapshot, githubLogin, githubUrl, leetcodeUrl, locale } = Astro.props;
+const dict = getDictionary(locale);
+const t = dict.developerActivity;
+const gh = snapshot.github;
+const updatedLabel = formatMessage(dict.common.lastUpdated, {
+  time: snapshot.generatedAt.slice(0, 10),
+});
+const leadEntry = experience[0];
+---
+
+<section
+  id="activity"
+  aria-labelledby="activity-heading"
+  data-developer-activity
+  data-github-login={githubLogin}
+  data-last-updated-template={dict.common.lastUpdated}
+  class="w-full bg-surface-container-low py-gutter-xl"
+>
+  <div class="mx-auto flex w-full max-w-4xl flex-col gap-gutter-md px-gutter-md md:px-page-margin">
+    <div class="flex flex-wrap items-baseline justify-between gap-gutter-sm">
+      <h2 id="activity-heading" class="font-display text-title-lg text-on-surface">
+        {dict.experience.title} & {t.title}
+      </h2>
+      <a
+        href={localizePath('/desktop/?app=stats', locale)}
+        class="text-label-lg font-medium text-secondary hover:underline"
+      >
+        {t.openStatsApp}
+      </a>
+    </div>
+
+    <div class="grid grid-cols-1 gap-gutter-md md:grid-cols-2" data-reveal="true">
+      {leadEntry && (
+        <article class="card-interactive flex flex-col justify-between gap-gutter-sm rounded-sm bg-surface-container-lowest p-gutter-lg">
+          <div class="flex flex-col gap-gutter-sm">
+            <h3 class="font-display text-headline-sm font-bold text-on-surface">
+              {leadEntry.name}
+            </h3>
+            <p class="flex flex-wrap items-center gap-gutter-sm text-body-md text-on-surface-variant">
+              <span>{leadEntry.period}</span>
+              <span aria-hidden="true">|</span>
+              <span>{leadEntry.role}</span>
+            </p>
+            <p class="text-body-md text-on-surface-variant">{leadEntry.summary}</p>
+          </div>
+          <ul class="flex flex-wrap gap-gutter-xs pt-gutter-xs">
+            {leadEntry.stack.slice(0, 5).map((item) => (
+              <li>
+                <Tag>{item}</Tag>
+              </li>
+            ))}
+          </ul>
+        </article>
+      )}
+
+      <article class="card-interactive flex flex-col justify-between gap-gutter-sm rounded-sm bg-surface-container-lowest p-gutter-lg">
+        <div class="flex flex-col gap-gutter-sm">
+          <div class="flex flex-wrap items-baseline justify-between gap-gutter-xs">
+            <h3 class="font-display text-headline-sm font-bold text-on-surface">
+              <a href={githubUrl} target="_blank" rel="noopener noreferrer" class="hover:underline">
+                {t.githubTitle} (@{githubLogin})
+                <span class="sr-only"> {dict.common.opensInNewTab}</span>
+              </a>
+            </h3>
+            <div class="flex items-center gap-gutter-xs">
+              {snapshot.origin === 'fixture' && (
+                <span class="rounded-full border border-warning bg-surface-container-high px-2.5 py-0.5 text-label-xs text-on-surface">
+                  {t.fixtureBadge}
+                </span>
+              )}
+              <span data-stats-updated class="font-mono text-mono-sm text-on-surface-variant">
+                {updatedLabel}
+              </span>
+            </div>
+          </div>
+
+          {gh ? (
+            <dl class="grid grid-cols-2 gap-gutter-sm py-gutter-xs">
+              <div>
+                <dt class="text-label-md text-on-surface-variant">{t.publicRepos}</dt>
+                <dd
+                  data-stats-repos
+                  class="font-display text-headline-sm font-semibold text-on-surface"
+                >
+                  {gh.publicRepos}
+                </dd>
+              </div>
+              <div>
+                <dt class="text-label-md text-on-surface-variant">{t.followers}</dt>
+                <dd
+                  data-stats-followers
+                  class="font-display text-headline-sm font-semibold text-on-surface"
+                >
+                  {gh.followers}
+                </dd>
+              </div>
+            </dl>
+          ) : (
+            <p class="text-body-md text-on-surface-variant">{t.unavailable}</p>
+          )}
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-gutter-xs border-t border-outline-variant/60 pt-gutter-sm">
+          <span class="text-body-sm text-on-surface-variant">{t.codeforcesUnlinked}</span>
+          {leetcodeUrl && (
+            <a
+              href={leetcodeUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex min-h-11 items-center text-label-md font-medium text-secondary hover:underline md:min-h-8"
+            >
+              {t.leetcodeLink}
+              <span class="sr-only"> {dict.common.opensInNewTab}</span>
+            </a>
+          )}
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<script>
+  const section = document.querySelector<HTMLElement>('[data-developer-activity]');
+  const login = section?.dataset.githubLogin;
+  const tpl = section?.dataset.lastUpdatedTemplate;
+  if (section && login && tpl) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 6000);
+    fetch(`https://api.github.com/users/${encodeURIComponent(login)}`, {
+      signal: controller.signal,
+      headers: { accept: 'application/vnd.github+json' },
+    })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data: { public_repos?: unknown; followers?: unknown } | null) => {
+        if (!data || typeof data.public_repos !== 'number') return;
+        const reposEl = section.querySelector('[data-stats-repos]');
+        const followersEl = section.querySelector('[data-stats-followers]');
+        const updatedEl = section.querySelector('[data-stats-updated]');
+        if (reposEl) reposEl.textContent = String(data.public_repos);
+        if (followersEl && typeof data.followers === 'number') {
+          followersEl.textContent = String(data.followers);
+        }
+        if (updatedEl) {
+          updatedEl.textContent = tpl.replace('{time}', new Date().toISOString().slice(0, 10));
+        }
+      })
+      .catch(() => {
+        // Offline or rate-limited: keep the server-rendered snapshot silently.
+      })
+      .finally(() => clearTimeout(timer));
+  }
+</script>

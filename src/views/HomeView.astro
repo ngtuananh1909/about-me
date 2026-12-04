@@ -1,0 +1,67 @@
+---
+import Achievements from '../components/home/Achievements.astro';
+import CurrentFocus from '../components/home/CurrentFocus.astro';
+import DevModeCard from '../components/home/DevModeCard.astro';
+import ExperienceTimeline from '../components/home/ExperienceTimeline.astro';
+import FeaturedProjects from '../components/home/FeaturedProjects.astro';
+import Hero from '../components/home/Hero.astro';
+import HomeHighlights from '../components/home/HomeHighlights.astro';
+import TechStack from '../components/home/TechStack.astro';
+import { getCachedBuildStatsSnapshot } from '../features/developer-stats/snapshot.server';
+import { getDictionary, type Locale } from '../i18n';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import {
+  getAchievements,
+  getExperience,
+  getFeaturedProjects,
+  getProfile,
+  getSkillCategories,
+} from '../lib/content/queries';
+import { pickRecentlyUpdated } from '../lib/projects/recent';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const dict = getDictionary(locale);
+const [profile, featured, categories, experience, achievements] = await Promise.all([
+  getProfile(locale),
+  getFeaturedProjects(locale),
+  getSkillCategories(locale),
+  getExperience(locale),
+  getAchievements(locale),
+]);
+// "Current focus" is derived from the data: the two featured projects touched most recently.
+const recent = pickRecentlyUpdated(featured, 2);
+const statsSnapshot = await getCachedBuildStatsSnapshot(
+  profile.githubLogin,
+  profile.codeforcesHandle,
+);
+---
+
+<BaseLayout title={dict.seo.homeTitle} description={dict.seo.homeDescription} bleed={true}>
+  <Hero profile={profile} locale={locale} />
+  <HomeHighlights
+    experience={experience}
+    snapshot={statsSnapshot}
+    githubLogin={profile.githubLogin}
+    githubUrl={profile.links.github}
+    leetcodeUrl={profile.links.leetcode}
+    locale={locale}
+  />
+  <FeaturedProjects projects={featured} locale={locale} />
+  <div class="w-full bg-surface-container-low py-gutter-xl">
+    <div class="mx-auto w-full max-w-4xl px-gutter-md md:px-page-margin">
+      <TechStack categories={categories} locale={locale} />
+    </div>
+  </div>
+  <div class="mx-auto flex w-full max-w-4xl flex-col gap-section px-gutter-md py-gutter-xl md:px-page-margin">
+    <ExperienceTimeline entries={experience} locale={locale} />
+    <Achievements achievements={achievements} locale={locale} />
+    <div class="grid grid-cols-1 gap-gutter-md md:grid-cols-2">
+      <CurrentFocus text={profile.currentFocus} recent={recent} locale={locale} />
+      <DevModeCard locale={locale} />
+    </div>
+  </div>
+</BaseLayout>

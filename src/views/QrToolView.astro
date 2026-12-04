@@ -1,0 +1,39 @@
+---
+import Icon from '../components/ui/Icon.astro';
+import SectionHeader from '../components/ui/SectionHeader.astro';
+import { QrGenerator } from '../features/qr-generator/QrGenerator';
+import { getDictionary, type Locale } from '../i18n';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const dict = getDictionary(locale);
+---
+
+<BaseLayout title={dict.seo.qrTitle} description={dict.seo.qrDescription}>
+  <section class="mx-auto flex w-full max-w-3xl flex-col gap-gutter-lg">
+    <SectionHeader
+      level={1}
+      id="qr-title"
+      title={dict.qr.title}
+      description={dict.qr.description}
+    />
+
+    <!-- The card echoes the Stitch window frame: a quiet title bar, then the tool. -->
+    <div class="overflow-hidden rounded-xl border border-primary/60 bg-surface-container-lowest shadow-xl dark:bg-surface-container">
+      <div class="flex items-center gap-gutter-sm border-b border-outline-variant bg-surface-container-low px-gutter-md py-gutter-sm font-mono text-mono-md text-on-surface">
+        <Icon name="qr-code" size={18} class="text-primary" />
+        <span>qr-gen</span>
+      </div>
+      <div class="p-gutter-lg max-sm:p-gutter-md">
+        <QrGenerator client:load dict={dict.qr} variant="page" />
+        <noscript>
+          <p class="text-body-md text-on-surface-variant">{dict.qr.noscript}</p>
+        </noscript>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

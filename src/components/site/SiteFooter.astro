@@ -1,0 +1,42 @@
+---
+import { getDictionary, localizePath, type Locale } from '../../i18n';
+import { buildContactLinks } from '../../lib/content/contacts';
+import { getProfile } from '../../lib/content/queries';
+import ExternalLink from '../ui/ExternalLink.astro';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const dict = getDictionary(locale).footer;
+const profile = await getProfile(locale);
+const contacts = buildContactLinks(profile.links, dict);
+
+const linkClass =
+  'inline-flex min-h-11 items-center gap-1.5 rounded-control border border-outline-variant bg-surface-container-low px-3.5 py-1.5 text-label-md font-medium text-on-surface transition-colors hover:border-primary hover:text-primary lg:min-h-9';
+---
+
+<footer
+  id="contact"
+  class="mx-auto flex w-full max-w-5xl flex-col items-center gap-gutter-md border-t border-outline-variant px-gutter-md pb-24 pt-gutter-xl text-center md:px-page-margin"
+>
+  <h2 class="font-display text-title-sm font-semibold text-on-surface">{dict.contact}</h2>
+  <nav aria-label={dict.contact}>
+    <ul class="flex flex-wrap items-center justify-center gap-gutter-sm">
+      {contacts.map((contact) => (
+        <li>
+          <ExternalLink href={contact.href} label={contact.label} icon={false} class={linkClass} />
+        </li>
+      ))}
+      <li>
+        <a href={localizePath('/tools/qr/', locale)} class={linkClass}>
+          {dict.qrTool}
+        </a>
+      </li>
+    </ul>
+  </nav>
+  <p class="text-body-sm text-on-surface-variant">
+    {profile.name} ({profile.nickname}) · {dict.builtWith}
+  </p>
+</footer>

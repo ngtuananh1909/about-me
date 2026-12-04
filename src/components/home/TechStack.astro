@@ -1,0 +1,91 @@
+---
+import { getDictionary, localizePath, type Locale } from '../../i18n';
+import type { SkillCategoryView } from '../../lib/content/types';
+import Icon from '../ui/Icon.astro';
+import type { IconName } from '../ui/icons';
+import SectionHeader from '../ui/SectionHeader.astro';
+import Tag from '../ui/Tag.astro';
+
+interface Props {
+  categories: SkillCategoryView[];
+  locale: Locale;
+}
+
+const { categories, locale } = Astro.props;
+const dict = getDictionary(locale);
+
+const icons: Record<string, IconName> = {
+  languages: 'code',
+  frontend: 'layout-grid',
+  backend: 'server',
+  databases: 'database',
+  'systems-devops': 'terminal',
+  'testing-practices': 'flask',
+  algorithms: 'sigma',
+};
+
+// Seven cards fill every row of a 3-column grid when the first and last are double width
+// (2+1, 1+1+1, 1+2) and every row of a 2-column grid when only the first is.
+const spans: Record<string, string> = {
+  languages: 'md:col-span-2',
+  algorithms: 'lg:col-span-2',
+};
+---
+
+<section id="tech-stack" aria-labelledby="tech-stack-heading" class="flex flex-col gap-gutter-lg">
+  <!-- Old links to /#skills keep working: the first version of the site used that id. -->
+  <span id="skills" class="block h-0"></span>
+  <SectionHeader
+    id="tech-stack-heading"
+    title={dict.skills.title}
+    description={dict.skills.description}
+  />
+  <div class="grid grid-cols-1 gap-gutter-md md:grid-cols-2 lg:grid-cols-3">
+    {categories.map((category, index) => (
+      <article
+        data-testid="skill-category"
+        data-reveal="true"
+        data-reveal-delay={String(Math.min(index * 50, 200))}
+        class:list={[
+          'card-interactive flex flex-col gap-gutter-sm rounded-sm bg-surface-container-lowest p-gutter-md lg:p-gutter-lg',
+          spans[category.id],
+        ]}
+      >
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm text-primary">
+            <Icon name={icons[category.id] ?? 'code'} size={20} />
+            <h3 class="font-display text-title-md text-on-surface">{category.title}</h3>
+          </div>
+          <span class="font-mono text-mono-sm text-on-surface-variant">
+            {category.skills.length}
+          </span>
+        </div>
+        <p class="text-body-sm text-on-surface-variant">{category.description}</p>
+        <ul class="flex flex-wrap gap-gutter-xs pt-gutter-xs">
+          {category.skills.map((skill) => (
+            <li>
+              <Tag>{skill}</Tag>
+            </li>
+          ))}
+        </ul>
+        {category.evidence.length > 0 && (
+          <div class="mt-auto flex flex-wrap items-center gap-x-gutter-sm border-t border-outline-variant/60 pt-gutter-sm">
+            <span class="text-label-md text-on-surface-variant">{dict.skills.evidenceLabel}</span>
+            <ul class="flex flex-wrap gap-x-gutter-xs">
+              {category.evidence.map((project) => (
+                <li>
+                  <a
+                    href={localizePath(`/projects/${project.slug}/`, locale)}
+                    class="inline-flex min-h-11 items-center rounded-control px-gutter-xs text-label-md text-primary hover:underline md:min-h-8"
+                  >
+                    {project.title}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+      </article>
+    ))}
+  </div>
+</section>
