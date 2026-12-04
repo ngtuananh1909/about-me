@@ -325,10 +325,7 @@ test.describe('SEO head', () => {
       'href',
       `${SITE}/`,
     );
-    await expect(page.locator('meta[property="og:title"]')).toHaveAttribute(
-      'content',
-      /Nguyen Tuan Anh/,
-    );
+    await expect(page.locator('meta[property="og:title"]')).toHaveAttribute('content', 'Billy');
     await expect(page.locator('meta[property="og:locale"]')).toHaveAttribute('content', 'en_US');
     await expect(page.locator('meta[property="og:locale:alternate"]')).toHaveAttribute(
       'content',
@@ -343,8 +340,10 @@ test.describe('SEO head', () => {
 
   test('Vietnamese home points its canonical at itself', async ({ page }) => {
     await page.goto('/vi/');
+    await expect(page).toHaveTitle('Billy');
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', `${SITE}/vi/`);
     await expect(page.locator('meta[property="og:locale"]')).toHaveAttribute('content', 'vi_VN');
+    await expect(page.locator('link[rel="icon"]')).toHaveAttribute('href', /\/_astro\/.+\.png/);
   });
 
   test('quick contact floating dock is immediately visible and opens its popup', async ({

@@ -5,7 +5,7 @@
  */
 export const en = {
   seo: {
-    homeTitle: 'Nguyen Tuan Anh (Billy): Software Engineer',
+    homeTitle: 'Billy',
     projectTitle: '{name} | Nguyen Tuan Anh (Billy)',
     projectsTitle: 'Projects | Nguyen Tuan Anh (Billy)',
     projectsDescription:

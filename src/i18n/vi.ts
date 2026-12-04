@@ -3,7 +3,7 @@ import type { Dictionary } from './types';
 /** Vietnamese interface text. Written by the assistant; the owner reviews it (CONTENT-TODO.md). */
 export const vi: Dictionary = {
   seo: {
-    homeTitle: 'Nguyen Tuan Anh (Billy): Kỹ sư phần mềm',
+    homeTitle: 'Billy',
     projectTitle: '{name} | Nguyen Tuan Anh (Billy)',
     projectsTitle: 'Dự án | Nguyen Tuan Anh (Billy)',
     projectsDescription:

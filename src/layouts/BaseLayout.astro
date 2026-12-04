@@ -1,5 +1,5 @@
 ---
-import { Font } from 'astro:assets';
+import { Font, getImage } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import ImageViewer from '../components/site/ImageViewer.astro';
 import QuickContact from '../components/site/QuickContact.astro';
@@ -52,8 +52,11 @@ const {
 const locale = getLocaleFromPath(Astro.url.pathname);
 const dict = getDictionary(locale);
 
-// The portrait doubles as the default social preview image.
+// The portrait doubles as the default social preview image; the anime avatar powers the tab icon.
 const profile = await getProfile(locale);
+const favicon = profile.animeAvatar
+  ? await getImage({ src: profile.animeAvatar, width: 64, height: 64, format: 'png' })
+  : undefined;
 ---
 
 <!doctype html>
@@ -72,7 +75,11 @@ const profile = await getProfile(locale);
       alternates={alternates}
       noindex={noindex}
     />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link
+      rel="icon"
+      href={favicon ? favicon.src : '/favicon.svg'}
+      type={favicon ? 'image/png' : 'image/svg+xml'}
+    />
     <Font cssVariable="--font-inter" preload />
     <Font cssVariable="--font-space-grotesk" preload />
     <Font cssVariable="--font-jetbrains-mono" />
