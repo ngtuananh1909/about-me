@@ -115,7 +115,7 @@ describe('profile', () => {
     expect(links.github).toBe('https://github.com/ngtuananh1909');
     expect(profile.codeforcesHandle).toBeUndefined();
     expect(links.codeforces).toBeUndefined();
-    expect(links.linkedin).toBeUndefined();
+    expect(links.linkedin).toBe('https://www.linkedin.com/in/billytuanh/');
     expect(links.resume).toBeUndefined();
   });
 

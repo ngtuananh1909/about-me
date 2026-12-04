@@ -8,8 +8,8 @@
         "vi": ["Kỹ sư phần mềm", "Người dùng Linux", "Lập trình thi đấu"]
       },
       "intro": {
-        "en": "Building practical web applications, developer utilities, and custom Arch Linux workflows with a focus on clean architecture and reliability.",
-        "vi": "Xây dựng ứng dụng web thực tế, công cụ cho lập trình viên và quy trình làm việc trên Arch Linux, chú trọng kiến trúc rõ ràng và độ tin cậy."
+        "en": "Becoming yourself who you want.",
+        "vi": "Trở thành phiên bản mà bạn mong muốn."
       },
       "education": {
         "en": "Software engineering student at Ton Duc Thang University",
@@ -24,6 +24,7 @@
       "links": {
         "github": "https://github.com/ngtuananh1909",
         "email": "mailto:nta1909k7@gmail.com",
+        "linkedin": "https://www.linkedin.com/in/billytuanh/",
         "leetcode": "https://leetcode.com/u/nta1909k7/",
         "discord": "https://discord.com/users/1212307451991433218",
         "facebook": "https://www.facebook.com/tuan.anh.19092007",

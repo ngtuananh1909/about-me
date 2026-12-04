@@ -21,7 +21,7 @@ test.describe('hero', () => {
     await expect(hero).toContainText('Software Engineer');
     await expect(hero).toContainText('Linux Enthusiast');
     await expect(hero).toContainText('Competitive Programmer');
-    await expect(hero).toContainText('Arch Linux');
+    await expect(hero).toContainText('Becoming yourself who you want');
   });
 
   test('uses the optimized portrait at an explicit 240x240 and loads it eagerly', async ({

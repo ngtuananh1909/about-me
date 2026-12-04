@@ -224,7 +224,9 @@ test.describe('header and footer', () => {
     await expect(page.locator('#main')).toBeFocused();
   });
 
-  test('the footer has the contact links and no phone, LinkedIn or resume', async ({ page }) => {
+  test('the footer has the contact links including LinkedIn and no phone or resume', async ({
+    page,
+  }) => {
     await page.goto('/');
     const footer = page.getByRole('contentinfo');
     await expect(footer.getByRole('link', { name: 'Email' })).toHaveAttribute(
@@ -235,7 +237,10 @@ test.describe('header and footer', () => {
       'href',
       'https://github.com/ngtuananh1909',
     );
-    await expect(footer.getByRole('link', { name: /LinkedIn/ })).toHaveCount(0);
+    await expect(footer.getByRole('link', { name: /LinkedIn/ })).toHaveAttribute(
+      'href',
+      'https://www.linkedin.com/in/billytuanh/',
+    );
     await expect(footer.locator('a[href^="tel:"]')).toHaveCount(0);
     await expect(footer).toHaveAttribute('id', 'contact');
   });
