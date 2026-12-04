@@ -23,7 +23,7 @@ test.describe('hero', () => {
     await expect(hero).toContainText('Arch Linux');
   });
 
-  test('uses the optimized portrait at an explicit 80x80 and loads it eagerly', async ({
+  test('uses the optimized portrait at an explicit 240x240 and loads it eagerly', async ({
     page,
   }) => {
     await page.goto('/');
@@ -32,8 +32,8 @@ test.describe('hero', () => {
       'src',
       /\/_astro\/portrait-headshot\..+\.(webp|avif|jpg)/,
     );
-    await expect(portrait).toHaveAttribute('width', '80');
-    await expect(portrait).toHaveAttribute('height', '80');
+    await expect(portrait).toHaveAttribute('width', '240');
+    await expect(portrait).toHaveAttribute('height', '240');
     await expect(portrait).toHaveAttribute('loading', 'eager');
     await expect(portrait).toHaveAttribute('fetchpriority', 'high');
   });
@@ -61,35 +61,21 @@ test.describe('hero', () => {
 });
 
 test.describe('featured projects', () => {
-  test('shows the six approved projects in order with the right card sizes', async ({ page }) => {
+  test('shows the top three featured projects in order as editorial rows', async ({ page }) => {
     await page.goto('/');
-    await expect(cards(page)).toHaveCount(6);
+    await expect(cards(page)).toHaveCount(3);
     const titles = await cards(page).getByRole('heading', { level: 3 }).allTextContents();
-    expect(titles).toEqual(FEATURED.map((item) => item.title));
-    const sizes = await cards(page).evaluateAll((nodes) =>
-      nodes.map((node) => node.getAttribute('data-size')),
-    );
-    expect(sizes).toEqual(FEATURED.map((item) => item.size));
+    expect(titles.map((t) => t.trim())).toEqual(FEATURED.slice(0, 3).map((item) => item.title));
   });
 
-  test('the first card is the dominant FinPilot card', async ({ page }) => {
+  test('the first row is FinPilot with MoMo Tech Contest 2026 context', async ({ page }) => {
     await page.goto('/');
     const first = cards(page).first();
-    await expect(first).toHaveAttribute('data-size', 'feature');
     await expect(first).toHaveAttribute('data-slug', 'finpilot');
     await expect(first).toContainText('MoMo Tech Contest 2026');
   });
 
-  test('puts the project section within the first 1280x800 viewport', async ({ page }) => {
-    await page.setViewportSize({ width: 1280, height: 800 });
-    await page.goto('/');
-    const heading = await page.locator('#projects-heading').boundingBox();
-    expect(heading!.y).toBeLessThan(500);
-    const feature = await cards(page).first().boundingBox();
-    expect(feature!.y).toBeLessThan(800);
-  });
-
-  test('lays out the Bento grid on a 1280px screen: 8+4 then four compact cards', async ({
+  test('lays out the featured works as stacked horizontal rows on a 1280px screen', async ({
     page,
   }) => {
     await page.setViewportSize({ width: 1280, height: 800 });
@@ -100,28 +86,10 @@ test.describe('featured projects', () => {
         return { x: Math.round(rect.x), y: Math.round(rect.y), width: Math.round(rect.width) };
       }),
     );
-    const [feature, medium, ...compact] = boxes;
-    expect(feature.y).toBe(medium.y);
-    expect(feature.width).toBeGreaterThan(medium.width * 1.8);
-    expect(new Set(compact.map((box) => box.y)).size).toBe(1);
-    expect(compact[0].y).toBeGreaterThan(feature.y);
-    expect(compact.every((box) => Math.abs(box.width - compact[0].width) <= 1)).toBe(true);
-  });
-
-  test('aligns the titles and footers of the four compact cards', async ({ page }) => {
-    await page.setViewportSize({ width: 1280, height: 800 });
-    await page.goto('/');
-    const cardsBySize = page.locator('[data-testid="project-card"][data-size="compact"]');
-    expect(await cardsBySize.count()).toBe(4);
-    const titleTops = await cardsBySize
-      .getByRole('heading', { level: 3 })
-      .evaluateAll((nodes) => nodes.map((node) => Math.round(node.getBoundingClientRect().top)));
-    // A card without a context tag (Scrum) must not pull its title above its neighbours.
-    expect(new Set(titleTops).size).toBe(1);
-    const linkTops = await cardsBySize
-      .getByRole('link', { name: 'Case Study' })
-      .evaluateAll((nodes) => nodes.map((node) => Math.round(node.getBoundingClientRect().top)));
-    expect(new Set(linkTops).size).toBe(1);
+    expect(boxes).toHaveLength(3);
+    expect(new Set(boxes.map((b) => b.x)).size).toBe(1);
+    expect(boxes[1].y).toBeGreaterThan(boxes[0].y);
+    expect(boxes[2].y).toBeGreaterThan(boxes[1].y);
   });
 
   test('keeps every Case Study link on a single line', async ({ page }) => {
@@ -130,7 +98,7 @@ test.describe('featured projects', () => {
     const heights = await cards(page)
       .getByRole('link', { name: 'Case Study' })
       .evaluateAll((nodes) => nodes.map((node) => node.getBoundingClientRect().height));
-    expect(heights).toHaveLength(6);
+    expect(heights).toHaveLength(3);
     for (const height of heights) expect(height).toBeLessThanOrEqual(40);
   });
 
@@ -138,7 +106,7 @@ test.describe('featured projects', () => {
     await page.setViewportSize({ width: 768, height: 1024 });
     await page.goto('/');
     const box = await page.locator('#hero-heading').boundingBox();
-    expect(box!.height).toBeLessThanOrEqual(48);
+    expect(box!.height).toBeLessThanOrEqual(56);
   });
 
   test('stacks into one column on a phone with no horizontal overflow @mobile', async ({
@@ -190,10 +158,10 @@ test.describe('featured projects', () => {
       '/projects/finpilot/',
     );
 
-    const slayer = cards(page).filter({ hasText: 'Deadline Slayer' });
-    await expect(slayer.getByRole('link', { name: /Live demo/ })).toHaveAttribute(
+    const tkb = cards(page).filter({ hasText: 'Tool-Check-TKB' });
+    await expect(tkb.getByRole('link', { name: /Repository/ })).toHaveAttribute(
       'href',
-      'https://deadlineslayer.vercel.app/',
+      'https://github.com/ngtuananh1909/tool-check-tkb',
     );
 
     const scrum = cards(page)
@@ -218,7 +186,7 @@ test.describe('featured projects', () => {
   }) => {
     await page.goto('/');
     const placeholders = page.locator('[data-placeholder]');
-    expect(await placeholders.count()).toBe(2);
+    expect(await placeholders.count()).toBe(3);
     await expect(placeholders.first()).toContainText('Project screenshot coming soon');
     await expect(page.getByText('Sample content')).toHaveCount(0);
   });
@@ -226,7 +194,7 @@ test.describe('featured projects', () => {
   test('shows status and context tags from the data only', async ({ page }) => {
     await page.goto('/');
     await expect(cards(page).first()).toContainText('Competition');
-    await expect(cards(page).filter({ hasText: 'Deadline Slayer' })).toContainText('Team');
+    await expect(cards(page).filter({ hasText: 'Tool-Check-TKB' })).toContainText('Personal');
     // No project has a verified status, so none may claim "Live".
     await expect(cards(page).getByText('Live', { exact: true })).toHaveCount(0);
   });
@@ -260,10 +228,10 @@ test.describe('Vietnamese home', () => {
     await expect(cards(page).first()).toContainText('Cuộc thi');
   });
 
-  test('keeps the same six projects in the same order', async ({ page }) => {
+  test('keeps the same three featured projects in the same order', async ({ page }) => {
     await page.goto('/vi/');
     const titles = await cards(page).getByRole('heading', { level: 3 }).allTextContents();
-    expect(titles).toEqual(FEATURED.map((item) => item.title));
+    expect(titles.map((t) => t.trim())).toEqual(FEATURED.slice(0, 3).map((item) => item.title));
   });
 
   test('does not overflow at 320px with Vietnamese text @mobile', async ({ page }) => {

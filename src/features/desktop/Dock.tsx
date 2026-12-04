@@ -39,7 +39,7 @@ export function Dock({ label, openText, items, onOpen }: DockProps) {
               }`}
             >
               <span
-                className={`flex size-10 items-center justify-center rounded-md border transition-state ${
+                className={`flex size-10 items-center justify-center rounded-md border transition-state motion-safe:transition-transform motion-safe:duration-150 motion-safe:group-hover:-translate-y-1 group-active:scale-95 ${
                   focused
                     ? 'border-primary bg-primary/15'
                     : 'border-outline-variant bg-surface-container-lowest group-hover:border-primary/60'
@@ -56,7 +56,7 @@ export function Dock({ label, openText, items, onOpen }: DockProps) {
               {/* A dot under every open app, including minimized ones. */}
               <span
                 aria-hidden="true"
-                className={`size-1 rounded-full ${open ? 'bg-primary' : 'bg-transparent'}`}
+                className={`h-1 rounded-full transition-all duration-150 ${open ? 'w-3 bg-primary' : 'w-1 bg-transparent'}`}
               />
             </button>
           </li>

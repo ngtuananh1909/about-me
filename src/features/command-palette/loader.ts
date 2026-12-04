@@ -23,44 +23,47 @@ function applyPlatformLabels(triggers: HTMLElement[]): void {
   }
 }
 
+let paletteModule: PaletteModule | null = null;
+let palettePending: Promise<PaletteModule> | null = null;
+let paletteLoading = false;
+let keydownBound = false;
+
+function loadPalette(): Promise<PaletteModule> {
+  palettePending ??= importPalette().catch((error: unknown) => {
+    palettePending = null; // allow a retry, for example after a dropped connection
+    throw error;
+  });
+  return palettePending;
+}
+
+async function togglePalette(opener: HTMLElement | null): Promise<void> {
+  try {
+    if (!paletteModule) {
+      // Presses made while the first load is still running repeat the same request. Counting
+      // them would open the palette and then close it again before the visitor sees it.
+      if (paletteLoading) return;
+      paletteLoading = true;
+      try {
+        paletteModule = await loadPalette();
+      } finally {
+        paletteLoading = false;
+      }
+    }
+    if (paletteModule.isPaletteOpen()) paletteModule.closePalette();
+    else paletteModule.openPalette(opener);
+  } catch {
+    // The palette is an enhancement. If it cannot load, the page keeps working without it.
+  }
+}
+
 export function setupPalette(): void {
   const triggers = [...document.querySelectorAll<HTMLElement>('[data-palette-trigger]')];
   applyPlatformLabels(triggers);
 
-  let pending: Promise<PaletteModule> | null = null;
-  const load = (): Promise<PaletteModule> => {
-    pending ??= importPalette().catch((error: unknown) => {
-      pending = null; // allow a retry, for example after a dropped connection
-      throw error;
-    });
-    return pending;
-  };
-
-  let palette: PaletteModule | null = null;
-  let loading = false;
-
-  const toggle = async (opener: HTMLElement | null) => {
-    try {
-      if (!palette) {
-        // Presses made while the first load is still running repeat the same request. Counting
-        // them would open the palette and then close it again before the visitor sees it.
-        if (loading) return;
-        loading = true;
-        try {
-          palette = await load();
-        } finally {
-          loading = false;
-        }
-      }
-      if (palette.isPaletteOpen()) palette.closePalette();
-      else palette.openPalette(opener);
-    } catch {
-      // The palette is an enhancement. If it cannot load, the page keeps working without it.
-    }
-  };
-
   for (const trigger of triggers) {
-    const prefetch = () => void load().catch(() => undefined);
+    if (trigger.dataset.paletteBound === 'true') continue;
+    trigger.dataset.paletteBound = 'true';
+    const prefetch = () => void loadPalette().catch(() => undefined);
     trigger.addEventListener('pointerenter', prefetch, { once: true });
     trigger.addEventListener('focus', prefetch, { once: true });
     trigger.addEventListener('click', () => {
@@ -68,9 +71,12 @@ export function setupPalette(): void {
       // the element named in data-palette-return-focus (the menu button) instead.
       const selector = trigger.dataset.paletteReturnFocus;
       const returnTo = selector ? document.querySelector<HTMLElement>(selector) : trigger;
-      void toggle(returnTo);
+      void togglePalette(returnTo);
     });
   }
+
+  if (keydownBound) return;
+  keydownBound = true;
 
   document.addEventListener('keydown', (event) => {
     if (!isPaletteShortcut(event)) return;
@@ -78,6 +84,8 @@ export function setupPalette(): void {
     event.preventDefault();
     // A held key repeats keydown; toggling on every repeat would make the palette flicker.
     if (event.repeat) return;
-    void toggle(document.activeElement instanceof HTMLElement ? document.activeElement : null);
+    void togglePalette(
+      document.activeElement instanceof HTMLElement ? document.activeElement : null,
+    );
   });
 }

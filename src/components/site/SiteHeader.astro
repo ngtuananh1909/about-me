@@ -14,18 +14,17 @@ interface Props {
 const { locale, languageHref } = Astro.props;
 const dict = getDictionary(locale);
 
+const isProjects = Astro.url.pathname.includes('/projects');
 const links = [
-  { label: dict.nav.projects, href: localizePath('/#projects', locale) },
-  { label: dict.nav.techStack, href: localizePath('/#tech-stack', locale) },
-  { label: dict.nav.experience, href: localizePath('/#experience', locale) },
-  { label: dict.nav.achievements, href: localizePath('/#achievements', locale) },
+  { label: dict.nav.projects, href: localizePath('/projects/', locale), active: isProjects },
+  { label: dict.nav.developerMode, href: localizePath('/desktop/', locale), active: false },
+  { label: dict.footer.contact, href: '#contact', active: false },
 ];
-const developerMode = { label: dict.nav.developerMode, href: localizePath('/desktop/', locale) };
-const linkClass = 'text-label-lg text-on-surface-variant transition-state hover:text-primary';
+const linkClass = 'text-label-lg font-medium transition-state hover:text-primary';
 ---
 
-<header class="sticky top-0 z-30 px-gutter-md pt-gutter-md md:px-page-margin">
-  <div class="relative mx-auto flex max-w-6xl items-center justify-between gap-gutter-md rounded-lg border border-outline-variant bg-surface-container-lowest/95 px-gutter-md py-gutter-sm backdrop-blur-sm md:px-gutter-lg dark:bg-surface-container-low/95">
+<header class="sticky top-0 z-30 bg-surface/95 px-gutter-md py-gutter-md backdrop-blur-sm md:px-page-margin">
+  <div class="relative mx-auto flex max-w-5xl items-center justify-between gap-gutter-md">
     <a
       href={localizePath('/', locale)}
       aria-label={dict.nav.homeLabel}
@@ -36,37 +35,35 @@ const linkClass = 'text-label-lg text-on-surface-variant transition-state hover:
       <span class="hidden font-mono text-mono-sm text-primary sm:inline">NTA</span>
     </a>
 
-    <nav aria-label={dict.nav.primaryLabel} class="hidden items-center gap-gutter-lg lg:flex">
-      {links.map((link) => (
-        <a href={link.href} class={linkClass}>
-          {link.label}
-        </a>
-      ))}
-      <a
-        href={developerMode.href}
-        class="inline-flex items-center gap-gutter-xs text-label-lg text-primary transition-state hover:opacity-85"
-      >
-        <Icon name="square-terminal" size={16} />
-        <span>{developerMode.label}</span>
-      </a>
-    </nav>
+    <div class="flex items-center gap-gutter-lg">
+      <nav aria-label={dict.nav.primaryLabel} class="hidden items-center gap-gutter-lg lg:flex">
+        {links.map((link) => (
+          <a
+            href={link.href}
+            class:list={[linkClass, link.active ? 'text-primary' : 'text-on-surface']}
+          >
+            {link.label}
+          </a>
+        ))}
+      </nav>
 
-    <div class="flex items-center gap-gutter-sm">
-      <PaletteButton locale={locale} variant="header" />
-      <LanguageLink href={languageHref} />
-      <ThemeMenu />
-      <button
-        type="button"
-        aria-controls="mobile-menu"
-        aria-expanded="false"
-        aria-label={dict.nav.openMenu}
-        data-menu-toggle
-        data-label-open={dict.nav.openMenu}
-        data-label-close={dict.nav.closeMenu}
-        class="inline-flex size-11 items-center justify-center rounded-control border border-outline-variant bg-surface-container text-on-surface transition-state hover:border-primary lg:hidden"
-      >
-        <Icon name="menu" size={20} />
-      </button>
+      <div class="flex items-center gap-gutter-sm">
+        <PaletteButton locale={locale} variant="header" />
+        <LanguageLink href={languageHref} />
+        <ThemeMenu />
+        <button
+          type="button"
+          aria-controls="mobile-menu"
+          aria-expanded="false"
+          aria-label={dict.nav.openMenu}
+          data-menu-toggle
+          data-label-open={dict.nav.openMenu}
+          data-label-close={dict.nav.closeMenu}
+          class="inline-flex size-11 items-center justify-center rounded-control border border-outline-variant bg-surface-container text-on-surface transition-state hover:border-primary lg:hidden"
+        >
+          <Icon name="menu" size={20} />
+        </button>
+      </div>
     </div>
 
     <div
@@ -76,7 +73,7 @@ const linkClass = 'text-label-lg text-on-surface-variant transition-state hover:
     >
       <nav aria-label={dict.nav.menuLabel}>
         <ul class="flex flex-col">
-          {[...links, developerMode].map((link) => (
+          {links.map((link) => (
             <li>
               <a
                 href={link.href}

@@ -141,3 +141,11 @@ Stitch (`stitch_billy_portfolio_v2/`) is the visual reference. Each entry below 
 | Stitch | Build | Reason |
 | --- | --- | --- |
 | No 404 page or header config in Stitch | Bilingual terminal-styled `404.astro` (`noindex`, `alternates={false}`), `public/robots.txt`, and `vercel.json` with `Referrer-Policy: strict-origin-when-cross-origin`, `nosniff`, `X-Frame-Options: DENY`, and 308 redirects | `strict-origin-when-cross-origin` is required so the language redirect can check `document.referrer`. |
+
+## UI/UX & Motion Polish
+
+| Stitch | Build | Reason |
+| --- | --- | --- |
+| Empty dashed screenshot boxes on Bento cards without covers | `NeutralCover` renders a structured terminal/window preview frame from real metadata (`slug`, `kind`, top `stack` pills) with `"Project screenshot coming soon"` in the footer | Replaces blank placeholders with an honest visual anchor using verified project metadata. |
+| Static cards and instant page swaps | CSS `@view-transition { navigation: auto; }`, `IntersectionObserver` scroll-reveal (`transform`-only, zero `opacity: 0` below the fold), `.card-interactive` hover lift, and Developer Mode `window-enter` / Dock hover lift (`prefers-reduced-motion` disabled) | Adds tactile motion craft with 0 new runtime dependencies while keeping homepage initial JS at 2.16 KB gzip (`<= 15 KB`) and `axe-core` contrast intact. |
+| `uxui/` `#FF6464` coral & `"Recent posts"` blog band | Editorial `#ffffff` + `#edf7fa` + `#21243d` + `#142850` palette with WCAG-AA-calibrated `--primary: #c03232` (dark `--primary: #ff7b7b`); `HomeHighlights` renders Experience + Developer Activity in the 2-card `#edf7fa` band, followed by 3 `ProjectRow` Featured Works and Tech Stack / Experience / Achievements below | Matches `uxui/` editorial layout (`Home`, `Work`, `Work Detail`) without inventing fake blog posts, while passing `tokens-contrast.test.ts` and `axe-core` AA in both themes. |

@@ -59,21 +59,23 @@ function handleClose(dialog: HTMLDialogElement): void {
   if (opener && document.contains(opener)) opener.focus();
 }
 
-let bound = false;
+let documentBound = false;
 
 /** Wire the dialog and every [data-viewer-open] trigger. Safe to call more than once. */
 export function setupImageViewer(): void {
-  if (bound) return;
   const dialog = getViewer();
-  if (!dialog) return;
-  bound = true;
+  if (dialog && dialog.dataset.viewerBound !== 'true') {
+    dialog.dataset.viewerBound = 'true';
+    dialog.addEventListener('close', () => handleClose(dialog));
+    dialog.querySelector('[data-viewer-close]')?.addEventListener('click', () => dialog.close());
+    // A click on the backdrop is reported with the dialog itself as the target.
+    dialog.addEventListener('click', (event) => {
+      if (event.target === dialog) dialog.close();
+    });
+  }
 
-  dialog.addEventListener('close', () => handleClose(dialog));
-  dialog.querySelector('[data-viewer-close]')?.addEventListener('click', () => dialog.close());
-  // A click on the backdrop is reported with the dialog itself as the target.
-  dialog.addEventListener('click', (event) => {
-    if (event.target === dialog) dialog.close();
-  });
+  if (documentBound) return;
+  documentBound = true;
 
   document.addEventListener('click', (event) => {
     const trigger = (event.target as Element | null)?.closest<HTMLElement>('[data-viewer-open]');

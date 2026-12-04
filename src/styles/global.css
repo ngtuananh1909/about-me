@@ -15,36 +15,36 @@
   --success: #22c55e;
   --warning: #f59e0b;
 
-  --primary: #00628e;
+  --primary: #c03232;
   --on-primary: #ffffff;
-  --primary-container: #007cb3;
-  --on-primary-container: #fcfcff;
-  --secondary: #00687a;
+  --primary-container: #142850;
+  --on-primary-container: #ffffff;
+  --secondary: #007a99;
   --on-secondary: #ffffff;
-  --secondary-container: #57dffe;
-  --on-secondary-container: #006172;
-  --tertiary: #835100;
+  --secondary-container: #edf7fa;
+  --on-secondary-container: #142850;
+  --tertiary: #8a4b00;
   --on-tertiary: #ffffff;
   --error: #ba1a1a;
   --on-error: #ffffff;
   --error-container: #ffdad6;
   --on-error-container: #93000a;
-  --background: #faf8ff;
-  --on-background: #151b2b;
-  --surface: #faf8ff;
-  --surface-dim: #d4d9ef;
+  --background: #ffffff;
+  --on-background: #21243d;
+  --surface: #ffffff;
+  --surface-dim: #e2e8f0;
   --surface-container-lowest: #ffffff;
-  --surface-container-low: #f2f3ff;
-  --surface-container: #eaedff;
-  --surface-container-high: #e2e7fd;
-  --surface-container-highest: #dde2f8;
-  --on-surface: #151b2b;
-  --surface-variant: #dae3ed;
-  --on-surface-variant: #3f4850;
-  --outline: #6f7881;
-  --outline-variant: #bec8d1;
-  --inverse-surface: #2a3040;
-  --inverse-on-surface: #eef0ff;
+  --surface-container-low: #edf7fa;
+  --surface-container: #edf7fa;
+  --surface-container-high: #e2eef3;
+  --surface-container-highest: #d6e6ed;
+  --on-surface: #21243d;
+  --surface-variant: #e0e0e0;
+  --on-surface-variant: #3d4359;
+  --outline: #64748b;
+  --outline-variant: #e0e0e0;
+  --inverse-surface: #21243d;
+  --inverse-on-surface: #ffffff;
 }
 
 .dark {
@@ -54,36 +54,36 @@
   --success: #22c55e;
   --warning: #f59e0b;
 
-  --primary: #8bceff;
-  --on-primary: #00344e;
-  --primary-container: #2599d7;
-  --on-primary-container: #00273b;
-  --secondary: #4cd7f6;
-  --on-secondary: #003640;
-  --secondary-container: #03b5d3;
-  --on-secondary-container: #00424e;
-  --tertiary: #ffb962;
-  --on-tertiary: #472a00;
-  --error: #ffb4ab;
-  --on-error: #690005;
-  --error-container: #93000a;
-  --on-error-container: #ffdad6;
-  --background: #0d1322;
-  --on-background: #dde2f8;
-  --surface: #0d1322;
-  --surface-dim: #0d1322;
-  --surface-container-lowest: #080e1d;
-  --surface-container-low: #151b2b;
-  --surface-container: #191f2f;
-  --surface-container-high: #242a3a;
-  --surface-container-highest: #2f3445;
-  --on-surface: #dde2f8;
-  --surface-variant: #3f4850;
-  --on-surface-variant: #bec8d1;
-  --outline: #89929b;
-  --outline-variant: #3f4850;
-  --inverse-surface: #dde2f8;
-  --inverse-on-surface: #2a3040;
+  --primary: #ff7b7b;
+  --on-primary: #2b0909;
+  --primary-container: #1e3a6e;
+  --on-primary-container: #e2e8f0;
+  --secondary: #38bdf8;
+  --on-secondary: #082f49;
+  --secondary-container: #162032;
+  --on-secondary-container: #bae6fd;
+  --tertiary: #fbbf24;
+  --on-tertiary: #451a03;
+  --error: #fca5a5;
+  --on-error: #7f1d1d;
+  --error-container: #7f1d1d;
+  --on-error-container: #fecaca;
+  --background: #0f172a;
+  --on-background: #e2e8f0;
+  --surface: #0f172a;
+  --surface-dim: #0b1120;
+  --surface-container-lowest: #0b1120;
+  --surface-container-low: #162032;
+  --surface-container: #162032;
+  --surface-container-high: #1e293b;
+  --surface-container-highest: #273549;
+  --on-surface: #e2e8f0;
+  --surface-variant: #334155;
+  --on-surface-variant: #cbd5e1;
+  --outline: #94a3b8;
+  --outline-variant: #334155;
+  --inverse-surface: #e2e8f0;
+  --inverse-on-surface: #0f172a;
 }
 
 @theme inline {
@@ -262,6 +262,47 @@
     backdrop-filter: blur(12px);
     border: 1px solid var(--outline-variant);
   }
+
+  /* Subtle elevation + crisp hover border for Bento and content cards. */
+  .card-interactive {
+    transition-property: transform, border-color, box-shadow, background-color;
+    transition-duration: 180ms;
+    transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+  }
+  .card-interactive:hover {
+    transform: translateY(-2px);
+    border-color: color-mix(in srgb, var(--primary) 45%, var(--outline-variant));
+    box-shadow: 0 10px 24px -16px color-mix(in srgb, var(--on-surface) 18%, transparent);
+  }
+  .card-interactive:active {
+    transform: translateY(0);
+  }
+  .dark .card-interactive:hover {
+    border-color: color-mix(in srgb, var(--primary) 60%, var(--outline-variant));
+    box-shadow: 0 12px 28px -18px rgba(0, 0, 0, 0.55);
+  }
+}
+
+@view-transition {
+  navigation: auto;
+}
+
+@keyframes window-enter {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Scroll-reveal blocks: subtle vertical settle on intersect without hiding opacity from a11y scanners. */
+.reveal {
+  transform: translateY(10px);
+  transition: transform 280ms cubic-bezier(0.2, 0, 0, 1) var(--reveal-delay, 0ms);
+}
+.reveal[data-visible='true'] {
+  transform: translateY(0);
 }
 
 /* The desktop is one fixed screen that never scrolls, so it has no scrollbar to make room for.
@@ -315,5 +356,10 @@ html[data-variant='desktop'] {
     animation-iteration-count: 1 !important;
     scroll-behavior: auto !important;
     transition-duration: 0.01ms !important;
+  }
+
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
   }
 }

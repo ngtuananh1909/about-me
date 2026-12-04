@@ -20,8 +20,12 @@ const dict = getDictionary(locale);
     description={dict.experience.description}
   />
   <ol class="ml-gutter-xs flex flex-col gap-gutter-md border-l border-outline-variant pl-gutter-md md:pl-gutter-lg">
-    {entries.map((entry) => (
-      <li class="relative flex flex-col gap-gutter-sm rounded-lg border border-outline-variant bg-surface-container-lowest p-gutter-md dark:bg-surface-container">
+    {entries.map((entry, index) => (
+      <li
+        data-reveal="true"
+        data-reveal-delay={String(Math.min(index * 60, 180))}
+        class="card-interactive relative flex flex-col gap-gutter-sm rounded-lg border border-outline-variant bg-surface-container-lowest p-gutter-md dark:bg-surface-container"
+      >
         <span
           aria-hidden="true"
           class="absolute -left-[22px] top-gutter-lg size-2.5 rounded-full bg-primary md:-left-[30px]"

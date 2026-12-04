@@ -5,18 +5,18 @@ test.describe('design tokens', () => {
     await page.goto('/');
     const background = () => page.evaluate(() => getComputedStyle(document.body).backgroundColor);
 
-    // Stitch light surface #FAF8FF
-    expect(await background()).toBe('rgb(250, 248, 255)');
+    // Editorial light surface #FFFFFF
+    expect(await background()).toBe('rgb(255, 255, 255)');
 
     await page.evaluate(() => document.documentElement.classList.add('dark'));
-    // Stitch dark surface #0D1322
-    expect(await background()).toBe('rgb(13, 19, 34)');
+    // Editorial dark navy surface #0F172A
+    expect(await background()).toBe('rgb(15, 23, 42)');
   });
 
   test('primary buttons use the primary and on-primary roles', async ({ page }) => {
     await page.goto('/');
     const button = page.getByRole('link', { name: 'Explore Projects' });
-    await expect(button).toHaveCSS('background-color', 'rgb(0, 98, 142)');
+    await expect(button).toHaveCSS('background-color', 'rgb(192, 50, 50)');
     await expect(button).toHaveCSS('color', 'rgb(255, 255, 255)');
   });
 

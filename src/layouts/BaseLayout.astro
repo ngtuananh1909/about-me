@@ -22,6 +22,8 @@ interface Props {
   noindex?: boolean;
   /** Add the subtle 32px grid behind the page (Professional Mode). */
   grid?: boolean;
+  /** Allow full-bleed sections inside <main> (editorial homepage). */
+  bleed?: boolean;
   /**
    * "site" is the normal page: header, main and footer around the slot. "desktop" is the full
    * screen Developer Mode, whose own component supplies the status bar and the main landmark.
@@ -39,7 +41,8 @@ const {
   ogImageAlt,
   alternates,
   noindex,
-  grid = true,
+  grid = false,
+  bleed = false,
   variant = 'site',
   paletteApps = [],
   languageHref,
@@ -95,7 +98,10 @@ const profile = await getProfile(locale);
         <main
           id="main"
           tabindex="-1"
-          class="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-section px-gutter-md py-gutter-xl outline-none md:px-page-margin"
+          class:list={[
+            'flex w-full flex-1 flex-col outline-none',
+            !bleed && 'mx-auto max-w-4xl gap-section px-gutter-md py-gutter-xl md:px-page-margin',
+          ]}
         >
           <slot />
         </main>

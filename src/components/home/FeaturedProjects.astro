@@ -1,9 +1,7 @@
 ---
 import { getDictionary, localizePath, type Locale } from '../../i18n';
 import type { ProjectView } from '../../lib/content/types';
-import ProjectCard from '../projects/ProjectCard.astro';
-import Icon from '../ui/Icon.astro';
-import SectionHeader from '../ui/SectionHeader.astro';
+import ProjectRow from '../projects/ProjectRow.astro';
 
 interface Props {
   projects: ProjectView[];
@@ -12,28 +10,29 @@ interface Props {
 
 const { projects, locale } = Astro.props;
 const dict = getDictionary(locale);
+const visibleProjects = projects.slice(0, 3);
 ---
 
-<section id="projects" aria-labelledby="projects-heading" class="flex flex-col gap-gutter-lg">
-  <SectionHeader
-    id="projects-heading"
-    title={dict.projects.featuredTitle}
-    description={dict.projects.featuredDescription}
-  >
+<section
+  id="projects"
+  aria-labelledby="projects-heading"
+  class="mx-auto flex w-full max-w-4xl flex-col gap-gutter-sm px-gutter-md py-gutter-xl md:px-page-margin"
+>
+  <div class="flex flex-wrap items-baseline justify-between gap-gutter-sm">
+    <h2 id="projects-heading" class="font-display text-title-lg text-on-surface">
+      {dict.projects.featuredTitle}
+    </h2>
     <a
-      slot="action"
       href={localizePath('/projects/', locale)}
-      class="inline-flex min-h-11 items-center gap-gutter-xs rounded-control text-label-lg text-primary hover:underline md:min-h-9"
+      class="inline-flex min-h-11 items-center text-label-lg font-medium text-secondary hover:underline md:min-h-8"
     >
-      <span>{dict.projects.viewAll}</span>
-      <Icon name="arrow-right" size={18} />
+      {dict.projects.viewAll}
     </a>
-  </SectionHeader>
+  </div>
 
-  <!-- Bento: one column on phones, two from md, twelve from lg (8 + 4, then four of 3). -->
-  <div class="grid grid-cols-1 items-stretch gap-gutter-md md:grid-cols-2 lg:grid-cols-12">
-    {projects.map((project) => (
-      <ProjectCard project={project} locale={locale} />
+  <div class="flex flex-col">
+    {visibleProjects.map((project, index) => (
+      <ProjectRow project={project} locale={locale} revealIndex={index} />
     ))}
   </div>
 </section>

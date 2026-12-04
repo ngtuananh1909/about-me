@@ -13,7 +13,9 @@ export interface StatsAppProps {
   codeforcesHandle?: string;
   leetcodeUrl?: string;
   strings: Dictionary['desktop']['statsApp'];
-  common: Pick<Dictionary['common'], 'loading' | 'unavailable' | 'retry' | 'lastUpdated'>;
+  common: Pick<Dictionary['common'], 'loading' | 'unavailable' | 'retry' | 'lastUpdated'> & {
+    opensInNewTab?: string;
+  };
 }
 
 export function StatsApp({
@@ -115,6 +117,7 @@ export function StatsApp({
             >
               @{github.login}
               <ExternalLink size={14} aria-hidden="true" />
+              <span className="sr-only"> {common.opensInNewTab ?? '(opens in new tab)'}</span>
             </a>
           </div>
 
@@ -169,6 +172,7 @@ export function StatsApp({
               >
                 {strings.leetcodeLink}
                 <ExternalLink size={14} aria-hidden="true" />
+                <span className="sr-only"> {common.opensInNewTab ?? '(opens in new tab)'}</span>
               </a>
             )}
           </div>

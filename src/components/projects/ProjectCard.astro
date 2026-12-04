@@ -4,6 +4,7 @@ import type { ProjectView } from '../../lib/content/types';
 import { searchableText } from '../../lib/projects/filter';
 import Tag from '../ui/Tag.astro';
 import ExternalLink from '../ui/ExternalLink.astro';
+import Icon from '../ui/Icon.astro';
 import NeutralCover from './NeutralCover.astro';
 
 interface Props {
@@ -15,9 +16,18 @@ interface Props {
   filterable?: boolean;
   /** The title's heading level. Cards sit under an h2 section on the homepage and under the h1 on the listing. */
   headingLevel?: 2 | 3;
+  /** Optional stagger index for scroll-reveal animation. */
+  revealIndex?: number;
 }
 
-const { project, locale, variant = 'bento', filterable = false, headingLevel = 3 } = Astro.props;
+const {
+  project,
+  locale,
+  variant = 'bento',
+  filterable = false,
+  headingLevel = 3,
+  revealIndex,
+} = Astro.props;
 const Heading = `h${headingLevel}` as const;
 const dict = getDictionary(locale);
 const size = project.featured?.size ?? 'compact';
@@ -63,8 +73,12 @@ const linkClass =
   data-size={size}
   data-kind={filterable ? project.kind : undefined}
   data-search={filterable ? searchableText(project) : undefined}
+  data-reveal={revealIndex !== undefined ? 'true' : undefined}
+  data-reveal-delay={
+    revealIndex !== undefined ? String(Math.min(revealIndex * 60, 240)) : undefined
+  }
   class:list={[
-    'flex flex-col justify-between gap-gutter-md rounded-lg border border-outline-variant bg-surface-container-lowest p-gutter-lg transition-state hover:border-primary focus-within:border-primary dark:bg-surface-container',
+    'card-interactive flex flex-col justify-between gap-gutter-md rounded-lg border border-outline-variant bg-surface-container-lowest p-gutter-lg focus-within:border-primary dark:bg-surface-container',
     variant === 'list' && size === 'feature' && 'border-primary',
     layout.span,
   ]}
@@ -136,13 +150,19 @@ const linkClass =
       href={caseStudyHref}
       class:list={[
         linkClass,
+        'group/link gap-1 active:scale-[0.98]',
         variant === 'bento' && size === 'compact' ? 'ml-auto lg:ml-0' : 'ml-auto',
         size === 'feature'
           ? 'bg-primary font-medium text-on-primary hover:opacity-90'
           : 'text-primary hover:underline',
       ]}
     >
-      {dict.projects.caseStudy}
+      <span>{dict.projects.caseStudy}</span>
+      <Icon
+        name="arrow-right"
+        size={14}
+        class="transition-transform duration-150 group-hover/link:translate-x-0.5"
+      />
     </a>
   </footer>
 </article>

@@ -66,15 +66,14 @@ test.describe('projects listing', () => {
     );
   });
 
-  test('shows the technology tags on every card that has a stack', async ({ page }) => {
+  test('shows the kind and preview metadata on every row', async ({ page }) => {
     await page.goto('/projects/');
     const finpilot = allCards(page).filter({ hasText: 'FinPilot' });
-    await expect(finpilot.getByRole('list', { name: 'Technology' })).toContainText('Supabase');
+    await expect(finpilot).toContainText('Web apps');
+    await expect(finpilot).toContainText('TypeScript');
   });
 
-  test('the featured card spans two columns and the grid has no gaps at 1280px', async ({
-    page,
-  }) => {
+  test('renders each project as a horizontal editorial row at 1280px', async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 800 });
     await page.goto('/projects/');
     const boxes = await visibleCards(page).evaluateAll((nodes) =>
@@ -83,11 +82,9 @@ test.describe('projects listing', () => {
         return { x: Math.round(rect.x), y: Math.round(rect.y), width: Math.round(rect.width) };
       }),
     );
-    expect(boxes[0].width).toBeGreaterThan(boxes[1].width * 1.8);
-    expect(boxes[0].y).toBe(boxes[1].y);
-    // Rows 2 and 3 each hold three equal cards.
-    expect(new Set([boxes[2].y, boxes[3].y, boxes[4].y]).size).toBe(1);
-    expect(new Set([boxes[5].y, boxes[6].y, boxes[7].y]).size).toBe(1);
+    expect(boxes).toHaveLength(8);
+    expect(new Set(boxes.map((b) => b.x)).size).toBe(1);
+    expect(boxes[1].y).toBeGreaterThan(boxes[0].y);
   });
 });
 

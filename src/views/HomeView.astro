@@ -1,11 +1,11 @@
 ---
 import Achievements from '../components/home/Achievements.astro';
 import CurrentFocus from '../components/home/CurrentFocus.astro';
-import DeveloperActivity from '../components/home/DeveloperActivity.astro';
 import DevModeCard from '../components/home/DevModeCard.astro';
 import ExperienceTimeline from '../components/home/ExperienceTimeline.astro';
 import FeaturedProjects from '../components/home/FeaturedProjects.astro';
 import Hero from '../components/home/Hero.astro';
+import HomeHighlights from '../components/home/HomeHighlights.astro';
 import TechStack from '../components/home/TechStack.astro';
 import { getCachedBuildStatsSnapshot } from '../features/developer-stats/snapshot.server';
 import { getDictionary, type Locale } from '../i18n';
@@ -40,25 +40,28 @@ const statsSnapshot = await getCachedBuildStatsSnapshot(
 );
 ---
 
-<BaseLayout title={dict.seo.homeTitle} description={dict.seo.homeDescription}>
+<BaseLayout title={dict.seo.homeTitle} description={dict.seo.homeDescription} bleed={true}>
   <Hero profile={profile} locale={locale} />
-  <FeaturedProjects projects={featured} locale={locale} />
-  <TechStack categories={categories} locale={locale} />
-  <DeveloperActivity
+  <HomeHighlights
+    experience={experience}
     snapshot={statsSnapshot}
     githubLogin={profile.githubLogin}
     githubUrl={profile.links.github}
     leetcodeUrl={profile.links.leetcode}
     locale={locale}
   />
-  <div class="grid grid-cols-1 items-start gap-gutter-lg lg:grid-cols-12">
-    <div class="lg:col-span-7">
-      <ExperienceTimeline entries={experience} locale={locale} />
+  <FeaturedProjects projects={featured} locale={locale} />
+  <div class="w-full bg-surface-container-low py-gutter-xl">
+    <div class="mx-auto w-full max-w-4xl px-gutter-md md:px-page-margin">
+      <TechStack categories={categories} locale={locale} />
     </div>
-    <div class="flex flex-col gap-gutter-md lg:col-span-5">
+  </div>
+  <div class="mx-auto flex w-full max-w-4xl flex-col gap-section px-gutter-md py-gutter-xl md:px-page-margin">
+    <ExperienceTimeline entries={experience} locale={locale} />
+    <Achievements achievements={achievements} locale={locale} />
+    <div class="grid grid-cols-1 gap-gutter-md md:grid-cols-2">
       <CurrentFocus text={profile.currentFocus} recent={recent} locale={locale} />
       <DevModeCard locale={locale} />
     </div>
   </div>
-  <Achievements achievements={achievements} locale={locale} />
 </BaseLayout>

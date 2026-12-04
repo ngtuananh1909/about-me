@@ -97,6 +97,7 @@ export function renderApp(appId: AppId, context: AppContext): ReactNode {
           projects={context.projects}
           strings={context.strings.desktop.projectsApp}
           allLabel={context.strings.projectsFilterAll ?? 'All'}
+          opensInNewTab={context.strings.common?.opensInNewTab}
         />
       );
     case 'stats': {
@@ -122,13 +123,20 @@ export function renderApp(appId: AppId, context: AppContext): ReactNode {
               unavailable: 'Unavailable',
               retry: 'Try again',
               lastUpdated: 'Last updated {time}',
+              opensInNewTab: '(opens in new tab)',
             }
           }
         />
       );
     }
     case 'setup':
-      return <SetupApp setup={context.setup} strings={context.strings.desktop.setupApp} />;
+      return (
+        <SetupApp
+          setup={context.setup}
+          strings={context.strings.desktop.setupApp}
+          opensInNewTab={context.strings.common?.opensInNewTab}
+        />
+      );
     case 'hobbies':
       return (
         <HobbiesApp

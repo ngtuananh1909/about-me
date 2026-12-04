@@ -14,7 +14,8 @@ const dict = getDictionary(locale);
 <section
   id="developer-mode"
   aria-labelledby="devmode-heading"
-  class="flex flex-col gap-gutter-md rounded-lg border border-primary bg-surface-container-low p-gutter-lg dark:bg-surface-container-high"
+  data-reveal="true"
+  class="card-interactive flex flex-col gap-gutter-md rounded-lg border border-primary bg-surface-container-low p-gutter-lg dark:bg-surface-container-high"
 >
   <div class="flex items-center justify-between gap-gutter-sm">
     <span class="font-mono text-mono-sm text-primary">{dict.devMode.prompt}</span>
@@ -26,7 +27,11 @@ const dict = getDictionary(locale);
     </h2>
     <p class="text-body-sm text-on-surface-variant">{dict.devMode.description}</p>
   </div>
-  <Button variant="primary" href={localizePath('/desktop/', locale)}>
+  <Button
+    variant="primary"
+    href={localizePath('/desktop/', locale)}
+    class="transition-transform duration-150 active:scale-[0.98]"
+  >
     <Icon name="terminal" size={18} />
     <span>{dict.devMode.launch}</span>
   </Button>

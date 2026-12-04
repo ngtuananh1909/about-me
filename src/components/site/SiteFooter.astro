@@ -30,16 +30,10 @@ const linkClass =
 
 <footer
   id="contact"
-  class="mx-auto flex w-full max-w-6xl flex-col gap-gutter-lg border-t border-outline-variant px-gutter-md pb-gutter-xl pt-gutter-lg md:px-page-margin lg:flex-row lg:items-start lg:justify-between"
+  class="mx-auto flex w-full max-w-5xl flex-col items-center gap-gutter-md px-gutter-md pb-gutter-xl pt-gutter-xl text-center md:px-page-margin"
 >
-  <div class="flex max-w-md flex-col gap-gutter-xs">
-    <span class="font-display text-title-md text-on-surface">
-      {profile.name} ({profile.nickname})
-    </span>
-    <span class="text-body-sm text-on-surface-variant">{dict.builtWith}</span>
-  </div>
   <nav aria-label={dict.contact}>
-    <ul class="flex flex-wrap items-center gap-x-gutter-md gap-y-gutter-xs">
+    <ul class="flex flex-wrap items-center justify-center gap-x-gutter-lg gap-y-gutter-xs">
       {contacts.map((contact) => (
         <li>
           <ExternalLink href={contact.href} label={contact.label} icon={false} class={linkClass} />
@@ -52,4 +46,7 @@ const linkClass =
       </li>
     </ul>
   </nav>
+  <p class="text-body-sm text-on-surface-variant">
+    {profile.name} ({profile.nickname}) · {dict.builtWith}
+  </p>
 </footer>

@@ -12,11 +12,14 @@ import {
 } from '../lib/preferences/locale-preference';
 import { browserStorage } from '../lib/preferences/storage';
 import {
+  applyTheme,
   currentThemePreference,
+  readThemePreference,
   setThemePreference,
   watchSystemTheme,
   type ThemePreference,
 } from '../lib/preferences/theme';
+import { setupReveal } from './reveal';
 
 function currentLocale(): Locale {
   const lang = document.documentElement.lang;
@@ -37,6 +40,8 @@ function redirectToSavedLanguage(): void {
 
 function setupLanguageLinks(): void {
   document.querySelectorAll<HTMLAnchorElement>('[data-locale-link]').forEach((link) => {
+    if (link.dataset.localeBound === 'true') return;
+    link.dataset.localeBound = 'true';
     link.addEventListener('click', () => {
       const target = link.dataset.localeLink;
       if (isLocale(target)) saveLocalePreference(target);
@@ -44,13 +49,16 @@ function setupLanguageLinks(): void {
   });
 }
 
+let themeGlobalBound = false;
+
 function setupThemeMenu(): void {
   const root = document.querySelector<HTMLElement>('[data-theme-menu]');
-  if (!root) return;
+  if (!root || root.dataset.themeBound === 'true') return;
   const toggle = root.querySelector<HTMLButtonElement>('[data-theme-toggle]');
   const menu = root.querySelector<HTMLElement>('[role="menu"]');
   const items = [...root.querySelectorAll<HTMLButtonElement>('[role="menuitemradio"]')];
   if (!toggle || !menu || items.length === 0) return;
+  root.dataset.themeBound = 'true';
 
   const syncChecked = () => {
     const active = currentThemePreference();
@@ -100,15 +108,33 @@ function setupThemeMenu(): void {
     });
   }
 
-  document.addEventListener('pointerdown', (event) => {
-    if (!menu.hidden && !root.contains(event.target as Node)) close(false);
-  });
+  if (!themeGlobalBound) {
+    themeGlobalBound = true;
+    document.addEventListener('pointerdown', (event) => {
+      const currentRoot = document.querySelector<HTMLElement>('[data-theme-menu]');
+      const currentMenu = currentRoot?.querySelector<HTMLElement>('[role="menu"]');
+      const currentToggle = currentRoot?.querySelector<HTMLButtonElement>('[data-theme-toggle]');
+      if (
+        currentRoot &&
+        currentMenu &&
+        currentToggle &&
+        !currentMenu.hidden &&
+        !currentRoot.contains(event.target as Node)
+      ) {
+        currentMenu.hidden = true;
+        currentToggle.setAttribute('aria-expanded', 'false');
+      }
+    });
+  }
 }
+
+let mobileGlobalBound = false;
 
 function setupMobileMenu(): void {
   const toggle = document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
   const menu = document.getElementById('mobile-menu');
-  if (!toggle || !menu) return;
+  if (!toggle || !menu || toggle.dataset.menuBound === 'true') return;
+  toggle.dataset.menuBound = 'true';
 
   const setOpen = (open: boolean, returnFocus = false) => {
     menu.hidden = !open;
@@ -125,23 +151,53 @@ function setupMobileMenu(): void {
   menu.querySelectorAll('[data-menu-link]').forEach((link) => {
     link.addEventListener('click', () => setOpen(false));
   });
-  document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape' && !menu.hidden) setOpen(false, true);
-  });
-  document.addEventListener('pointerdown', (event) => {
-    const target = event.target as Node;
-    if (!menu.hidden && !menu.contains(target) && !toggle.contains(target)) setOpen(false);
-  });
-  // A resize past the breakpoint hides the toggle; make sure the panel does not linger open.
-  window.matchMedia('(min-width: 1024px)').addEventListener('change', (query) => {
-    if (query.matches && !menu.hidden) setOpen(false);
-  });
+
+  if (!mobileGlobalBound) {
+    mobileGlobalBound = true;
+    const closeActiveMobileMenu = (returnFocus = false) => {
+      const activeToggle = document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
+      const activeMenu = document.getElementById('mobile-menu');
+      if (!activeToggle || !activeMenu || activeMenu.hidden) return;
+      activeMenu.hidden = true;
+      activeToggle.setAttribute('aria-expanded', 'false');
+      activeToggle.setAttribute('aria-label', activeToggle.dataset.labelOpen ?? '');
+      if (returnFocus) activeToggle.focus();
+    };
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') closeActiveMobileMenu(true);
+    });
+    document.addEventListener('pointerdown', (event) => {
+      const activeToggle = document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
+      const activeMenu = document.getElementById('mobile-menu');
+      const target = event.target as Node;
+      if (
+        activeToggle &&
+        activeMenu &&
+        !activeMenu.hidden &&
+        !activeMenu.contains(target) &&
+        !activeToggle.contains(target)
+      ) {
+        closeActiveMobileMenu(false);
+      }
+    });
+    // A resize past the breakpoint hides the toggle; make sure the panel does not linger open.
+    window.matchMedia('(min-width: 1024px)').addEventListener('change', (query) => {
+      if (query.matches) closeActiveMobileMenu(false);
+    });
+  }
+}
+
+function initShell(): void {
+  setupLanguageLinks();
+  setupThemeMenu();
+  setupMobileMenu();
+  setupImageViewer();
+  setupPalette();
+  setupReveal();
 }
 
 redirectToSavedLanguage();
-setupLanguageLinks();
-setupThemeMenu();
-setupMobileMenu();
-setupImageViewer();
-setupPalette();
 watchSystemTheme();
+initShell();
+document.addEventListener('astro:after-swap', () => applyTheme(readThemePreference()));
+document.addEventListener('astro:page-load', initShell);

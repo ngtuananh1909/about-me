@@ -89,9 +89,9 @@ export function Window({
         height: rect.height,
         zIndex: state.z,
       }}
-      className={`absolute flex flex-col overflow-hidden border bg-surface-container-lowest/90 shadow-lg backdrop-blur-md outline-none focus-visible:ring-2 focus-visible:ring-primary dark:bg-surface-container/90 ${
+      className={`motion-safe:animate-[window-enter_180ms_var(--ease-surface-enter)] absolute flex flex-col overflow-hidden border bg-surface-container-lowest/90 backdrop-blur-md outline-none focus-visible:ring-2 focus-visible:ring-primary dark:bg-surface-container/90 ${
         maximized ? 'rounded-none' : 'rounded-lg'
-      } ${focused ? 'border-primary/60' : 'border-outline-variant'}`}
+      } ${focused ? 'border-primary/60 shadow-xl' : 'border-outline-variant shadow-md'}`}
     >
       <div
         data-titlebar

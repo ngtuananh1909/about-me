@@ -29,7 +29,7 @@ const buttonClass =
   description={project.summary}
   noindex={project.sample}
 >
-  <article class="mx-auto flex w-full max-w-4xl flex-col gap-gutter-xl">
+  <article class="mx-auto flex w-full max-w-3xl flex-col gap-gutter-xl">
     <a
       href={localizePath('/projects/', locale)}
       class="inline-flex min-h-11 w-fit items-center gap-gutter-xs rounded-control text-label-lg text-on-surface-variant transition-state hover:text-primary md:min-h-9"
@@ -39,15 +39,21 @@ const buttonClass =
     </a>
 
     <header class="flex flex-col gap-gutter-md">
+      <h1 class="font-display text-balance text-display-lg-mobile font-bold text-on-surface md:text-display-lg">
+        {project.title}
+      </h1>
       <div class="flex flex-wrap items-center gap-gutter-sm">
+        <span class="inline-flex items-center rounded-full bg-primary px-3 py-0.5 font-mono text-label-md font-bold text-on-primary">
+          {project.updatedAt
+            ? project.updatedAt.slice(0, 4)
+            : project.status
+              ? text.status[project.status]
+              : text.kind[project.kind]}
+        </span>
+        <span class="text-body-md text-on-surface-variant">{text.kind[project.kind]}</span>
         {project.context && (
-          <Tag tone="primary" shape="pill">
+          <Tag tone="muted" shape="pill">
             {text.context[project.context]}
-          </Tag>
-        )}
-        {project.status && (
-          <Tag tone={project.status === 'live' ? 'success' : 'muted'} shape="pill">
-            {text.status[project.status]}
           </Tag>
         )}
         {project.sample && (
@@ -56,9 +62,6 @@ const buttonClass =
           </Tag>
         )}
       </div>
-      <h1 class="font-display text-balance text-display-lg-mobile text-on-surface md:text-display-lg">
-        {project.title}
-      </h1>
       <p class="max-w-prose text-pretty text-body-lg text-on-surface-variant">{project.summary}</p>
       {project.stack.length > 0 && (
         <ul class="flex flex-wrap gap-gutter-xs" aria-label={text.stackLabel}>

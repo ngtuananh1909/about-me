@@ -1,5 +1,5 @@
 ---
-import ProjectCard from '../components/projects/ProjectCard.astro';
+import ProjectRow from '../components/projects/ProjectRow.astro';
 import ProjectFilters from '../components/projects/ProjectFilters.astro';
 import Button from '../components/ui/Button.astro';
 import Icon from '../components/ui/Icon.astro';
@@ -35,12 +35,15 @@ const kinds = PROJECT_KINDS.filter((kind) => present.has(kind));
 
   <!-- A plain block, not a flex column: a flex gap would still reserve space for the hidden grid. -->
   <div>
-    <div
-      data-project-grid
-      class="grid grid-cols-1 items-stretch gap-gutter-md md:grid-cols-2 lg:grid-cols-3"
-    >
-      {projects.map((project) => (
-        <ProjectCard project={project} locale={locale} variant="list" filterable headingLevel={2} />
+    <div data-project-grid class="flex flex-col">
+      {projects.map((project, index) => (
+        <ProjectRow
+          project={project}
+          locale={locale}
+          filterable
+          headingLevel={2}
+          revealIndex={index}
+        />
       ))}
     </div>
 

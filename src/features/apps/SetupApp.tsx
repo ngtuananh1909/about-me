@@ -5,9 +5,10 @@ import type { DesktopSetupInfo } from '../desktop/types';
 export interface SetupAppProps {
   setup: DesktopSetupInfo;
   strings: Dictionary['desktop']['setupApp'];
+  opensInNewTab?: string;
 }
 
-export function SetupApp({ setup, strings }: SetupAppProps) {
+export function SetupApp({ setup, strings, opensInNewTab = '(opens in new tab)' }: SetupAppProps) {
   const hardwareParts = [setup.hardware?.cpu, setup.hardware?.memory, setup.hardware?.gpu].filter(
     (part): part is string => Boolean(part),
   );
@@ -61,6 +62,7 @@ export function SetupApp({ setup, strings }: SetupAppProps) {
         >
           {strings.dotfiles}
           <ExternalLink size={15} aria-hidden="true" />
+          <span className="sr-only"> {opensInNewTab}</span>
         </a>
       </div>
     </div>

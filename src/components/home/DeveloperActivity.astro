@@ -44,12 +44,13 @@ const updatedLabel = formatMessage(dict.common.lastUpdated, {
     </div>
   </div>
 
-  <div class="grid grid-cols-1 gap-gutter-md lg:grid-cols-12">
-    <Card class="lg:col-span-8">
-      <div class="mb-gutter-sm flex items-center justify-between gap-gutter-sm">
+  <div class="grid grid-cols-1 gap-gutter-md lg:grid-cols-12" data-reveal="true">
+    <Card class="card-interactive p-gutter-lg lg:col-span-8">
+      <div class="mb-gutter-sm flex flex-wrap items-center justify-between gap-gutter-sm">
         <h3 class="font-display text-title-md font-semibold text-on-surface">
           <a href={githubUrl} target="_blank" rel="noopener noreferrer" class="hover:underline">
             {t.githubTitle} (@{githubLogin})
+            <span class="sr-only"> {dict.common.opensInNewTab}</span>
           </a>
         </h3>
         <a
@@ -107,6 +108,7 @@ const updatedLabel = formatMessage(dict.common.lastUpdated, {
                       class="font-mono text-mono-sm font-medium text-primary hover:underline"
                     >
                       {repo.name}
+                      <span class="sr-only"> {dict.common.opensInNewTab}</span>
                     </a>
                     {repo.language && (
                       <span class="ml-2 text-label-xs text-on-surface-variant">
@@ -124,7 +126,7 @@ const updatedLabel = formatMessage(dict.common.lastUpdated, {
       )}
     </Card>
 
-    <Card class="flex flex-col justify-between gap-gutter-sm lg:col-span-4">
+    <Card class="card-interactive flex flex-col justify-between gap-gutter-sm p-gutter-lg lg:col-span-4">
       <div class="space-y-2">
         <h3 class="font-display text-title-md font-semibold text-on-surface">
           {t.codeforcesTitle}
@@ -145,6 +147,7 @@ const updatedLabel = formatMessage(dict.common.lastUpdated, {
           class="inline-flex min-h-11 items-center text-label-md font-medium text-primary hover:underline"
         >
           {t.leetcodeLink}
+          <span class="sr-only"> {dict.common.opensInNewTab}</span>
         </a>
       )}
     </Card>

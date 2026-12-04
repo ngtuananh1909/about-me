@@ -193,7 +193,7 @@ test.describe('language', () => {
   test('navigation links keep the language prefix', async ({ page }) => {
     await page.goto('/vi/');
     const nav = page.getByRole('navigation', { name: 'Điều hướng chính' });
-    await expect(nav.getByRole('link', { name: 'Dự án' })).toHaveAttribute('href', '/vi/#projects');
+    await expect(nav.getByRole('link', { name: 'Dự án' })).toHaveAttribute('href', '/vi/projects/');
     await expect(nav.getByRole('link', { name: 'Chế độ Dev' })).toHaveAttribute(
       'href',
       '/vi/desktop/',
@@ -202,18 +202,12 @@ test.describe('language', () => {
 });
 
 test.describe('header and footer', () => {
-  test('the header is sticky and lists the five destinations', async ({ page }) => {
+  test('the header is sticky and lists the editorial destinations', async ({ page }) => {
     await page.goto('/');
     const header = page.getByRole('banner');
     await expect(header).toHaveCSS('position', 'sticky');
     const nav = page.getByRole('navigation', { name: 'Primary' });
-    for (const label of [
-      'Projects',
-      'Tech Stack',
-      'Experience',
-      'Achievements',
-      'Developer Mode',
-    ]) {
+    for (const label of ['Projects', 'Developer Mode', 'Contact']) {
       await expect(nav.getByRole('link', { name: label })).toBeVisible();
     }
   });

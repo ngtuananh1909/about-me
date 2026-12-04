@@ -9,9 +9,15 @@ export interface ProjectsAppProps {
   projects: readonly DesktopProjectItem[];
   strings: Dictionary['desktop']['projectsApp'];
   allLabel: string;
+  opensInNewTab?: string;
 }
 
-export function ProjectsApp({ projects, strings, allLabel }: ProjectsAppProps) {
+export function ProjectsApp({
+  projects,
+  strings,
+  allLabel,
+  opensInNewTab = '(opens in new tab)',
+}: ProjectsAppProps) {
   const [query, setQuery] = useState('');
   const [kind, setKind] = useState('all');
 
@@ -144,6 +150,7 @@ export function ProjectsApp({ projects, strings, allLabel }: ProjectsAppProps) {
                   >
                     <FolderGit2 size={14} aria-hidden="true" />
                     {strings.repo}
+                    <span className="sr-only"> {opensInNewTab}</span>
                   </a>
                 )}
                 {project.demo && (
@@ -155,6 +162,7 @@ export function ProjectsApp({ projects, strings, allLabel }: ProjectsAppProps) {
                   >
                     <ExternalLink size={14} aria-hidden="true" />
                     {strings.demo}
+                    <span className="sr-only"> {opensInNewTab}</span>
                   </a>
                 )}
               </div>
