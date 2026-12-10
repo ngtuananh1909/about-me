@@ -5,7 +5,6 @@ import { searchableText } from '../../lib/projects/filter';
 import ExternalLink from '../ui/ExternalLink.astro';
 import Icon from '../ui/Icon.astro';
 import Tag from '../ui/Tag.astro';
-import NeutralCover from './NeutralCover.astro';
 
 interface Props {
   project: ProjectView;
@@ -38,74 +37,73 @@ const kindLabel = dict.projects.kind[project.kind];
   data-reveal-delay={
     revealIndex !== undefined ? String(Math.min(revealIndex * 60, 180)) : undefined
   }
-  class="group flex flex-col gap-gutter-md border-b border-outline-variant py-gutter-lg first:pt-gutter-sm md:flex-row md:items-start md:gap-gutter-lg"
+  class="group flex flex-col gap-gutter-sm border-b border-outline-variant py-gutter-lg first:pt-gutter-sm"
 >
-  <a
-    href={caseStudyHref}
-    class="block w-full shrink-0 overflow-hidden rounded-md transition-transform duration-200 group-hover:-translate-y-0.5 md:w-[246px]"
-    aria-hidden="true"
-    tabindex="-1"
-  >
-    <NeutralCover project={project} locale={locale} heightClass="h-44 md:h-[180px]" />
-  </a>
+  <Heading class="font-display text-headline-sm font-bold text-on-surface">
+    <a
+      href={caseStudyHref}
+      class="inline-flex min-h-11 items-center transition-state hover:text-primary md:min-h-0"
+    >
+      {project.title}
+    </a>
+  </Heading>
 
-  <div class="flex min-w-0 flex-1 flex-col gap-gutter-sm">
-    <Heading class="font-display text-headline-sm font-bold text-on-surface">
-      <a
-        href={caseStudyHref}
-        class="inline-flex min-h-11 items-center transition-state hover:text-primary md:min-h-0"
-      >
-        {project.title}
-      </a>
-    </Heading>
+  <div class="flex flex-wrap items-center gap-gutter-sm">
+    <span class="inline-flex items-center rounded-full bg-primary-container px-3 py-0.5 font-mono text-label-md font-bold text-on-primary-container">
+      {yearLabel}
+    </span>
+    <span class="text-body-md text-on-surface-variant">{kindLabel}</span>
+    {project.context && (
+      <Tag tone="muted" shape="pill">
+        {dict.projects.context[project.context]}
+      </Tag>
+    )}
+    {project.sample && (
+      <Tag tone="warning" shape="pill">
+        {dict.common.sampleContent}
+      </Tag>
+    )}
+  </div>
 
-    <div class="flex flex-wrap items-center gap-gutter-sm">
-      <span class="inline-flex items-center rounded-full bg-primary-container px-3 py-0.5 font-mono text-label-md font-bold text-on-primary-container">
-        {yearLabel}
-      </span>
-      <span class="text-body-md text-on-surface-variant">{kindLabel}</span>
-      {project.context && (
-        <Tag tone="muted" shape="pill">
-          {dict.projects.context[project.context]}
-        </Tag>
-      )}
-      {project.sample && (
-        <Tag tone="warning" shape="pill">
-          {dict.common.sampleContent}
-        </Tag>
-      )}
-    </div>
+  <p class="text-body-md text-on-surface-variant">{project.summary}</p>
 
-    <p class="text-body-md text-on-surface-variant">{project.summary}</p>
+  {project.stack.length > 0 && (
+    <ul class="flex flex-wrap gap-gutter-xs" aria-label={dict.projects.stackLabel}>
+      {project.stack.map((item) => (
+        <li>
+          <Tag>{item}</Tag>
+        </li>
+      ))}
+    </ul>
+  )}
 
-    <div class="flex flex-wrap items-center gap-x-gutter-md gap-y-gutter-xs pt-gutter-xs">
-      <a
-        href={caseStudyHref}
-        class="group/link inline-flex min-h-11 items-center gap-1 text-label-lg font-medium text-primary hover:underline active:scale-[0.98] md:min-h-8"
-      >
-        <span>{dict.projects.caseStudy}</span>
-        <Icon
-          name="arrow-right"
-          size={15}
-          class="transition-transform duration-150 group-hover/link:translate-x-0.5"
-        />
-      </a>
-      {project.links.repo && (
-        <ExternalLink
-          href={project.links.repo}
-          label={dict.projects.repository}
-          icon={false}
-          class="inline-flex min-h-11 items-center text-label-md text-on-surface-variant hover:text-primary md:min-h-8"
-        />
-      )}
-      {project.links.demo && (
-        <ExternalLink
-          href={project.links.demo}
-          label={dict.projects.demo}
-          icon={false}
-          class="inline-flex min-h-11 items-center text-label-md text-on-surface-variant hover:text-primary md:min-h-8"
-        />
-      )}
-    </div>
+  <div class="flex flex-wrap items-center gap-x-gutter-md gap-y-gutter-xs pt-gutter-xs">
+    <a
+      href={caseStudyHref}
+      class="group/link inline-flex min-h-11 items-center gap-1 text-label-lg font-medium text-primary hover:underline active:scale-[0.98] md:min-h-8"
+    >
+      <span>{dict.projects.caseStudy}</span>
+      <Icon
+        name="arrow-right"
+        size={15}
+        class="transition-transform duration-150 group-hover/link:translate-x-0.5"
+      />
+    </a>
+    {project.links.repo && (
+      <ExternalLink
+        href={project.links.repo}
+        label={dict.projects.repository}
+        icon={false}
+        class="inline-flex min-h-11 items-center text-label-md text-on-surface-variant hover:text-primary md:min-h-8"
+      />
+    )}
+    {project.links.demo && (
+      <ExternalLink
+        href={project.links.demo}
+        label={dict.projects.demo}
+        icon={false}
+        class="inline-flex min-h-11 items-center text-label-md text-on-surface-variant hover:text-primary md:min-h-8"
+      />
+    )}
   </div>
 </article>
